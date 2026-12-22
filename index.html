@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><title>Rescate de Amor</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#171323;color:#fff;font-family:ui-monospace,Menlo,monospace;display:flex;justify-content:center;min-height:100vh;min-height:100dvh;touch-action:none;overflow:hidden}#app{width:min(100vw,1100px);height:100vh;height:100dvh;padding:8px;display:flex;flex-direction:column;gap:6px}header{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#f7d6ec}h1{font-size:16px;margin:3px 0;color:#ffdbef;letter-spacing:1px}#screen{position:relative;border:4px solid #665071;border-radius:8px;overflow:hidden;background:#20233a;box-shadow:0 0 0 3px #30223b;aspect-ratio:16/9;flex:1;min-height:0}canvas{display:block;width:100%;height:100%;image-rendering:pixelated}#hud{position:absolute;top:7px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:2px 2px #261b32;font-size:12px}.hearts{color:#ff789f;letter-spacing:2px;font-size:17px}.hudright{text-align:right;color:#fff0d2}#dialog{position:absolute;left:4%;right:4%;bottom:3%;background:rgba(29,22,44,.96);border:3px solid #f0c7df;border-radius:7px;padding:10px 12px;min-height:78px;display:none;box-shadow:0 4px #130f1d}#speaker{font-weight:bold;color:#ffd2e9;margin-bottom:5px}#line{font-size:13px;line-height:1.45}#hint{font-size:10px;color:#c9b8d4;text-align:right;margin-top:4px}.controls{position:absolute;inset:0;display:none;justify-content:space-between;align-items:flex-end;padding:0 10px 10px;gap:8px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none;z-index:4}.joystick{width:112px;height:112px;border:3px solid rgba(241,213,232,.72);border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(150,120,166,.65),rgba(42,34,58,.78));position:relative;pointer-events:auto;touch-action:none;box-shadow:0 4px 12px #211a2b;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.stick{position:absolute;width:48px;height:48px;left:29px;top:29px;border-radius:50%;border:2px solid #f5d6e8;background:linear-gradient(145deg,#b57aab,#684d7b);box-shadow:0 3px 0 #33243d;pointer-events:none;transform:translate(0,0)}.ctl{border:2px solid rgba(220,195,230,.62);background:rgba(61,49,80,.68);color:white;border-radius:9px;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px #211a2b;touch-action:none}.ctl:active,.ctl.down{background:#80608d;transform:translateY(2px);box-shadow:0 1px #211a2b}.empty{visibility:hidden}.actions{display:flex;gap:7px;align-items:center;pointer-events:auto}.actions .ctl{width:52px;height:52px;border-radius:50%;font-size:13px;font-weight:bold}.attack{background:#a64e83;border-color:#e9a8d0}.interact{background:#39796d;border-color:#83c9ad}.small{font-size:10px;color:#bcaec8;text-align:center}button#start{background:#e18bb7;color:#28192c;border:0;border-radius:8px;padding:9px 14px;font-weight:bold;font-family:inherit}
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#171323;color:#fff;font-family:ui-monospace,Menlo,monospace;display:flex;justify-content:center;min-height:100vh;min-height:100dvh;touch-action:none;overflow:hidden}#app{width:min(100vw,1100px);height:100vh;height:100dvh;padding:8px;display:flex;flex-direction:column;gap:6px}header{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#f7d6ec}h1{font-size:16px;margin:3px 0;color:#ffdbef;letter-spacing:1px}#screen{position:relative;border:4px solid #665071;border-radius:8px;overflow:hidden;background:#20233a;box-shadow:0 0 0 3px #30223b;aspect-ratio:16/9;flex:1;min-height:0}canvas{display:block;width:100%;height:100%;image-rendering:pixelated}#hud{position:absolute;top:7px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:2px 2px #261b32;font-size:12px}.hearts{color:#ff789f;letter-spacing:2px;font-size:17px}.hudright{text-align:right;color:#fff0d2}#dialog{position:absolute;left:4%;right:4%;bottom:3%;background:rgba(29,22,44,.96);border:3px solid #f0c7df;border-radius:7px;padding:10px 12px;min-height:78px;display:none;box-shadow:0 4px #130f1d}#speaker{font-weight:bold;color:#ffd2e9;margin-bottom:5px}#line{font-size:13px;line-height:1.45}#hint{font-size:10px;color:#c9b8d4;text-align:right;margin-top:4px}.controls{position:absolute;inset:0;display:none;justify-content:space-between;align-items:flex-end;padding:0 10px 10px;gap:8px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none;z-index:4}.joystick{width:112px;height:112px;border:3px solid rgba(241,213,232,.72);border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(150,120,166,.65),rgba(42,34,58,.78));position:relative;pointer-events:auto;touch-action:none;box-shadow:0 4px 12px #211a2b;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.stick{position:absolute;width:48px;height:48px;left:29px;top:29px;border-radius:50%;border:2px solid #f5d6e8;background:linear-gradient(145deg,#b57aab,#684d7b);box-shadow:0 3px 0 #33243d;pointer-events:none;transform:translate(0,0)}.ctl{border:2px solid rgba(220,195,230,.62);background:rgba(61,49,80,.68);color:white;border-radius:9px;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px #211a2b;touch-action:none}.ctl:active,.ctl.down{background:#80608d;transform:translateY(2px);box-shadow:0 1px #211a2b}.empty{visibility:hidden}.actions{display:flex;gap:7px;align-items:center;pointer-events:auto}.actions .ctl{width:52px;height:52px;border-radius:50%;font-size:12px;font-weight:bold}.actions .heal{width:48px;height:48px;font-size:11px}.attack{background:#a64e83;border-color:#e9a8d0}.interact{background:#39796d;border-color:#83c9ad}.heal{background:#8b6b39;border-color:#f3d58a}.heal:disabled{opacity:.42;filter:grayscale(.7)}.small{font-size:10px;color:#bcaec8;text-align:center}button#start{background:#e18bb7;color:#28192c;border:0;border-radius:8px;padding:9px 14px;font-weight:bold;font-family:inherit}
 #app.playing .controls{display:flex}#app.playing #hud{display:flex}#app:not(.playing) #hud{display:none}
 #titleMenu{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(12,18,32,.12),rgba(20,12,32,.42));padding:12px}
 #app.playing #titleMenu{display:none}
@@ -20,7 +20,7 @@
  #screen{width:100%;flex:1;min-height:0;aspect-ratio:auto}
  .controls{inset:0;padding:0 8px 8px}
  .joystick{width:104px;height:104px}.stick{width:46px;height:46px;left:26px;top:26px}
- .actions .ctl{width:48px;height:48px}
+ .actions .ctl{width:46px;height:46px}.actions .heal{width:43px;height:43px;font-size:10px}
  #footer{display:none}
 }
 @media (orientation:portrait) and (max-width:700px){
@@ -31,13 +31,13 @@
 }
 .rotateNotice{display:none;position:fixed;inset:0;z-index:20;background:#171323;align-items:center;justify-content:center;text-align:center;padding:28px;color:#ffe0ef;font-size:16px;line-height:1.6}
 .rotateNotice span{display:block;font-size:34px;margin-bottom:12px}
-</style></head><body><div class="rotateNotice"><div><span>↻ 📱</span>Girā tu teléfono de lado para jugar a <b>Rescate de Amor</b> en horizontal.</div></div><main id="app"><header><div><h1>RESCATE DE AMOR</h1><span>Una aventura para Mimi ♡</span></div><button id="start">☰ MENÚ</button></header><div id="screen"><canvas id="game" width="480" height="300"></canvas><div id="titleMenu"><div class="menuPanel"><div class="menuTitle">RESCATE DE AMOR</div><div class="menuSub">Una aventura para Mimi ♡</div><button class="menuBtn" id="newGame">▶ INICIAR JUEGO</button><button class="menuBtn secondary" id="continueGame">CONTINUAR</button><button class="menuBtn secondary" id="musicToggle">♫ Música: ACTIVADA</button><div class="menuHint">Explora, conoce a los vecinos y sigue las lucecitas para rescatar a quien más querés.<br>El progreso se guarda automáticamente en este dispositivo.</div></div></div><div class="npcPrompt" id="npcPrompt">♡ Acercate y toca HABLAR</div><div id="hud"><div><div id="world">Bosque de los Recuerdos</div><div class="hearts" id="hearts">♥♥♥♥♥</div></div><div class="hudright"><div id="zone">Zona 1 de 4</div><div id="inventory">🏺 0</div></div></div><div id="dialog"><div id="speaker"></div><div id="line"></div><div id="hint">Toca INTERACTUAR para continuar</div></div></div><div class="controls"><div class="joystick" id="joystick" aria-label="Joystick de movimiento"><div class="stick" id="stick"></div></div><div class="actions"><button class="ctl attack" id="attack">🦋<br>ATACAR</button><button class="ctl interact" id="interact">♡<br>HABLAR</button></div></div></div><div id="footer"><span>Muévete · dispara mariposas · explora</span><span>♫ Música retro y efectos · Hecho con cariño ♡</span></div></main>
+</style></head><body><div class="rotateNotice"><div><span>↻ 📱</span>Girā tu teléfono de lado para jugar a <b>Rescate de Amor</b> en horizontal.</div></div><main id="app"><header><div><h1>RESCATE DE AMOR</h1><span>Una aventura para Mimi ♡</span></div><button id="start">☰ MENÚ</button></header><div id="screen"><canvas id="game" width="480" height="300"></canvas><div id="titleMenu"><div class="menuPanel"><div class="menuTitle">RESCATE DE AMOR</div><div class="menuSub">Una aventura para Mimi ♡</div><button class="menuBtn" id="newGame">▶ INICIAR JUEGO</button><button class="menuBtn secondary" id="continueGame">CONTINUAR</button><button class="menuBtn secondary" id="musicToggle">♫ Música: ACTIVADA</button><div class="menuHint">Explora, conoce a los vecinos y sigue las lucecitas para rescatar a quien más querés.<br>El progreso se guarda automáticamente en este dispositivo.</div></div></div><div class="npcPrompt" id="npcPrompt">♡ Acercate y toca HABLAR</div><div id="hud"><div><div id="world">Bosque de los Recuerdos</div><div class="hearts" id="hearts">♥♥♥♥♥</div></div><div class="hudright"><div id="zone">Zona 1 de 4</div><div id="inventory">🏺 0</div></div></div><div id="dialog"><div id="speaker"></div><div id="line"></div><div id="hint">Toca INTERACTUAR para continuar</div></div></div><div class="controls"><div class="joystick" id="joystick" aria-label="Joystick de movimiento"><div class="stick" id="stick"></div></div><div class="actions"><button class="ctl attack" id="attack">🦋<br>ATACAR</button><button class="ctl interact" id="interact">♡<br>HABLAR</button><button class="ctl heal" id="heal" title="Usar una vasija para recuperar corazones">✚<br>CURAR</button></div></div></div><div id="footer"><span>Muévete · dispara mariposas · explora</span><span>♫ Música retro y efectos · Hecho con cariño ♡</span></div></main>
 <script>
 (()=>{
 document.addEventListener('selectstart',e=>e.preventDefault());
 const c=document.getElementById('game'),x=c.getContext('2d');x.imageSmoothingEnabled=false;
 const worlds=[['Bosque de los Recuerdos',['Sendero de las flores','Claro de los bichitos','Jardín escondido','Guarida de la Bruja Coqueta']],['Cueva de los Secretos',['Entrada de cristal','Galería brillante','Casita escondida','Sala de la Reina Vampira']],['Reino de las Nubes',['Islas flotantes','Pradera del cielo','Campo de flores de Lu','Nido del Hada Traviesa']],['La Pesadilla de Mimi',['Bosque de los relojes','Laberinto de sombras','Camino al despertar','Torre del sueño']],['Castillo del Amor',['Jardín de guardianes','Pasillos del castillo','Prisión del corazón','Salón de la Reina']]];
-let level=0,zone=0,hp=5,pots=0,dialog=null,dialogIndex=0,scene='intro',enemies=[],shots=[],enemyShots=[],frame=0,keys={},lastDir='down',boss=null,worldTick=0,door=false,ending=false;
+let level=0,zone=0,hp=5,pots=0,dialog=null,dialogIndex=0,scene='intro',enemies=[],shots=[],enemyShots=[],impactBursts=[],frame=0,keys={},lastDir='down',boss=null,worldTick=0,door=false,ending=false;
 let lastAttackFrame=-999, hurtUntil=0;
 let questStage=0,encounterActive=false,bossSpawned=false,npcs=[],lastSaveFrame=0,forestFlags={};
 const SAVE_KEY='rescateAmorSave_v2';
@@ -519,7 +519,9 @@ function spawnForestWave(stage){
  startDialog('Mantequilla',stage===0?['¡Guau! ¡Mimi, mirá! ¡Hay bichitos en el claro!','No vienen todos de golpe. ¡Movete por el sendero y usá tus mariposas mágicas!']:['¡Muy bien, Mimi! ¡Los primeros bichitos ya no molestan!','El camino sigue por el puente y llega a otro claro. ¡Vamos con cuidado!']);
 }
 function spawnForestBoss(){boss={x:2280,y:300,hp:14,max:14,cool:0};bossSpawned=true;startDialog('Narrador',['Al final del sendero aparece la Bruja Coqueta.','¡Se encuentra al otro lado del claro! ¡Mimi, preparate para esquivar sus hechizos!']);}
-function updateHUD(){document.getElementById('world').textContent=worlds[level][0];document.getElementById('zone').textContent=`Zona ${zone+1} de 4`;document.getElementById('hearts').textContent='♥'.repeat(hp)+'♡'.repeat(5-hp);document.getElementById('inventory').textContent='🏺 '+pots}
+function updateHUD(){document.getElementById('world').textContent=worlds[level][0];document.getElementById('zone').textContent=`Zona ${zone+1} de 4`;document.getElementById('hearts').textContent='♥'.repeat(hp)+'♡'.repeat(5-hp);document.getElementById('inventory').textContent='🏺 '+pots;const b=document.getElementById('heal');if(b){b.disabled=pots<=0||hp>=5;b.innerHTML='✚<br>CURAR';b.title=pots<=0?'No tenés vasijas de curación':(hp>=5?'Ya tenés todos los corazones':`Usar una vasija (${pots} disponibles)`);}}
+function heal(){if(dialog||scene!=='game')return;if(hp>=5){startDialog('Mimi',['¡Estoy llena de energía! No necesito curarme todavía.']);return;}if(pots<=0){startDialog('Mimi',['No me quedan vasijas de curación. ¡Tengo que encontrar una!']);return;}pots--;const before=hp;hp=Math.min(5,hp+2);sfx('heal');updateHUD();saveGame();startDialog('Mimi',[`¡Una vasija mágica! Recuperé ${hp-before} corazón${hp-before===1?'':'es'}.`,`Me quedan ${pots} vasija${pots===1?'':'s'} de curación. ¡Vamos, Mantequilla!`]);}
+function butterflyBurst(px,py){for(let i=0;i<14;i++){let a=Math.PI*2*i/14+(Math.random()-.5)*.22,sp=1.1+Math.random()*2.1;impactBursts.push({x:px,y:py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:18+Math.random()*10,max:28,size:2+Math.random()*2.5,hue:i%3});}impactBursts.push({x:px,y:py,vx:0,vy:0,life:12,max:12,size:13,hue:3});}
 function advanceZone(){if(zone<3){zone++;pots++;hp=5;setupZone();updateHUD();startDialog('Mimi',['¡Encontré un jarrón mágico! ¡Tengo toda mi energía otra vez!'],null)}else if(level<4){level++;zone=0;setupZone();updateHUD();if(level===1)startDialog('Narrador',['Mimi y Mantequilla siguen el camino hacia la cueva.','Entre los árboles descubren una casita con luz en la ventana.'],()=>startDialog('Abuelito',['¡Holaaa, Mimi! ¡Qué alegría verte, mi niña!','Nunca dejés de sonreír ni de perseguir lo que te hace feliz. Sos muy valiente.','Quiero regalarte este llaverito de la bola número cuatro. Lleválo con vos como un recuerdito mío.','¡Ahora andá, Mimi! ¡Yo sé que podés!'],()=>{pots++;updateHUD()}));else if(level===2)startDialog('Lu',['¡¡¡JIMEEEE!!!','¡Qué alegría verte, Lu!','Jime, seguí adelante. Sos fuerte y no estás sola. ¡Mantequilla y yo creemos en vos!','¡Te quiero muchísimo, Lu!','¡Y yo a vos, Jime! ¡Ahora andá a rescatarlo!'],null);else if(level===3)startDialog('Narrador',['Mimi se queda dormida bajo un árbol. Mantequilla se acurruca a su lado…','El cielo se vuelve violeta. Un sueño extraño comienza.','¡Mimi, despertá! ¡Tenés que encontrar el camino!'],null);else startDialog('Mimi',['¡El castillo! ¡Ya casi llegamos, Mantequilla!'],null)}else finishGame();}
 function finishGame(){ending=true;scene='ending';startDialog('Vos',['¡Mimi! ¡Sabía que vendrías por mí!','No sabés todo lo que tuve que pasar para encontrarte.','Gracias por venir a rescatarme, mi amor.','Nunca iba a dejarte aquí.'],()=>{dialog=null;document.getElementById('dialog').style.display='none';startDialog('Lu',['¡¡¡JIMEEEE!!! ¡LO LOGRASTE!','¡Te extrañé muchísimo!'],()=>startDialog('Abuelito',['¡Esa es mi niña! Yo sabía que ibas a lograrlo.','Ahora vengan, que hay que celebrar.'],()=>{scene='credits';}));});}
 function move(){
@@ -558,7 +560,7 @@ function update(){
  frame++;
  if(scene==='dead'){if(frame>=deathRespawnFrame)restartCurrentWorld();return;}
  setMusicTrack();
- if(scene==='cutscene'){cutTick++;if(cutTick===240){startDialog('Narrador',['Mimi y vos caminaban tranquilamente por el sendero…','De pronto, dos mujeres aparecen y se interponen en el camino.','«¡Vení con nosotras! ¡Queremos que estés con nosotras!»','Te toman de los brazos y comienzan a llevárselo.','«¡Mimiiii! ¡Ayudame!»','Mimi: «¡No voy a dejar que se lo lleven! ¡Voy a rescatarlo!»'],()=>{scene='game';document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';setupZone();updateHUD();startDialog('Mantequilla',['¡Guau, guau! ¡Yo voy con vos, Mimi! ¡Vamos a encontrarlo!']);saveGame();});}return;}
+ if(scene==='cutscene'){cutTick++;if(cutTick>=470)finishOpeningCinematic();return;}
  if(scene==='intro'||scene==='pause'||scene==='credits')return;
  if(scene!=='game'&&scene!=='ending'&&scene!=='rescue')return;
  if(dialog){updateHUD();return;}
@@ -604,8 +606,9 @@ function update(){
  }
  for(let q of enemyShots){q.x+=q.vx;q.y+=q.vy;q.life--;if(Math.hypot(q.x-mimi.x,q.y-mimi.y)<13&&frame>hurtUntil){q.life=0;takeDamage();}}
  enemyShots=enemyShots.filter(q=>q.life>0&&q.x>0&&q.x<WORLD_W&&q.y>0&&q.y<WORLD_H);
- for(let s of shots){s.x+=s.vx;s.y+=s.vy;s.life--;for(let e of enemies){if(Math.hypot(s.x-e.x,s.y-e.y)<14&&s.life>0){e.hp--;s.life=0;sfx('hit')}}if(boss&&Math.hypot(s.x-boss.x,s.y-boss.y)<20&&s.life>0){boss.hp--;s.life=0;sfx('hit')}}
+ for(let s of shots){s.x+=s.vx;s.y+=s.vy;s.life--;for(let e of enemies){if(Math.hypot(s.x-e.x,s.y-e.y)<14&&s.life>0){e.hp--;s.life=0;butterflyBurst(s.x,s.y);sfx('hit')}}if(boss&&Math.hypot(s.x-boss.x,s.y-boss.y)<20&&s.life>0){boss.hp--;s.life=0;butterflyBurst(s.x,s.y);sfx('hit')}}
  shots=shots.filter(s=>s.life>0&&s.x>0&&s.x<WORLD_W&&s.y>0&&s.y<WORLD_H);
+ for(let p of impactBursts){p.x+=p.vx;p.y+=p.vy;p.vx*=.91;p.vy=p.vy*.91+.015;p.life--;}impactBursts=impactBursts.filter(p=>p.life>0);
  enemies=enemies.filter(e=>e.hp>0);
  if(level===0&&encounterActive&&enemies.length===0){encounterActive=false;questStage++;saveGame();if(questStage===1)startDialog('Mantequilla',['¡Eso es, Mimi! ¡El primer grupo está vencido!','Seguí los puntitos brillantes. ¡Nos esperan más adelante!']);else if(questStage===2)startDialog('Mantequilla',['¡Lo lograste otra vez! ¡Sos increíble!','Ahora los puntitos nos llevan hasta la Bruja Coqueta.']);}
  if(level===0&&bossSpawned&&boss&&boss.hp<=0){boss=null;door=true;questStage=3;sfx('win');startDialog('Mimi',['¡La Bruja Coqueta está derrotada!','¡El primer mundo está a salvo! Vamos, Mantequilla.']);saveGame();}
@@ -613,31 +616,93 @@ function update(){
  updateHUD();
  if(frame-lastSaveFrame>300&&scene==='game'&&!dialog){saveGame();lastSaveFrame=frame;}
 }
-function draw(){if(scene==='intro'||scene==='pause'){box(0,0,480,300,'#62b8ce');for(let i=0;i<7;i++){x.fillStyle='rgba(255,255,255,.22)';x.beginPath();x.ellipse(45+i*75,42+(i%3)*12,42,9,0,0,Math.PI*2);x.fill()}box(0,190,480,110,'#7fc65e');box(0,220,480,80,'#60465a');box(0,210,480,12,'#a8da77');for(let i=0;i<480;i+=12){box(i,210,7,4,i%24?'#80bd61':'#b8e47b')}house(38,98,0);house(340,110,1);tree(255,205,1);tree(430,190,2);for(let i=0;i<15;i++)flower((i*37+8)%480,205+(i%4)*18,i%2?'#fff0a8':'#f7c4df');sprite(245,183,'mimi',1.35);sprite(278,183,'boy',1.35);sprite(219,202,'dog',.95);text('♥',258,151,'#ffb8d7',15);return;}if(scene==='cutscene'){
- // Cinemática dibujada como una escena de RPG: jardín, casa, sendero y personajes con puesta en escena.
- box(0,0,480,300,'#78b98a');box(0,182,480,118,'#9bc77b');
- // sendero curvo y capas de paisaje
- box(0,218,480,48,'#c6ad83');box(0,226,480,31,'#d7c49a');box(0,233,480,4,'rgba(255,244,205,.35)');
- // La misma casita detallada del mundo: madera, tejado a dos aguas, ventanas y chimenea.
- house(38,78,0);
- // arbustos y árboles laterales, sin saturar
- tree(18,178,1);tree(190,74,0);tree(456,166,2);
- for(let i=0;i<24;i++){let xx=(i*67+13)%480,yy=190+(i*29)%100;flower(xx,yy,i%2?'#f7c4df':'#fff0a8')}
- // avance conjunto: entran caminando desde la izquierda
- let walk=Math.min(1,cutTick/95), mimiX=90+walk*100, boyX=130+walk*100;
- // Mimi remains visible throughout the abduction, watching the villains take him.
- sprite(mimiX,207,'mimi',1.45);sprite(mimiX-24,225,'dog',1.0);if(cutTick<220)sprite(boyX,207,'boy',1.45)
- // rivales entran desde ambos lados y se acercan gradualmente
- let approach=Math.max(0,Math.min(1,(cutTick-105)/90));let v1x=440-approach*125,v2x=390-approach*95;
- if(cutTick>105){sprite(v1x,190,'villain',1.35);sprite(v2x,226,'villain',1.35);}
- if(cutTick>150&&cutTick<245){text('¡Ese chico viene con nosotras!',210,75,'#fff6df',9);text('¡Nosotras también queremos estar con él!',190,88,'#fff6df',8);}
- // destello mágico alrededor del chico cuando lo capturan
- if(cutTick>=190&&cutTick<270){for(let i=0;i<8;i++){let a=i*Math.PI/4+cutTick*.035;let px=boyX+Math.cos(a)*24,py=207+Math.sin(a)*23;flower(px,py,'#f7d4ff')}text('✦',boyX+20,170,'#fff0a8',16);text('✦',boyX-25,220,'#fff0a8',13)}
- // las rivales se lo llevan hacia la derecha; Mimi queda atrás
- if(cutTick>=220){let away=Math.min(1,(cutTick-220)/75);sprite(boyX+away*150,207-away*18,'boy',1.45);sprite(v1x+away*115,190-away*15,'villain',1.35);sprite(v2x+away*105,226-away*14,'villain',1.35);}
- if(cutTick>255){text('¡MIMI, AYUDAME!',155,145,'#fff6df',11);text('¡Voy a encontrarte!',165,163,'#ffe0ef',9)}
- // viñeta y título discreto para dar sensación de escena cinematográfica
- box(0,0,480,18,'rgba(30,20,38,.22)');box(0,282,480,18,'rgba(30,20,38,.22)');text('BOSQUE DE LOS RECUERDOS',12,13,'#fff0df',8);return;}cameraX=Math.max(0,Math.min(WORLD_W-480,mimi.x-240));cameraY=Math.max(0,Math.min(WORLD_H-300,mimi.y-(level===0?215:150)));x.save();x.translate(-Math.round(cameraX),-Math.round(cameraY));let pal=palettes[level];if(level===0){drawForestGround();drawForestRiver()}else{box(0,0,WORLD_W,WORLD_H,pal[0]);for(let i=0;i<320;i++){let xx=(i*71+Math.floor(frame*.15))%WORLD_W, yy=(i*43)%WORLD_H;box(xx,yy,2,2,pal[1])}}decor();if(level===0){drawForestBridge();drawForestPath();drawForestProps()} // capas del escenario
+function finishOpeningCinematic(){
+ if(scene!=='cutscene')return;
+ mimi.moving=false;
+ scene='game';
+ setupZone();
+ document.getElementById('app').classList.add('playing');
+ document.getElementById('titleMenu').style.display='none';
+ document.getElementById('dialog').style.display='none';
+ updateHUD();
+ startDialog('Mantequilla',['¡Guau, guau! ¡Mimi, no te preocupés!','Vamos a seguir sus huellas por el sendero. ¡Yo voy con vos!'],()=>saveGame());
+ saveGame();
+}
+function cineCaption(speaker,line){
+ box(12,238,456,46,'rgba(25,18,36,.96)');
+ x.strokeStyle='#e9c8dc';x.lineWidth=2;x.strokeRect(12.5,238.5,455,45);
+ box(22,247,3,24,'#ed9fc5');
+ text(speaker.toUpperCase(),34,252,'#ffd889',8);
+ text(line,34,270,'#fff5e9',9);
+}
+function drawOpeningCinematic(){
+ const t=cutTick,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)};
+ const walk=ease(t/72),arrival=ease((t-78)/100),spell=ease((t-225)/78),escape=ease((t-300)/95),finale=ease((t-382)/70);
+ const zoom=t<90?1.035+walk*.045:t<225?1.08+arrival*.09:t<382?1.17+spell*.035:1.19+finale*.15;
+ const shake=t>228&&t<270?Math.sin(t*1.8)*(1-(t-228)/42)*2.2:0;
+ x.fillStyle='#1d1930';x.fillRect(0,0,480,300);
+ x.save();x.translate(240+shake,150);x.scale(zoom,zoom);x.translate(-240,-150);
+ // Jardín de tarde, con capas de profundidad y luces cálidas.
+ const sky=x.createLinearGradient(0,0,0,205);sky.addColorStop(0,'#526b99');sky.addColorStop(.55,'#c18b9d');sky.addColorStop(1,'#f0c38e');box(0,0,480,300,'#6c9b70');x.fillStyle=sky;x.fillRect(0,0,480,190);
+ // Sol bajo y nubes escalonadas.
+ x.fillStyle='rgba(255,225,176,.18)';x.beginPath();x.arc(386,83,53,0,Math.PI*2);x.fill();x.fillStyle='#ffe1a6';x.beginPath();x.arc(386,83,22,0,Math.PI*2);x.fill();
+ for(let i=0;i<5;i++){let cx=(i*117+36-(t*.12)%590+590)%590-55,cy=35+(i%3)*23;box(cx,cy,38,6,'rgba(255,239,226,.48)');box(cx+9,cy-5,26,6,'rgba(255,239,226,.48)');box(cx+18,cy+6,25,4,'rgba(255,239,226,.32)')}
+ // Colinas lejanas y pradera.
+ x.fillStyle='#78946e';x.beginPath();x.moveTo(0,158);x.quadraticCurveTo(86,106,169,154);x.quadraticCurveTo(280,106,365,150);x.quadraticCurveTo(426,120,480,151);x.lineTo(480,221);x.lineTo(0,221);x.closePath();x.fill();
+ box(0,174,480,126,'#6d9a60');box(0,190,480,110,'#86b36b');
+ for(let i=0;i<17;i++){let xx=(i*43+8)%480,yy=171+(i*31)%45;box(xx,yy,10,3,'rgba(195,220,137,.35)');box(xx+5,yy-3,4,3,'rgba(220,226,157,.35)')}
+ // Camino de tierra que cruza el jardín y se pierde tras la casa.
+ x.fillStyle='#876b61';x.beginPath();x.moveTo(0,245);x.quadraticCurveTo(170,197,280,221);x.quadraticCurveTo(390,244,480,205);x.lineTo(480,300);x.lineTo(0,300);x.closePath();x.fill();
+ x.strokeStyle='#c4a27c';x.lineWidth=38;x.lineCap='round';x.beginPath();x.moveTo(-15,254);x.quadraticCurveTo(170,207,280,231);x.quadraticCurveTo(390,253,494,215);x.stroke();
+ x.strokeStyle='rgba(246,220,174,.35)';x.lineWidth=2;x.beginPath();x.moveTo(-10,238);x.quadraticCurveTo(170,191,280,215);x.quadraticCurveTo(390,237,490,200);x.stroke();
+ // Casita al fondo y cerca de madera: el escenario se siente como un lugar real.
+ house(322,78,1);
+ for(let i=0;i<9;i++){let fx=i*24+260;box(fx,174,4,24,'#755039');box(fx-2,174,8,3,'#c69a67')}
+ box(254,184,12,4,'#c69a67');
+ // Árboles en primer y segundo plano; sus copas se mueven con el viento.
+ tree(32,183,1);tree(93,168,2);tree(467,187,0);tree(277,145,1);
+ for(let i=0;i<30;i++){let xx=(i*71+19)%480,yy=196+(i*37)%92;flower(xx,yy,i%3===0?'#fff0b1':i%3===1?'#f4bfd8':'#e7a9a4')}
+ // Luciérnagas del atardecer.
+ for(let i=0;i<12;i++){let px=(i*47+Math.sin(t*.035+i)*8+480)%480,py=70+(i*29)%145+Math.sin(t*.045+i)*4;x.fillStyle=`rgba(255,244,171,${.35+.45*(.5+.5*Math.sin(t*.09+i))})`;x.fillRect(px,py,3,3)}
+ // Los protagonistas caminan juntos; Mantequilla trota a su lado.
+ const mx=155+walk*10+Math.sin(t*.06)*2,bx=229+walk*10+Math.sin(t*.06+1)*2;
+ mimi.moving=t<92;
+ if(t<386){
+   sprite(mx,218,'mimi',2.0);sprite(mx-39,238+Math.sin(t*.16)*2,'dog',1.35);
+   let boyX=bx+escape*156, boyY=218-spell*21-escape*4;
+   let boyAlpha=t<320?1:1-ease((t-320)/62);
+   if(boyAlpha>0){x.save();x.globalAlpha=boyAlpha;sprite(boyX,boyY,'boy',2.0);x.restore()}
+   // Dos rivales entran desde el fondo y se acercan al camino.
+   if(t>78){let v1=485-arrival*130+escape*125,v2=510-arrival*75+escape*116;let a=clamp((t-78)/20);x.save();x.globalAlpha=a;sprite(v1,203,'villain',1.85);sprite(v2,231,'villain',1.75);x.restore()}
+ }
+ // La captura: círculos mágicos, rayos curvos, partículas y un destello central.
+ if(t>=224&&t<342){
+  const cx=bx+spell*10,cy=190-spell*12,rr=19+spell*37+(Math.sin(t*.22)*3);
+  const glow=x.createRadialGradient(cx,cy,3,cx,cy,rr*1.8);glow.addColorStop(0,'rgba(255,250,218,.82)');glow.addColorStop(.35,'rgba(247,153,223,.36)');glow.addColorStop(1,'rgba(174,130,255,0)');x.fillStyle=glow;x.beginPath();x.arc(cx,cy,rr*1.8,0,Math.PI*2);x.fill();
+  for(let k=0;k<3;k++){x.strokeStyle=k===0?'rgba(255,238,185,.95)':k===1?'rgba(255,151,218,.85)':'rgba(177,156,255,.8)';x.lineWidth=k===0?2:1.3;x.beginPath();x.ellipse(cx,cy,rr+k*9,rr*.62+k*6,t*.035+k,0,Math.PI*2);x.stroke()}
+  for(let i=0;i<18;i++){let a=i*2.399+t*.075,rad=8+((t*1.2+i*13)%Math.max(20,rr+30));let px=cx+Math.cos(a)*rad,py=cy+Math.sin(a)*rad*.65;x.fillStyle=i%3===0?'#fff6c4':i%3===1?'#ff9ed9':'#c9b4ff';x.fillRect(px,py,2+(i%3),2+(i%2))}
+  if(t>250&&t<282){x.fillStyle=`rgba(255,247,219,${.15+.28*Math.sin((t-250)/32*Math.PI)})`;x.fillRect(-20,-20,520,340)}
+ }
+ // En el último plano, la cámara se acerca a Mimi: primero el rostro, luego su decisión.
+ if(t>=382){
+  const alpha=finale;x.fillStyle=`rgba(39,25,52,${.28*alpha})`;x.fillRect(0,0,480,300);
+  const g=x.createRadialGradient(208,175,12,208,175,170);g.addColorStop(0,'rgba(255,190,222,.22)');g.addColorStop(1,'rgba(32,18,43,0)');x.fillStyle=g;x.fillRect(0,0,480,300);
+  x.save();x.globalAlpha=alpha;sprite(215,230,'mimi',2.75);sprite(118,242,'dog',1.55);x.restore();
+  for(let i=0;i<9;i++){let a=i*.7+t*.025,rad=56+(i%3)*16,px=215+Math.cos(a)*rad,py=174+Math.sin(a)*rad*.58;text('✦',px,py,i%2?'#ffe3a8':'#ffc1e1',8)}
+ }
+ x.restore();
+ // Barras de cine y subtítulos permanecen fijas mientras cambia el encuadre.
+ box(0,0,480,24,'rgba(20,16,31,.92)');box(0,286,480,14,'rgba(20,16,31,.92)');
+ text('RESCATE DE AMOR',13,16,'#ffe0a4',8);text('TOCÁ PARA OMITIR  ›',354,16,'#ead7eb',7);
+ if(t<80)cineCaption('Narrador','Una tarde tranquila en el Bosque de los Recuerdos…');
+ else if(t<150)cineCaption('Vos','Me encanta caminar con vos, Mimi.');
+ else if(t<224)cineCaption('Rivales','¡Ese chico viene con nosotras! ¡Nosotras lo queremos!');
+ else if(t<310)cineCaption('Vos','¡Mimiiii! ¡Ayudame!');
+ else if(t<382)cineCaption('Mimi','¡No voy a dejar que se lo lleven!');
+ else cineCaption('Narrador','Y así comienza el rescate de amor.');
+ if(t>454){let a=clamp((t-454)/16);box(0,24,480,262,`rgba(20,13,29,${a*.8})`)}
+}
+function draw(){if(scene==='intro'||scene==='pause'){box(0,0,480,300,'#62b8ce');for(let i=0;i<7;i++){x.fillStyle='rgba(255,255,255,.22)';x.beginPath();x.ellipse(45+i*75,42+(i%3)*12,42,9,0,0,Math.PI*2);x.fill()}box(0,190,480,110,'#7fc65e');box(0,220,480,80,'#60465a');box(0,210,480,12,'#a8da77');for(let i=0;i<480;i+=12){box(i,210,7,4,i%24?'#80bd61':'#b8e47b')}house(38,98,0);house(340,110,1);tree(255,205,1);tree(430,190,2);for(let i=0;i<15;i++)flower((i*37+8)%480,205+(i%4)*18,i%2?'#fff0a8':'#f7c4df');sprite(245,183,'mimi',1.35);sprite(278,183,'boy',1.35);sprite(219,202,'dog',.95);text('♥',258,151,'#ffb8d7',15);return;}if(scene==='cutscene'){drawOpeningCinematic();return;}cameraX=Math.max(0,Math.min(WORLD_W-480,mimi.x-240));cameraY=Math.max(0,Math.min(WORLD_H-300,mimi.y-(level===0?215:150)));x.save();x.translate(-Math.round(cameraX),-Math.round(cameraY));let pal=palettes[level];if(level===0){drawForestGround();drawForestRiver()}else{box(0,0,WORLD_W,WORLD_H,pal[0]);for(let i=0;i<320;i++){let xx=(i*71+Math.floor(frame*.15))%WORLD_W, yy=(i*43)%WORLD_H;box(xx,yy,2,2,pal[1])}}decor();if(level===0){drawForestBridge();drawForestPath();drawForestProps()} // capas del escenario
  if(level===1){for(let i=0;i<24;i++){box(i*72,30+(i%3)*80,4,520,'rgba(180,220,255,.035)')}}if(level===2){for(let i=0;i<22;i++){box(i*78,45+(i%2)*35,48,20,'rgba(255,255,255,.18)')}}if(level===3){box(0,0,WORLD_W,WORLD_H,'rgba(28,13,49,.45)');for(let i=0;i<8;i++){text('✦',i*62+15,(i*41+frame)%280+10,'#e8c6ff',12)}}if(level===4){box(25,20,WORLD_W-50,WORLD_H-40,'rgba(42,22,48,.12)');for(let i=0;i<22;i++)box(50+i*72,20,5,WORLD_H-40,'rgba(255,210,160,.10)')}
  if(level===0){let target=getForestTarget();drawTrail(target);drawForestVillageDetails();drawForestPortal()}
  if(level===1&&zone===2){box(820,235,120,92,'#8b654e');box(830,245,100,72,'#c99a73');box(850,265,55,28,'#346d80');box(870,273,5,5,'#e4c85a');sprite(900,285,'grandpa',1.4)}
@@ -645,7 +710,8 @@ function draw(){if(scene==='intro'||scene==='pause'){box(0,0,480,300,'#62b8ce');
  if(level===4&&zone===2){sprite(1350,300,'boy',1.5);text('♥',1350,270,'#ff9cbd',16)}
  for(let e of enemies){sprite(e.x,e.y,e.type);for(let i=0;i<e.hp;i++)box(e.x-9+i*7,e.y-17,5,3,'#ffdb83')}
  if(boss){sprite(boss.x,boss.y,'boss',1.5);box(300,18,150,6,'#39213d');box(300,18,150*boss.hp/boss.max,6,'#f28bb9');text('JEFA',300,13,'#fff',8)}
- for(let s of shots){text('🦋',s.x-5,s.y+4,'#ffd4f0',12)}
+ for(let s of shots){let angle=Math.atan2(s.vy,s.vx);x.save();x.translate(s.x,s.y);x.rotate(angle);x.fillStyle='#f9a9dc';x.beginPath();x.ellipse(-3,-3,4,6,-.55,0,Math.PI*2);x.ellipse(-3,3,4,6,.55,0,Math.PI*2);x.fill();x.fillStyle='#fff4c9';x.fillRect(-1,-4,3,8);x.fillStyle='#fff';x.fillRect(-4,-5,2,2);x.restore()}
+ for(let p of impactBursts){let a=Math.max(0,p.life/p.max);if(p.hue===3){x.strokeStyle=`rgba(255,244,205,${a})`;x.lineWidth=2;x.beginPath();x.arc(p.x,p.y,p.size*(1-a*.45),0,Math.PI*2);x.stroke();}else{let colors=['#ffe9a8','#ff9ed2','#b8f1e1'];x.fillStyle=colors[p.hue];x.globalAlpha=a;x.fillRect(p.x,p.y,p.size,p.size);x.globalAlpha=1;}}
  for(let q of enemyShots){x.fillStyle=q.kind==='magic'?'#ff76c7':'#a9e8ff';x.beginPath();x.arc(q.x,q.y, q.kind==='magic'?6:4,0,Math.PI*2);x.fill();x.fillStyle='rgba(255,255,255,.75)';x.fillRect(q.x-1,q.y-1,2,2)}
  drawWaterEffects();sprite(dog.x,dog.y,'dog');sprite(mimi.x,mimi.y,'mimi');
  if(level===0){for(const n of npcs){sprite(n.x,n.y,'neighbor',1.05,n.variant);text(n.name,n.x-18,n.y-25,'#fff6d7',7)}let prop=nearbyForestProp(),near=nearbyNPC(),prompt=prop?prop.prompt:(near?'♡ ACERCATE Y TOCA HABLAR':'');let el=document.getElementById('npcPrompt');el.textContent=prompt;el.style.display=(scene==='game'&&prompt&&!dialog)?'block':'none';}else document.getElementById('npcPrompt').style.display='none';
@@ -667,6 +733,7 @@ function startNewGame(){audioStart();level=0;zone=0;hp=5;pots=0;questStage=0;enc
 function openMenu(){if(scene==='game'){saveGame();scene='pause';document.getElementById('app').classList.remove('playing');}else if(scene==='cutscene'){return;}document.getElementById('titleMenu').style.display='flex';refreshMenu();}
 function closeMenuToGame(){if(loadGame())return;}
 function loop(){update();draw();requestAnimationFrame(loop)}
+c.addEventListener('pointerdown',e=>{if(scene==='cutscene'&&cutTick>45){e.preventDefault();finishOpeningCinematic();}});
 function interact(){
  if(dialog){nextDialog();return}if(scene==='credits'){location.reload();return}if(scene!=='game')return;
  if(level===0){
@@ -707,11 +774,12 @@ document.getElementById('start').addEventListener('click',()=>{audioStart();if(s
 document.getElementById('dialog').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();nextDialog()});
 document.getElementById('attack').addEventListener('pointerdown',e=>{e.preventDefault();audioStart();attack()});
 document.getElementById('interact').addEventListener('pointerdown',e=>{e.preventDefault();audioStart();interact()});
+document.getElementById('heal').addEventListener('pointerdown',e=>{e.preventDefault();audioStart();heal()});
 const joy=document.getElementById('joystick'),stick=document.getElementById('stick');let joyPointer=null;
 function joyMove(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=r.width*.31,len=Math.hypot(dx,dy)||1,k=Math.min(1,max/len),vx=dx*k,vy=dy*k;stick.style.transform=`translate(${vx}px,${vy}px)`;keys.left=vx< -9;keys.right=vx>9;keys.up=vy< -9;keys.down=vy>9;}
 function joyEnd(){joyPointer=null;keys.up=keys.down=keys.left=keys.right=false;stick.style.transform='translate(0,0)'}
 joy.addEventListener('pointerdown',e=>{e.preventDefault();audioStart();joyPointer=e.pointerId;joy.setPointerCapture(e.pointerId);joyMove(e)});joy.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer){e.preventDefault();joyMove(e)}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>joy.addEventListener(ev,joyEnd));
-window.addEventListener('keydown',e=>{let map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',' ':'attack','e':'interact',Enter:'interact'};let v=map[e.key];if(v){e.preventDefault();audioStart();if(v==='attack'){attack();}else if(v==='interact')interact();else keys[v]=true}});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&scene==='cutscene'&&cutTick>45){e.preventDefault();finishOpeningCinematic();return;}let map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',' ':'attack','e':'interact','q':'heal',Enter:'interact'};let v=map[e.key];if(v){e.preventDefault();audioStart();if(v==='attack'){attack();}else if(v==='interact')interact();else if(v==='heal')heal();else keys[v]=true}});
 window.addEventListener('keyup',e=>{let map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(map[e.key])keys[map[e.key]]=false});
 // Start on a title screen, keep the game easy and welcoming.
 scene='intro';setupZone();updateHUD();document.getElementById('app').classList.remove('playing');refreshMenu();document.getElementById('musicToggle').textContent='♫ Música: '+(musicOn?'ACTIVADA':'DESACTIVADA');loop();
