@@ -60,8 +60,15 @@ function sprite(px,py,type,scale=1){
   // Chibi RPG sprites: silhouette, layered clothes, face, hair and small accessories.
   const skin=type==='grandpa'?'#d9a27f':'#f0bd9b';
   const shirt=type==='mimi'?'#f08fbd':type==='boy'?'#557eae':type==='lu'?'#9b83d5':type==='grandpa'?'#66899a':type==='neighbor'?(['#c56f72','#598f78','#d5a34f','#6b80b0','#a66f9c','#6e9ca6'][arguments[4]%6]):'#9b4e91';
-  // legs and shoes, slightly offset to suggest a walking pose
-  r(-7,10,6,10,'#594052');r(2,10,6,10,'#594052');r(-9,18,8,4,'#3c2b40');r(1,18,9,4,'#3c2b40');
+  // Animated walk cycle: alternating legs and a gentle body bob.
+  const isMoving = type==='mimi' ? !!mimi.moving : (type==='dog' ? true : (type==='neighbor'||type==='villain'||type==='boy'||type==='lu'||type==='grandpa') && (Math.floor(frame/18)%2===0));
+  const step = isMoving ? Math.floor(frame/6)%2 : 0;
+  const bob = isMoving ? (step ? -1.5 : 0) : (type==='mimi' ? Math.sin(frame*.07)*.35 : 0);
+  x.translate(0,bob);
+  if(isMoving){
+    if(step===0){r(-7,10,6,9,'#594052');r(2,12,6,8,'#594052');r(-9,18,8,4,'#3c2b40');r(2,19,8,4,'#3c2b40');}
+    else{r(-7,12,6,8,'#594052');r(2,10,6,9,'#594052');r(-9,19,8,4,'#3c2b40');r(1,18,8,4,'#3c2b40');}
+  }else{r(-7,10,6,10,'#594052');r(2,10,6,10,'#594052');r(-9,18,8,4,'#3c2b40');r(1,18,9,4,'#3c2b40');}
   // arms behind torso
   r(-12,1,5,12,skin);r(7,1,5,12,skin);
   // torso with outline and clothing panels
