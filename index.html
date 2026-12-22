@@ -90,7 +90,7 @@ const c=document.getElementById('game');c.width=960;c.height=600;const x=c.getCo
 const worlds=[['Bosque de los Recuerdos',['Sendero de las flores','Claro de los bichitos','Jardín escondido','Guarida de la Bruja Coqueta']],['Cueva de los Secretos',['Entrada de cristal','Galería brillante','Casita escondida','Sala de la Reina Vampira']],['Reino de las Nubes',['Islas flotantes','Pradera del cielo','Campo de flores de Lu','Nido del Hada Traviesa']],['La Pesadilla de Mimi',['Bosque de los relojes','Laberinto de sombras','Camino al despertar','Torre del sueño']],['Castillo del Amor',['Jardín de guardianes','Pasillos del castillo','Prisión del corazón','Salón de la Reina']]];
 let level=0,zone=0,unlockedLevels=1,hp=5,pots=0,dialog=null,dialogIndex=0,scene='intro',enemies=[],shots=[],enemyShots=[],impactBursts=[],frame=0,keys={},lastDir='down',boss=null,worldTick=0,door=false,ending=false;
 let lastAttackFrame=-999, hurtUntil=0;
-let questStage=0,encounterActive=false,bossSpawned=false,npcs=[],lastSaveFrame=0,forestFlags={},collectibles={};
+let questStage=0,encounterActive=false,bossSpawned=false,npcs=[],lastSaveFrame=0,forestFlags={},collectibles={},interior=false;
 const SAVE_KEY='rescateAmorSave_v2';
 let mimi={x:240,y:190,face:'down',moving:false},dog={x:215,y:204},boy={x:275,y:190},villains=[{x:365,y:145},{x:405,y:175}],cutTick=0;
 const palettes=[['#6eaa72','#b9d88a','#f3c6a0'],['#7566a7','#b4a2e2','#8dd7e7'],['#80b8d8','#d6eaff','#f5b8d9'],['#4d416d','#8870a5','#c0a4d8'],['#9d6b91','#e8a8c7','#e8c7a0']];
@@ -649,6 +649,53 @@ function closestForestRoutePoint(px,py){
  return best;
 }
 function nearbyForestProp(){let best=null,dist=58;for(const p of FOREST_PROPS){if(p.id!=='sign'&&forestFlags[p.id])continue;let d=Math.hypot(mimi.x-p.x,mimi.y-p.y);if(d<dist){best=p;dist=d}}return best;}
+function drawGrandpaHouseInterior(){
+ // Interior estilo RPG clásico: vista cenital, sin techo, con paredes y muebles visibles.
+ const left=805,top=218,w=190,h=224;
+ x.fillStyle='rgba(15,24,28,.38)';x.fillRect(left-9,top+8,w+18,h+10);
+ x.fillStyle='#654a3c';x.fillRect(left-7,top-7,w+14,h+14);
+ x.fillStyle='#b77e58';x.fillRect(left,top,w,h);
+ // Piso de madera con tablones y variación de tono.
+ for(let row=0;row<11;row++)for(let col=0;col<9;col++){
+  const px=left+col*21+(row%2)*3,py=top+row*20;
+  x.fillStyle=(row+col)%3===0?'#d6a16e':(row+col)%3===1?'#c88e60':'#d09a68';x.fillRect(px,py,20,19);
+  x.fillStyle='rgba(92,55,39,.22)';x.fillRect(px,py+18,20,1);
+ }
+ // Paredes interiores con ventanas, zócalos y cuadros.
+ x.fillStyle='#76503d';x.fillRect(left-5,top-7,w+10,15);x.fillRect(left-5,top-7,10,h+14);x.fillRect(left+w-5,top-7,10,h+14);
+ x.fillStyle='#e2b17b';x.fillRect(left+8,top+8,w-16,5);x.fillRect(left+8,top+h-13,w-16,5);
+ // Ventana azul de cueva y cortinas.
+ x.fillStyle='#503e49';x.fillRect(left+22,top+17,37,29);x.fillStyle='#80b8c8';x.fillRect(left+26,top+21,29,21);x.fillStyle='#d4e8df';x.fillRect(left+39,top+21,2,21);x.fillRect(left+26,top+31,29,2);
+ x.fillStyle='#9d5d62';x.fillRect(left+18,top+15,5,33);x.fillRect(left+58,top+15,5,33);
+ // Alfombra central.
+ x.fillStyle='#75475b';x.fillRect(left+43,top+93,104,82);x.fillStyle='#c88b87';x.fillRect(left+48,top+98,94,72);x.strokeStyle='#f1c99b';x.lineWidth=2;x.strokeRect(left+53,top+103,84,62);
+ // Mesa de billar protagonista: marco de madera, paño verde, troneras y bolas.
+ const tx=left+52,ty=top+111,tw=86,th=48;
+ x.fillStyle='#51372c';x.fillRect(tx-5,ty-5,tw+10,th+10);x.fillStyle='#a66b42';x.fillRect(tx-3,ty-3,tw+6,th+6);x.fillStyle='#276b55';x.fillRect(tx,ty,tw,th);
+ x.fillStyle='#163e38';for(const [bx,by] of [[tx+4,ty+4],[tx+tw-4,ty+4],[tx+4,ty+th-4],[tx+tw-4,ty+th-4]]){x.beginPath();x.arc(bx,by,3,0,Math.PI*2);x.fill()}
+ x.fillStyle='#f7e8c5';for(const [bx,by,col] of [[tx+25,ty+17,'#f3d34f'],[tx+44,ty+28,'#e85e58'],[tx+63,ty+16,'#f5f0e8'],[tx+51,ty+9,'#4c83d8']]){x.fillStyle=col;x.beginPath();x.arc(bx,by,3.1,0,Math.PI*2);x.fill();x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=.8;x.stroke()}
+ // Estante con libros, lámpara cálida, sillón y maceta.
+ x.fillStyle='#70462f';x.fillRect(left+139,top+20,35,12);x.fillRect(left+142,top+17,4,18);x.fillRect(left+167,top+17,4,18);
+ for(let i=0;i<5;i++){x.fillStyle=['#a64f5c','#547d91','#d3a34f','#6b8758','#80618e'][i];x.fillRect(left+145+i*5,top+20,4,10)}
+ x.fillStyle='#694532';x.fillRect(left+22,top+65,38,20);x.fillStyle='#b77a58';x.fillRect(left+25,top+62,32,17);x.fillStyle='#d9a27c';x.fillRect(left+29,top+65,24,10);
+ x.fillStyle='#6a5138';x.fillRect(left+150,top+82,21,24);x.fillStyle='#9a6c47';x.fillRect(left+152,top+78,17,8);x.fillStyle='#5d9b60';x.fillRect(left+157,top+69,6,12);x.fillStyle='#83bd6b';x.fillRect(left+151,top+72,7,6);x.fillRect(left+162,top+68,7,7);
+ // Puerta inferior abierta: la salida queda claramente identificada.
+ x.fillStyle='#51372e';x.fillRect(left+77,top+h-9,36,15);x.fillStyle='#d4a16d';x.fillRect(left+81,top+h-7,28,8);x.fillStyle='#f5d18a';x.fillRect(left+103,top+h-4,3,3);
+ text('CASITA DEL ABUELITO',left+48,top-17,'#fff0cf',8);
+}
+function drawGrandpaHouseExterior(){
+ const hx=820,hy=235;
+ // Casa de piedra y madera incrustada en la galería de la cueva.
+ x.fillStyle='rgba(10,18,24,.34)';x.beginPath();x.ellipse(hx+82,hy+111,112,17,0,0,Math.PI*2);x.fill();
+ x.fillStyle='#7c695d';x.fillRect(hx+8,hy+34,150,77);x.fillStyle='#c28b62';x.fillRect(hx+17,hy+42,132,62);
+ x.fillStyle='#583e36';x.beginPath();x.moveTo(hx,hy+43);x.lineTo(hx+80,hy-10);x.lineTo(hx+166,hy+43);x.closePath();x.fill();
+ x.fillStyle='#a95c54';x.beginPath();x.moveTo(hx+8,hy+40);x.lineTo(hx+80,hy-3);x.lineTo(hx+158,hy+40);x.lineTo(hx+148,hy+47);x.lineTo(hx+80,hy+10);x.lineTo(hx+18,hy+48);x.closePath();x.fill();
+ for(let i=0;i<6;i++){x.strokeStyle='rgba(255,204,160,.45)';x.lineWidth=2;x.beginPath();x.moveTo(hx+20+i*22,hy+35-i*5);x.lineTo(hx+37+i*17,hy+44-i*3);x.stroke()}
+ x.fillStyle='#4b3430';x.fillRect(hx+67,hy+65,28,39);x.fillStyle='#8b5a43';x.fillRect(hx+70,hy+68,22,33);x.fillStyle='#f1cf88';x.fillRect(hx+86,hy+84,3,3);
+ x.fillStyle='#5a4140';x.fillRect(hx+25,hy+54,22,20);x.fillStyle='#82c3d0';x.fillRect(hx+28,hy+57,16,14);x.fillStyle='#e9d8b6';x.fillRect(hx+35,hy+57,2,14);x.fillRect(hx+28,hy+63,16,2);
+ x.fillStyle='#88766a';for(let i=0;i<5;i++){x.fillRect(hx+10+i*30,hy+103,23,7);x.fillStyle='#b8a28c';x.fillRect(hx+12+i*30,hy+104,18,3);x.fillStyle='#88766a'}
+ text('CASITA DEL ABUELITO',hx+25,hy+126,'#f7e4c6',8);
+}
 function decor(){
  if(level===0){
   // Bosque alrededor de la aldea: grupos de árboles con claros para caminar.
@@ -703,7 +750,7 @@ function initNeighbors(){
  ];
  const rosters={
   1:[
-   {id:'abuelito',giftId:'keychain',x:900,y:285,name:'Abuelito',spriteType:'grandpa',zone:2,variant:0,lines:['¡Holaaa, Mimi! ¡Qué alegría verte, mi niña!','Nunca dejés de sonreír ni de perseguir lo que te hace feliz. Sos muy valiente.','Quiero regalarte mi llaverito de la bola número cuatro. Lo guardé con mucho cariño para vos.']},
+   {id:'abuelito',giftId:'keychain',x:900,y:300,name:'Abuelito',spriteType:'grandpa',zone:2,variant:0,lines:['¡Holaaa, Mimi! ¡Qué alegría verte, mi niña!','Nunca dejés de sonreír ni de perseguir lo que te hace feliz. Sos muy valiente.','Quiero regalarte mi llaverito de la bola número cuatro. Lo guardé con mucho cariño para vos.']},
    {id:'cora',giftId:'crystal',x:1510,y:560,name:'Cora, la minera',variant:5,zone:1,lines:['¡Cuidado con esos cristales, Mimi! Algunos llevan siglos aquí.','Encontré uno pequeñito que brilla como tus ojos. Quiero que lo llevés.']}
   ],
   2:[
@@ -752,6 +799,7 @@ function drawWaterEffects(){
 }
 function blocked(px,py){
  const r=9;
+ if(interior){if(px<816||px>984||py<228||py>432)return true;const tx=857,ty=329,tw=96,th=58;if(px+r>tx&&px-r<tx+tw&&py+r>ty&&py-r<ty+th)return true;return false;}
  for(const b of solids()){if(px+r>b.x&&px-r<b.x+b.w&&py+r>b.y&&py-r<b.y+b.h)return true;}
  const trees=level===0?FOREST_TREES.filter(v=>!(v[0]===1320&&v[1]===920)):TREE_POSITIONS;
  for(const t of trees){if(Math.hypot(px-t[0],py-(t[1]+11))<19)return true;}
@@ -774,7 +822,7 @@ function blocked(px,py){
 function startDialog(s,lines,cb){dialog={s,lines,cb};dialogIndex=0;document.getElementById('speaker').textContent=s;document.getElementById('line').textContent=lines[0];document.getElementById('dialog').style.display='block';sfx('talk')}
 function nextDialog(){if(!dialog)return;dialogIndex++;if(dialogIndex>=dialog.lines.length){let cb=dialog.cb;dialog=null;document.getElementById('dialog').style.display='none';if(cb)cb()}else {document.getElementById('line').textContent=dialog.lines[dialogIndex];sfx('talk')}}
 function setupZone(){
- enemies=[];shots=[];enemyShots=[];boss=null;door=false;encounterActive=false;bossSpawned=false;
+ interior=false;enemies=[];shots=[];enemyShots=[];boss=null;door=false;encounterActive=false;bossSpawned=false;
  if(level===0){mimi.x=90;mimi.y=420;dog.x=62;dog.y=437;questStage=0;}
  else {mimi.x=70;mimi.y=300;dog.x=42;dog.y=315;}
  initNeighbors();
@@ -993,16 +1041,16 @@ function draw(){if(scene==='intro'||scene==='pause'){
  }if(scene==='cutscene'){drawOpeningCinematic();return;}cameraX=Math.max(0,Math.min(WORLD_W-480,mimi.x-240));cameraY=Math.max(0,Math.min(WORLD_H-300,mimi.y-(level===0?215:150)));x.save();x.translate(-Math.round(cameraX),-Math.round(cameraY));let pal=palettes[level];if(level===0){drawForestGround();drawForestRiver();drawForestPath();drawForestBridge();decor();drawForestProps()}else{box(0,0,WORLD_W,WORLD_H,pal[0]);for(let i=0;i<320;i++){let xx=(i*71+Math.floor(frame*.15))%WORLD_W, yy=(i*43)%WORLD_H;box(xx,yy,2,2,pal[1])}decor()} // capas de atrás hacia delante
  if(level===1){for(let i=0;i<24;i++){box(i*72,30+(i%3)*80,4,520,'rgba(180,220,255,.035)')}}if(level===2){for(let i=0;i<22;i++){box(i*78,45+(i%2)*35,48,20,'rgba(255,255,255,.18)')}}if(level===3){box(0,0,WORLD_W,WORLD_H,'rgba(28,13,49,.45)');for(let i=0;i<8;i++){text('✦',i*62+15,(i*41+frame)%280+10,'#e8c6ff',12)}}if(level===4){box(25,20,WORLD_W-50,WORLD_H-40,'rgba(42,22,48,.12)');for(let i=0;i<22;i++)box(50+i*72,20,5,WORLD_H-40,'rgba(255,210,160,.10)')}
  if(level===0){let target=getForestTarget();drawTrail(target);drawForestVillageDetails();drawForestPortal()}
- if(level===1&&zone===2){box(820,235,120,92,'#8b654e');box(830,245,100,72,'#c99a73');box(850,265,55,28,'#346d80');box(870,273,5,5,'#e4c85a')}
+ if(level===1&&zone===2){if(interior)drawGrandpaHouseInterior();else drawGrandpaHouseExterior()}
  if(level===4&&zone===2){sprite(1350,300,'boy',1.5);text('♥',1350,270,'#ff9cbd',16)}
- for(let e of enemies){sprite(e.x,e.y,e.type);for(let i=0;i<e.hp;i++)box(e.x-9+i*7,e.y-17,5,3,'#ffdb83')}
- if(boss){sprite(boss.x,boss.y,'boss',1.5);box(300,18,150,6,'#39213d');box(300,18,150*boss.hp/boss.max,6,'#f28bb9');text('JEFA',300,13,'#fff',8)}
+ if(!interior)for(let e of enemies){sprite(e.x,e.y,e.type);for(let i=0;i<e.hp;i++)box(e.x-9+i*7,e.y-17,5,3,'#ffdb83')}
+ if(boss&&!interior){sprite(boss.x,boss.y,'boss',1.5);box(300,18,150,6,'#39213d');box(300,18,150*boss.hp/boss.max,6,'#f28bb9');text('JEFA',300,13,'#fff',8)}
  for(let s of shots){let angle=Math.atan2(s.vy,s.vx);x.save();x.translate(s.x,s.y);x.rotate(angle);x.fillStyle='#f9a9dc';x.beginPath();x.ellipse(-3,-3,4,6,-.55,0,Math.PI*2);x.ellipse(-3,3,4,6,.55,0,Math.PI*2);x.fill();x.fillStyle='#fff4c9';x.fillRect(-1,-4,3,8);x.fillStyle='#fff';x.fillRect(-4,-5,2,2);x.restore()}
  for(let p of impactBursts){let a=Math.max(0,p.life/p.max);if(p.hue===3){x.strokeStyle=`rgba(255,244,205,${a})`;x.lineWidth=2;x.beginPath();x.arc(p.x,p.y,p.size*(1-a*.45),0,Math.PI*2);x.stroke();}else{let colors=['#ffe9a8','#ff9ed2','#b8f1e1'];x.fillStyle=colors[p.hue];x.globalAlpha=a;x.fillRect(p.x,p.y,p.size,p.size);x.globalAlpha=1;}}
  for(let q of enemyShots){x.fillStyle=q.kind==='magic'?'#ff76c7':'#a9e8ff';x.beginPath();x.arc(q.x,q.y, q.kind==='magic'?6:4,0,Math.PI*2);x.fill();x.fillStyle='rgba(255,255,255,.75)';x.fillRect(q.x-1,q.y-1,2,2)}
  drawWaterEffects();sprite(dog.x,dog.y,'dog');sprite(mimi.x,mimi.y,'mimi');if(level===0)drawForestPortalForeground();
- for(const n of npcs){if(n.zone!==undefined&&n.zone!==zone)continue;sprite(n.x,n.y,n.spriteType||'neighbor',n.spriteType==='grandpa'?1.35:n.spriteType==='lu'?1.25:1.05,n.variant||0);text(n.name,n.x-24,n.y-25,'#fff6d7',7);if(n.giftId&&!collectibles[n.giftId]){let sparkle=10+Math.sin(frame*.12+n.x)*2;text('✦',n.x+11,n.y-35-sparkle*.18,'#ffe39a',10)}}
- let near=nearbyNPC(),prop=level===0?nearbyForestProp():null,prompt=prop?prop.prompt:(near?'♡ ACERCATE Y TOCA HABLAR':'');let el=document.getElementById('npcPrompt');el.textContent=prompt;el.style.display=(scene==='game'&&prompt&&!dialog)?'block':'none';
+ for(const n of npcs){if(n.zone!==undefined&&n.zone!==zone)continue;if(interior&&n.id!=='abuelito')continue;sprite(n.x,n.y,n.spriteType||'neighbor',n.spriteType==='grandpa'?1.35:n.spriteType==='lu'?1.25:1.05,n.variant||0);text(n.name,n.x-24,n.y-25,'#fff6d7',7);if(n.giftId&&!collectibles[n.giftId]){let sparkle=10+Math.sin(frame*.12+n.x)*2;text('✦',n.x+11,n.y-35-sparkle*.18,'#ffe39a',10)}}
+ let near=nearbyNPC(),prop=level===0?nearbyForestProp():null,houseDoor=level===1&&zone===2&&!interior&&Math.hypot(mimi.x-900,mimi.y-352)<58,exitHouse=interior&&mimi.y>390&&Math.abs(mimi.x-900)<55,prompt=houseDoor?'⌂ ENTRAR A LA CASITA':exitHouse?'↩ SALIR DE LA CASITA':prop?prop.prompt:(near?'♡ ACERCATE Y TOCA HABLAR':'');let el=document.getElementById('npcPrompt');el.textContent=prompt;el.style.display=(scene==='game'&&prompt&&!dialog)?'block':'none';
  if(door&&level!==0){box(WORLD_W-112,245,70,92,'#6b536f');box(WORLD_W-103,253,52,79,'#b68bc0');box(WORLD_W-95,261,36,71,'#332842');text('SALIDA',WORLD_W-104,350,'#fff',8)}
  if(scene==='credits'){box(cameraX,cameraY,480,300,'#382444');text('FIN ♥',cameraX+210,cameraY+65,'#ffd8ed',25);sprite(cameraX+155,cameraY+155,'grandpa',1.5);sprite(cameraX+220,cameraY+155,'lu',1.5);sprite(cameraX+280,cameraY+155,'mimi',1.5);sprite(cameraX+320,cameraY+155,'boy',1.5);sprite(cameraX+365,cameraY+175,'dog',1.5);text('El amor siempre encuentra el camino.',cameraX+80,cameraY+245,'#fff0d8',12);}
 if(scene==='dead'){box(cameraX,cameraY,480,300,'rgba(24,16,34,.80)');text('MIMI SE QUEDÓ SIN CORAZONES',cameraX+78,cameraY+125,'#ffe0ef',12);text('Este mundo volverá a comenzar…',cameraX+111,cameraY+151,'#fff4d9',9);}
@@ -1042,12 +1090,12 @@ function openCollectibles(){renderCollectibles();document.getElementById('mainMe
 function closeCollectibles(){document.getElementById('collectPanel').style.display='none';document.getElementById('levelsPanel').style.display='none';document.getElementById('mainMenuPanel').style.display='block';}
 function saveGame(){
  if(scene!=='game'&&scene!=='cutscene')return;
- try{const data={mapVersion:9,collectibleLayout:2,level,zone,unlockedLevels,hp,pots,questStage,encounterActive,bossSpawned,forestFlags,collectibles,savedFrame:frame,mimi:{x:mimi.x,y:mimi.y},dog:{x:dog.x,y:dog.y},enemies,boss,door,scene:'game',savedAt:Date.now()};localStorage.setItem(SAVE_KEY,JSON.stringify(data));refreshMenu();}catch(e){}
+ try{const data={mapVersion:9,collectibleLayout:2,level,zone,unlockedLevels,hp,pots,questStage,encounterActive,bossSpawned,forestFlags,collectibles,interior,savedFrame:frame,mimi:{x:mimi.x,y:mimi.y},dog:{x:dog.x,y:dog.y},enemies,boss,door,scene:'game',savedAt:Date.now()};localStorage.setItem(SAVE_KEY,JSON.stringify(data));refreshMenu();}catch(e){}
 }
 function hasSave(){try{return !!localStorage.getItem(SAVE_KEY)}catch(e){return false}}
 function refreshMenu(){const b=document.getElementById('continueGame');if(b)b.disabled=!hasSave();renderLevelMenu();}
 function loadGame(){
- try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);level=Math.max(0,Math.min(4,d.level|0));unlockedLevels=Math.max(level+1,Math.max(1,Math.min(5,Number.isFinite(d.unlockedLevels)?d.unlockedLevels:1)));zone=Math.max(0,Math.min(3,d.zone|0));hp=Math.max(1,Math.min(5,d.hp|0));pots=d.pots|0;questStage=d.questStage|0;encounterActive=!!d.encounterActive;bossSpawned=!!d.bossSpawned;forestFlags=d.forestFlags&&typeof d.forestFlags==='object'?d.forestFlags:{};collectibles=d.collectibleLayout===2&&d.collectibles&&typeof d.collectibles==='object'?d.collectibles:{};renderCollectibles();mimi={...mimi,...d.mimi};dog={...dog,...d.dog};if(level===0&&(d.mapVersion||0)<3){mimi.y+=100;dog.y+=100;if(Array.isArray(d.enemies))d.enemies=d.enemies.map(e=>({...e,y:e.y+100}));if(d.boss)d.boss={...d.boss,y:d.boss.y+100};}const savedFrame=Number.isFinite(d.savedFrame)?d.savedFrame:0;enemies=Array.isArray(d.enemies)?d.enemies.map(e=>({...e,wakeAt:Math.max(0,(e.wakeAt||0)-savedFrame),lastShot:(e.lastShot||0)-savedFrame})):[];boss=d.boss?{...d.boss,lastShot:(d.boss.lastShot||0)-savedFrame}:null;door=!!d.door;shots=[];wasInWater=inWater(mimi.x,mimi.y);footstepFrame=frame;initNeighbors();scene='game';document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';dialog=null;updateHUD();refreshMenu();saveGame();return true;}catch(e){return false;}
+ try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);level=Math.max(0,Math.min(4,d.level|0));unlockedLevels=Math.max(level+1,Math.max(1,Math.min(5,Number.isFinite(d.unlockedLevels)?d.unlockedLevels:1)));zone=Math.max(0,Math.min(3,d.zone|0));hp=Math.max(1,Math.min(5,d.hp|0));pots=d.pots|0;questStage=d.questStage|0;encounterActive=!!d.encounterActive;bossSpawned=!!d.bossSpawned;forestFlags=d.forestFlags&&typeof d.forestFlags==='object'?d.forestFlags:{};collectibles=d.collectibleLayout===2&&d.collectibles&&typeof d.collectibles==='object'?d.collectibles:{};renderCollectibles();mimi={...mimi,...d.mimi};dog={...dog,...d.dog};if(level===0&&(d.mapVersion||0)<3){mimi.y+=100;dog.y+=100;if(Array.isArray(d.enemies))d.enemies=d.enemies.map(e=>({...e,y:e.y+100}));if(d.boss)d.boss={...d.boss,y:d.boss.y+100};}const savedFrame=Number.isFinite(d.savedFrame)?d.savedFrame:0;enemies=Array.isArray(d.enemies)?d.enemies.map(e=>({...e,wakeAt:Math.max(0,(e.wakeAt||0)-savedFrame),lastShot:(e.lastShot||0)-savedFrame})):[];boss=d.boss?{...d.boss,lastShot:(d.boss.lastShot||0)-savedFrame}:null;door=!!d.door;interior=!!d.interior&&level===1&&zone===2;shots=[];wasInWater=inWater(mimi.x,mimi.y);footstepFrame=frame;initNeighbors();scene='game';document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';dialog=null;updateHUD();refreshMenu();saveGame();return true;}catch(e){return false;}
 }
 function startNewGame(){audioStart();level=0;zone=0;unlockedLevels=1;hp=5;pots=0;questStage=0;encounterActive=false;bossSpawned=false;forestFlags={};collectibles={};renderCollectibles();scene='cutscene';cutTick=0;dialog=null;shots=[];enemies=[];wasInWater=false;footstepFrame=frame;mimi.x=205;mimi.y=300;boy.x=275;boy.y=207;dog.x=220;dog.y=225;setupZone();scene='cutscene';document.getElementById('app').classList.remove('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';updateHUD();saveGame();}
 function openMenu(){if(scene==='game'){saveGame();scene='pause';document.getElementById('app').classList.remove('playing');}else if(scene==='cutscene'){return;}document.getElementById('titleMenu').style.display='flex';closeCollectibles();refreshMenu();}
@@ -1056,6 +1104,10 @@ function loop(){update();draw();requestAnimationFrame(loop)}
 c.addEventListener('pointerdown',e=>{if(scene==='cutscene'&&cutTick>45){e.preventDefault();finishOpeningCinematic();}});
 function interact(){
  if(dialog){nextDialog();return}if(scene==='credits'){location.reload();return}if(scene!=='game')return;
+ if(level===1&&zone===2){
+  if(!interior&&Math.hypot(mimi.x-900,mimi.y-352)<58){interior=true;mimi.x=900;mimi.y=408;dog.x=875;dog.y=421;saveGame();startDialog('Narrador',['Mimi abre la puerta de la casita escondida.','Al entrar, la vista cambia al interior: el techo desaparece y una cálida luz ilumina la mesa de billar.']);return;}
+  if(interior&&mimi.y>398&&Math.abs(mimi.x-900)<48){interior=false;mimi.x=900;mimi.y=356;dog.x=875;dog.y=369;saveGame();startDialog('Mimi',['¡Gracias, Abuelito! Volveré a visitarte.']);return;}
+ }
  if(level===0){
   let prop=nearbyForestProp();
   if(prop){
