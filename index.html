@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><title>Rescate de Amor</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#171323;color:#fff;font-family:ui-monospace,Menlo,monospace;display:flex;justify-content:center;min-height:100vh;min-height:100dvh;touch-action:none;overflow:hidden}#app{width:min(100vw,1100px);height:100vh;height:100dvh;padding:8px;display:flex;flex-direction:column;gap:6px}header{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#f7d6ec}h1{font-size:16px;margin:3px 0;color:#ffdbef;letter-spacing:1px}#screen{position:relative;border:4px solid #665071;border-radius:8px;overflow:hidden;background:#20233a;box-shadow:0 0 0 3px #30223b;aspect-ratio:16/9;flex:1;min-height:0}canvas{display:block;width:100%;height:100%;image-rendering:pixelated}#hud{position:absolute;top:7px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:2px 2px #261b32;font-size:12px}.hearts{color:#ff789f;letter-spacing:2px;font-size:17px}.hudright{text-align:right;color:#fff0d2}#dialog{position:absolute;left:4%;right:4%;bottom:3%;background:rgba(29,22,44,.96);border:3px solid #f0c7df;border-radius:7px;padding:10px 12px;min-height:78px;display:none;box-shadow:0 4px #130f1d}#speaker{font-weight:bold;color:#ffd2e9;margin-bottom:5px}#line{font-size:13px;line-height:1.45}#hint{font-size:10px;color:#c9b8d4;text-align:right;margin-top:4px}.controls{position:absolute;inset:0;display:none;justify-content:space-between;align-items:flex-end;padding:0 10px 10px;gap:8px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none;z-index:4}.joystick{width:112px;height:112px;border:3px solid rgba(241,213,232,.72);border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(150,120,166,.65),rgba(42,34,58,.78));position:relative;pointer-events:auto;touch-action:none;box-shadow:0 4px 12px #211a2b;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.stick{position:absolute;width:48px;height:48px;left:29px;top:29px;border-radius:50%;border:2px solid #f5d6e8;background:linear-gradient(145deg,#b57aab,#684d7b);box-shadow:0 3px 0 #33243d;pointer-events:none;transform:translate(0,0)}.ctl{border:2px solid rgba(220,195,230,.62);background:rgba(61,49,80,.68);color:white;border-radius:9px;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px #211a2b;touch-action:none}.ctl:active,.ctl.down{background:#80608d;transform:translateY(2px);box-shadow:0 1px #211a2b}.empty{visibility:hidden}.actions{display:flex;gap:7px;align-items:center;pointer-events:auto}.actions .ctl{width:52px;height:52px;border-radius:50%;font-size:12px;font-weight:bold}.actions .heal{width:48px;height:48px;font-size:11px}.attack{background:#a64e83;border-color:#e9a8d0}.interact{background:#39796d;border-color:#83c9ad}.heal{background:#8b6b39;border-color:#f3d58a}.heal:disabled{opacity:.42;filter:grayscale(.7)}.small{font-size:10px;color:#bcaec8;text-align:center}button#start{background:#e18bb7;color:#28192c;border:0;border-radius:8px;padding:9px 14px;font-weight:bold;font-family:inherit}
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#171323;color:#fff;font-family:ui-monospace,Menlo,monospace;display:flex;justify-content:center;min-height:100vh;min-height:100dvh;touch-action:none;overflow:hidden}#app{width:min(100vw,1100px);height:100vh;height:100dvh;padding:8px;display:flex;flex-direction:column;gap:6px}header{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#f7d6ec}h1{font-size:16px;margin:3px 0;color:#ffdbef;letter-spacing:1px}#screen{position:relative;border:4px solid #665071;border-radius:8px;overflow:hidden;background:#20233a;box-shadow:0 0 0 3px #30223b;aspect-ratio:16/9;flex:1;min-height:0}canvas{display:block;width:100%;height:100%;image-rendering:auto}#hud{position:absolute;top:7px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:2px 2px #261b32;font-size:12px}.hearts{color:#ff789f;letter-spacing:2px;font-size:17px}.hudright{text-align:right;color:#fff0d2}#dialog{position:absolute;left:4%;right:4%;bottom:3%;background:rgba(29,22,44,.96);border:3px solid #f0c7df;border-radius:7px;padding:10px 12px;min-height:78px;display:none;box-shadow:0 4px #130f1d}#speaker{font-weight:bold;color:#ffd2e9;margin-bottom:5px}#line{font-size:13px;line-height:1.45}#hint{font-size:10px;color:#c9b8d4;text-align:right;margin-top:4px}.controls{position:absolute;inset:0;display:none;justify-content:space-between;align-items:flex-end;padding:0 10px 10px;gap:8px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none;z-index:4}.joystick{width:112px;height:112px;border:3px solid rgba(241,213,232,.72);border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(150,120,166,.65),rgba(42,34,58,.78));position:relative;pointer-events:auto;touch-action:none;box-shadow:0 4px 12px #211a2b;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.stick{position:absolute;width:48px;height:48px;left:29px;top:29px;border-radius:50%;border:2px solid #f5d6e8;background:linear-gradient(145deg,#b57aab,#684d7b);box-shadow:0 3px 0 #33243d;pointer-events:none;transform:translate(0,0)}.ctl{border:2px solid rgba(220,195,230,.62);background:rgba(61,49,80,.68);color:white;border-radius:9px;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px #211a2b;touch-action:none}.ctl:active,.ctl.down{background:#80608d;transform:translateY(2px);box-shadow:0 1px #211a2b}.empty{visibility:hidden}.actions{display:flex;gap:7px;align-items:center;pointer-events:auto}.actions .ctl{width:52px;height:52px;border-radius:50%;font-size:12px;font-weight:bold}.actions .heal{width:48px;height:48px;font-size:11px}.attack{background:#a64e83;border-color:#e9a8d0}.interact{background:#39796d;border-color:#83c9ad}.heal{background:#8b6b39;border-color:#f3d58a}.heal:disabled{opacity:.42;filter:grayscale(.7)}.small{font-size:10px;color:#bcaec8;text-align:center}button#start{background:#e18bb7;color:#28192c;border:0;border-radius:8px;padding:9px 14px;font-weight:bold;font-family:inherit}
 #app.playing .controls{display:flex}#app.playing #hud{display:flex}#app:not(.playing) #hud{display:none}
 #titleMenu{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(12,18,32,.12),rgba(20,12,32,.42));padding:12px}
 #app.playing #titleMenu{display:none}
@@ -11,7 +11,18 @@
 .menuBtn{display:block;width:100%;padding:10px 12px;margin:7px 0;border:2px solid #ffdf9a;border-radius:6px;background:linear-gradient(#e7a84d,#ba683d);color:#2e1c2a;font: bold 13px ui-monospace,monospace;text-shadow:0 1px rgba(255,255,255,.3);box-shadow:0 3px #6a3e43;touch-action:manipulation}
 .menuBtn.secondary{background:linear-gradient(#b987bd,#765c91);border-color:#e9c8ec;color:#fff5fb;box-shadow:0 3px #43334e}
 .menuBtn:disabled{opacity:.38;filter:grayscale(1);box-shadow:none}
-.menuHint{font-size:9px;line-height:1.5;color:#d9c4db;margin-top:10px}
+ .menuHint{font-size:9px;line-height:1.5;color:#d9c4db;margin-top:10px}
+#collectPanel{width:min(470px,95%);max-height:calc(100% - 10px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+#collectPanel .menuTitle{font-size:clamp(17px,3.4vw,24px)}
+.collectIntro{font-size:10px;line-height:1.5;color:#e4d6e8;margin:5px 0 12px}
+.collectGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;text-align:center}
+.collectTile{min-width:0;min-height:82px;padding:7px 4px;border:1px solid rgba(255,224,176,.42);border-radius:6px;background:linear-gradient(150deg,rgba(100,76,112,.72),rgba(43,35,61,.92));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.collectTile.owned{border-color:#f3d18e;background:linear-gradient(150deg,rgba(129,95,103,.9),rgba(62,47,69,.96));box-shadow:inset 0 0 0 1px rgba(255,221,151,.14)}
+.collectIcon{font-size:22px;line-height:1.1;filter:drop-shadow(1px 2px #261b32)}
+.collectName{font-size:8px;line-height:1.25;color:#fff2dd;overflow-wrap:anywhere}
+.collectState{font-size:7px;color:#cdbbd3}
+.collectProgress{font-size:11px;color:#ffe4a7;margin:7px 0 10px}
+#collectPanel .menuBtn{margin-top:12px}
 .npcPrompt{position:absolute;top:34px;left:50%;transform:translateX(-50%);padding:4px 8px;background:rgba(36,27,46,.8);border:1px solid #f5d2e5;border-radius:5px;color:#fff0c9;font-size:10px;display:none;pointer-events:none;z-index:3}#footer{display:flex;justify-content:space-between;align-items:center;color:#bbaac6;font-size:10px}
 
 @media (orientation:landscape){
@@ -31,18 +42,32 @@
 }
 .rotateNotice{display:none;position:fixed;inset:0;z-index:20;background:#171323;align-items:center;justify-content:center;text-align:center;padding:28px;color:#ffe0ef;font-size:16px;line-height:1.6}
 .rotateNotice span{display:block;font-size:34px;margin-bottom:12px}
-</style></head><body><div class="rotateNotice"><div><span>↻ 📱</span>Girā tu teléfono de lado para jugar a <b>Rescate de Amor</b> en horizontal.</div></div><main id="app"><header><div><h1>RESCATE DE AMOR</h1><span>Una aventura para Mimi ♡</span></div><button id="start">☰ MENÚ</button></header><div id="screen"><canvas id="game" width="480" height="300"></canvas><div id="titleMenu"><div class="menuPanel"><div class="menuTitle">RESCATE DE AMOR</div><div class="menuSub">Una aventura para Mimi ♡</div><button class="menuBtn" id="newGame">▶ INICIAR JUEGO</button><button class="menuBtn secondary" id="continueGame">CONTINUAR</button><button class="menuBtn secondary" id="musicToggle">♫ Música: ACTIVADA</button><div class="menuHint">Explora, conoce a los vecinos y sigue las lucecitas para rescatar a quien más querés.<br>El progreso se guarda automáticamente en este dispositivo.</div></div></div><div class="npcPrompt" id="npcPrompt">♡ Acercate y toca HABLAR</div><div id="hud"><div><div id="world">Bosque de los Recuerdos</div><div class="hearts" id="hearts">♥♥♥♥♥</div></div><div class="hudright"><div id="zone">Zona 1 de 4</div><div id="inventory">🏺 0</div></div></div><div id="dialog"><div id="speaker"></div><div id="line"></div><div id="hint">Toca INTERACTUAR para continuar</div></div></div><div class="controls"><div class="joystick" id="joystick" aria-label="Joystick de movimiento"><div class="stick" id="stick"></div></div><div class="actions"><button class="ctl attack" id="attack">🦋<br>ATACAR</button><button class="ctl interact" id="interact">♡<br>HABLAR</button><button class="ctl heal" id="heal" title="Usar una vasija para recuperar corazones">✚<br>CURAR</button></div></div></div><div id="footer"><span>Muévete · dispara mariposas · explora</span><span>♫ Música retro y efectos · Hecho con cariño ♡</span></div></main>
+</style></head><body><div class="rotateNotice"><div><span>↻ 📱</span>Girā tu teléfono de lado para jugar a <b>Rescate de Amor</b> en horizontal.</div></div><main id="app"><header><div><h1>RESCATE DE AMOR</h1><span>Una aventura para Mimi ♡</span></div><button id="start">☰ MENÚ</button></header><div id="screen"><canvas id="game" width="480" height="300"></canvas><div id="titleMenu"><div class="menuPanel"><div class="menuTitle">RESCATE DE AMOR</div><div class="menuSub">Una aventura para Mimi ♡</div><button class="menuBtn" id="newGame">▶ INICIAR JUEGO</button><button class="menuBtn secondary" id="continueGame">CONTINUAR</button><button class="menuBtn secondary" id="openCollectibles">🎁 COLECCIONABLES <span id="collectCount">0/12</span></button><button class="menuBtn secondary" id="musicToggle">♫ Música: ACTIVADA</button><div class="menuHint">Explora la aldea, conoce a sus vecinos y recibe pequeños recuerdos. El progreso se guarda automáticamente en este dispositivo.</div></div><div class="menuPanel" id="collectPanel" style="display:none"><div class="menuTitle">RECUERDOS DE MIMI</div><div class="collectIntro">Cada vecino guarda un regalito especial. Hablá con ellos para completar tu colección.</div><div class="collectProgress" id="collectProgress">0 de 12 recuerdos encontrados</div><div class="collectGrid" id="collectGrid"></div><button class="menuBtn secondary" id="backMenu">← VOLVER AL MENÚ</button></div></div><div class="npcPrompt" id="npcPrompt">♡ Acercate y toca HABLAR</div><div id="hud"><div><div id="world">Bosque de los Recuerdos</div><div class="hearts" id="hearts">♥♥♥♥♥</div></div><div class="hudright"><div id="zone">Zona 1 de 4</div><div id="inventory">🏺 0</div></div></div><div id="dialog"><div id="speaker"></div><div id="line"></div><div id="hint">Toca INTERACTUAR para continuar</div></div></div><div class="controls"><div class="joystick" id="joystick" aria-label="Joystick de movimiento"><div class="stick" id="stick"></div></div><div class="actions"><button class="ctl attack" id="attack">🦋<br>ATACAR</button><button class="ctl interact" id="interact">♡<br>HABLAR</button><button class="ctl heal" id="heal" title="Usar una vasija para recuperar corazones">✚<br>CURAR</button></div></div></div><div id="footer"><span>Muévete · dispara mariposas · explora</span><span>♫ Música retro y efectos · Hecho con cariño ♡</span></div></main>
 <script>
 (()=>{
 document.addEventListener('selectstart',e=>e.preventDefault());
-const c=document.getElementById('game'),x=c.getContext('2d');x.imageSmoothingEnabled=false;
+const c=document.getElementById('game');c.width=960;c.height=600;const x=c.getContext('2d');x.scale(2,2);x.imageSmoothingEnabled=true;
 const worlds=[['Bosque de los Recuerdos',['Sendero de las flores','Claro de los bichitos','Jardín escondido','Guarida de la Bruja Coqueta']],['Cueva de los Secretos',['Entrada de cristal','Galería brillante','Casita escondida','Sala de la Reina Vampira']],['Reino de las Nubes',['Islas flotantes','Pradera del cielo','Campo de flores de Lu','Nido del Hada Traviesa']],['La Pesadilla de Mimi',['Bosque de los relojes','Laberinto de sombras','Camino al despertar','Torre del sueño']],['Castillo del Amor',['Jardín de guardianes','Pasillos del castillo','Prisión del corazón','Salón de la Reina']]];
 let level=0,zone=0,hp=5,pots=0,dialog=null,dialogIndex=0,scene='intro',enemies=[],shots=[],enemyShots=[],impactBursts=[],frame=0,keys={},lastDir='down',boss=null,worldTick=0,door=false,ending=false;
 let lastAttackFrame=-999, hurtUntil=0;
-let questStage=0,encounterActive=false,bossSpawned=false,npcs=[],lastSaveFrame=0,forestFlags={};
+let questStage=0,encounterActive=false,bossSpawned=false,npcs=[],lastSaveFrame=0,forestFlags={},collectibles={};
 const SAVE_KEY='rescateAmorSave_v2';
 let mimi={x:240,y:190,face:'down',moving:false},dog={x:215,y:204},boy={x:275,y:190},villains=[{x:365,y:145},{x:405,y:175}],cutTick=0;
 const palettes=[['#6eaa72','#b9d88a','#f3c6a0'],['#7566a7','#b4a2e2','#8dd7e7'],['#80b8d8','#d6eaff','#f5b8d9'],['#4d416d','#8870a5','#c0a4d8'],['#9d6b91','#e8a8c7','#e8c7a0']];
+const COLLECTIBLE_ITEMS=[
+ {id:'glasses',name:'Lentes de exploradora',icon:'🕶️',desc:'Para mirar cada rincón de la aventura.'},
+ {id:'compass',name:'Brújula de bolsillo',icon:'🧭',desc:'Un pequeño regalo para no perder el camino.'},
+ {id:'shell',name:'Caracol del arroyo',icon:'🐚',desc:'Lía lo encontró junto al agua.'},
+ {id:'badge',name:'Insignia valiente',icon:'🛡️',desc:'Un recuerdo de tu primera gran aventura.'},
+ {id:'feather',name:'Pluma de luciérnaga',icon:'🪶',desc:'Brilla suavemente al caer la noche.'},
+ {id:'paw',name:'Medallita de Mantequilla',icon:'🐾',desc:'Una huellita dorada para tu compañero.'},
+ {id:'mushroom',name:'Broche de honguito',icon:'🍄',desc:'Pablito lo hizo con mucho cariño.'},
+ {id:'flower',name:'Prendedor de flor',icon:'🌸',desc:'Una flor rosada de la aldea.'},
+ {id:'clover',name:'Trébol de la suerte',icon:'🍀',desc:'Tito dice que trae buena fortuna.'},
+ {id:'bracelet',name:'Pulsera de la abuela',icon:'📿',desc:'Un abrazo de Abuela Cata para el camino.'},
+ {id:'crystal',name:'Cristal del bosque',icon:'💎',desc:'Un fragmento que guarda luz del bosque.'},
+ {id:'ribbon',name:'Lazo del sendero',icon:'🎀',desc:'Un detalle especial para Mimi.'}
+];
 // Audio retro original: se activa con el primer toque del jugador (política de Safari/iOS).
 let audioCtx=null,musicTimer=null,musicStep=0,musicOn=true,currentMusicTrack='';
 let footstepFrame=-999,wasInWater=false,waterEffectUntil=0,deathRespawnFrame=0;
@@ -200,7 +225,10 @@ function tree(px,py,variant=0){
   if((r+c0+variant)%4===0){x.fillStyle=col[3];x.fillRect(xx+1,yy+1,4,3)}
   if((r*3+c0+variant)%11===0){x.fillStyle=col[4];x.fillRect(xx+2,yy+1,3,2)}
   if((r+c0)%5===0){x.fillStyle='rgba(17,62,43,.45)';x.fillRect(xx+6,yy+5,2,2)}
+  if((r*5+c0+variant)%13===0){x.fillStyle='rgba(224,245,174,.55)';x.fillRect(xx+2,yy+2,2,2)}
  }
+ // Pequeñas hojas redondeadas en la copa: suavizan el contorno sin perder el pixel-art.
+ x.fillStyle=col[3];for(const [hx,hy,hr] of [[-27,-24,4],[-19,-43,5],[-2,-56,4],[18,-43,5],[29,-25,4],[-13,-8,4],[13,-7,4]]){x.beginPath();x.arc(hx,hy,hr,0,Math.PI*2);x.fill()}
  // destellos y hojas sueltas
  x.fillStyle=col[4];x.fillRect(-17,-47,5,3);x.fillRect(7,-42,4,3);x.fillRect(22,-23,4,3);x.fillStyle=col[3];x.fillRect(-25,-24,5,3);x.fillRect(0,-54,5,3);
  x.restore();
@@ -318,7 +346,12 @@ function drawForestPath(){
  const branch2=()=>{x.moveTo(485,435);x.quadraticCurveTo(485,385,485,335)};
  const branch3=()=>{x.moveTo(575,500);x.quadraticCurveTo(620,570,690,625);x.lineTo(725,720)};
  const branch4=()=>{x.moveTo(345,420);x.quadraticCurveTo(355,470,360,490)};
- for(const b of [branch1,branch2,branch3,branch4]){strokeRoad(b,14,'#7d6148');strokeRoad(b,10,'#ad8058');strokeRoad(b,7,'#c9a071');strokeRoad(b,1,'rgba(245,220,178,.25)')}
+ const branch5=()=>{x.moveTo(95,420);x.quadraticCurveTo(72,475,118,535);x.quadraticCurveTo(165,590,270,590)};
+ const branch6=()=>{x.moveTo(680,505);x.quadraticCurveTo(760,540,820,590);x.quadraticCurveTo(880,625,930,635)};
+ const branch7=()=>{x.moveTo(1190,675);x.quadraticCurveTo(1280,610,1370,602);x.quadraticCurveTo(1450,594,1510,630)};
+ const branch8=()=>{x.moveTo(1535,720);x.quadraticCurveTo(1610,790,1710,815);x.quadraticCurveTo(1800,830,1875,770)};
+ const branch9=()=>{x.moveTo(1880,545);x.quadraticCurveTo(1980,585,2070,555);x.quadraticCurveTo(2150,530,2210,470)};
+ for(const b of [branch1,branch2,branch3,branch4,branch5,branch6,branch7,branch8,branch9]){strokeRoad(b,22,'#6c6948');strokeRoad(b,16,'#97704e');strokeRoad(b,11,'#c49a6b');strokeRoad(b,2,'rgba(245,220,178,.28)')}
  // Pequena placita de piedras alrededor del pozo comunal.
  x.fillStyle='#9b8a68';x.beginPath();x.ellipse(360,460,54,27,-.08,0,Math.PI*2);x.fill();x.fillStyle='#b9a47b';x.beginPath();x.ellipse(360,457,47,21,-.08,0,Math.PI*2);x.fill();
  for(let i=0;i<34;i++){let a=i*.73,rx=43+(i%3)*4,ry=16+(i%2)*3,px=360+Math.cos(a)*rx,py=457+Math.sin(a)*ry;x.fillStyle=i%2?'#9b8b70':'#d0bb91';x.fillRect(px,py,5,3)}
@@ -333,6 +366,9 @@ function drawForestPath(){
   const px=a[0]+(b[0]-a[0])*t+(i%2?12:-12),py=a[1]+(b[1]-a[1])*t+(i%3-1)*8;
   x.fillStyle='rgba(112,73,49,.22)';x.fillRect(px,py,3,2);x.fillStyle='rgba(255,225,178,.27)';x.fillRect(px+4,py-2,2,2);
  }
+ // Hileras irregulares de losas en las calles secundarias, como antiguos caminos de aldea.
+ for(let i=0;i<18;i++){let t=i/17,px=95+(270-95)*t,py=420+(590-420)*t;x.fillStyle='#a99a79';x.beginPath();x.ellipse(px,py,4+(i%3),2.5,(i%2)*.3,0,Math.PI*2);x.fill();x.fillStyle='rgba(255,245,211,.35)';x.fillRect(px-2,py-1,3,1)}
+ for(let i=0;i<15;i++){let t=i/14,px=680+(930-680)*t,py=505+(635-505)*t;x.fillStyle='#a99a79';x.beginPath();x.ellipse(px,py,4,2.5,.2,0,Math.PI*2);x.fill()}
  x.restore();
 }
 function drawForestVillageDetails(){
@@ -404,6 +440,14 @@ function drawForestPortal(){
  // Dos cristales pequeños iluminan la entrada y proyectan color sobre las piedras.
  for(const side of [-1,1]){let gx=cx+side*72,gy=base-22;x.fillStyle='rgba(139,229,225,.15)';x.beginPath();x.arc(gx,gy,14+Math.sin(frame*.08)*2,0,Math.PI*2);x.fill();x.fillStyle=unlocked?'#ffe29b':'#8bd8dc';x.beginPath();x.moveTo(gx,gy-9);x.lineTo(gx+5,gy);x.lineTo(gx,gy+7);x.lineTo(gx-5,gy);x.closePath();x.fill();x.fillStyle='rgba(255,255,255,.65)';x.fillRect(gx-1,gy-6,2,4)}
 }
+function drawForestPortalForeground(){
+ const cx=FOREST_PORTAL.x,base=FOREST_PORTAL.y+68;
+ // Umbral delantero: se dibuja por encima de los pies para dar profundidad real al arco.
+ x.fillStyle='#4b5148';x.fillRect(cx-64,base-4,128,12);
+ x.fillStyle='#aa9775';x.fillRect(cx-59,base-4,118,7);
+ for(let i=0;i<12;i++){let bx=cx-55+i*10;x.fillStyle=i%2?'#c5ad83':'#897b64';x.fillRect(bx,base-3,7,8);x.fillStyle='rgba(255,245,215,.28)';x.fillRect(bx+1,base-3,3,2)}
+ x.fillStyle='#53654c';for(const side of [-1,1]){x.fillRect(cx+side*66-2,base-8,5,7);x.fillRect(cx+side*59-3,base+7,7,3)}
+}
 function closestForestRoutePoint(px,py){
  let best={distance:Infinity,x:FOREST_ROUTE_POINTS[0][0],y:FOREST_ROUTE_POINTS[0][1],index:0};
  for(let i=0;i<FOREST_ROUTE_POINTS.length-1;i++){
@@ -452,18 +496,18 @@ function getForestTarget(){
 }
 function initNeighbors(){
  npcs=[
-  {x:315,y:340,name:'Doña Rosa',variant:0,lines:['¡Hola, Mimi! ¡Bienvenida a la Aldea del Roble!','Aquí vivimos tranquilitos, entre flores y árboles. Seguí el caminito de tierra para llegar al bosque.']},
-  {x:555,y:360,name:'Don Tomás',variant:1,lines:['¡Buenas, muchacha! Esta es una aldea pequeña, pero siempre hay alguien dispuesto a ayudar.','Más adelante aparecen bichitos traviesos. ¡No dejés de moverte!']},
-  {x:355,y:540,name:'Lía',variant:2,lines:['¡Hola! Me gusta venir a mirar el arroyo.','El puente de madera te lleva al otro lado del bosque. ¡Cuidá a Mantequilla!']},
-  {x:900,y:890,name:'Mateo',variant:3,lines:['¡Qué aventura tan bonita!','Por el camino de tierra vas a encontrar dos grupos de bichitos y luego a la jefa. ¡Ánimo!']},
-  {x:1840,y:860,name:'Señora Elba',variant:4,lines:['¡Mimi! ¡Qué alegría verte!','La salida está pasando el claro. ¡Ya casi lo lográs!']},
-  {x:2180,y:1150,name:'Nico',variant:5,lines:['¡Hola! ¿Ese perrito se llama Mantequilla? ¡Qué nombre más lindo!','Vi mariposas luminosas cerca del sendero.']},
-  {x:755,y:760,name:'Pablito',variant:1,lines:['¡Estoy buscando honguitos para mi sopa!','Pero los bichitos del sendero están un poco revoltosos.']},
-  {x:1450,y:300,name:'Marta',variant:4,lines:['Mi casita tiene flores en la ventana.','La Bruja Coqueta vive más allá del gran claro. ¡Tené cuidado!']},
-  {x:1950,y:440,name:'Tito',variant:3,lines:['¡Qué bonito perrito!','Si seguís las lucecitas vas a encontrar el camino correcto.']},
-  {x:360,y:1180,name:'Abuela Cata',variant:2,lines:['¡Mimi, mi niña! Llevate un poquito de ánimo.','¡No te rindás! Cada paso te acerca a quien querés rescatar.']},
-  {x:1600,y:1280,name:'Rafa',variant:5,lines:['Escuché un ruido raro cerca del bosque profundo.','Creo que la jefa está preparando algo.']},
-  {x:2060,y:1200,name:'Inés',variant:0,lines:['¡Hola! Qué alegría ver gente nueva por aquí.','El sendero luminoso te llevará hasta la salida.']}
+  {id:'rosa',giftId:'glasses',x:315,y:340,name:'Doña Rosa',variant:0,lines:['¡Hola, Mimi! ¡Bienvenida a la Aldea del Roble!','Aquí vivimos tranquilitos, entre flores y árboles. Seguí el caminito de tierra para llegar al bosque.']},
+  {id:'tomas',giftId:'compass',x:555,y:360,name:'Don Tomás',variant:1,lines:['¡Buenas, muchacha! Esta es una aldea pequeña, pero siempre hay alguien dispuesto a ayudar.','Más adelante aparecen bichitos traviesos. ¡No dejés de moverte!']},
+  {id:'lia',giftId:'shell',x:355,y:540,name:'Lía',variant:2,lines:['¡Hola! Me gusta venir a mirar el arroyo.','El puente de madera te lleva al otro lado del bosque. ¡Cuidá a Mantequilla!']},
+  {id:'mateo',giftId:'badge',x:900,y:890,name:'Mateo',variant:3,lines:['¡Qué aventura tan bonita!','Por el camino de tierra vas a encontrar dos grupos de bichitos y luego a la jefa. ¡Ánimo!']},
+  {id:'elba',giftId:'feather',x:1840,y:860,name:'Señora Elba',variant:4,lines:['¡Mimi! ¡Qué alegría verte!','La salida está pasando el claro. ¡Ya casi lo lográs!']},
+  {id:'nico',giftId:'paw',x:2180,y:1150,name:'Nico',variant:5,lines:['¡Hola! ¿Ese perrito se llama Mantequilla? ¡Qué nombre más lindo!','Vi mariposas luminosas cerca del sendero.']},
+  {id:'pablito',giftId:'mushroom',x:755,y:760,name:'Pablito',variant:1,lines:['¡Estoy buscando honguitos para mi sopa!','Pero los bichitos del sendero están un poco revoltosos.']},
+  {id:'marta',giftId:'flower',x:1450,y:300,name:'Marta',variant:4,lines:['Mi casita tiene flores en la ventana.','La Bruja Coqueta vive más allá del gran claro. ¡Tené cuidado!']},
+  {id:'tito',giftId:'clover',x:1950,y:440,name:'Tito',variant:3,lines:['¡Qué bonito perrito!','Si seguís las lucecitas vas a encontrar el camino correcto.']},
+  {id:'cata',giftId:'bracelet',x:360,y:1180,name:'Abuela Cata',variant:2,lines:['¡Mimi, mi niña! Llevate un poquito de ánimo.','¡No te rindás! Cada paso te acerca a quien querés rescatar.']},
+  {id:'rafa',giftId:'crystal',x:1600,y:1280,name:'Rafa',variant:5,lines:['Escuché un ruido raro cerca del bosque profundo.','Creo que la jefa está preparando algo.']},
+  {id:'ines',giftId:'ribbon',x:2060,y:1200,name:'Inés',variant:0,lines:['¡Hola! Qué alegría ver gente nueva por aquí.','El sendero luminoso te llevará hasta la salida.']}
  ];
 }
 function nearbyNPC(){let best=null,dist=62;for(const n of npcs){let d=Math.hypot(mimi.x-n.x,mimi.y-n.y);if(d<dist){best=n;dist=d}}return best;}
@@ -518,7 +562,7 @@ function spawnForestWave(stage){
  encounterActive=true;
  startDialog('Mantequilla',stage===0?['¡Guau! ¡Mimi, mirá! ¡Hay bichitos en el claro!','No vienen todos de golpe. ¡Movete por el sendero y usá tus mariposas mágicas!']:['¡Muy bien, Mimi! ¡Los primeros bichitos ya no molestan!','El camino sigue por el puente y llega a otro claro. ¡Vamos con cuidado!']);
 }
-function spawnForestBoss(){boss={x:2280,y:300,hp:14,max:14,cool:0};bossSpawned=true;startDialog('Narrador',['Al final del sendero aparece la Bruja Coqueta.','¡Se encuentra al otro lado del claro! ¡Mimi, preparate para esquivar sus hechizos!']);}
+function spawnForestBoss(){boss={x:2115,y:300,hp:14,max:14,cool:0};bossSpawned=true;startDialog('Narrador',['Al final del sendero aparece la Bruja Coqueta.','¡Se encuentra al otro lado del claro! ¡Mimi, preparate para esquivar sus hechizos!']);}
 function updateHUD(){document.getElementById('world').textContent=worlds[level][0];document.getElementById('zone').textContent=`Zona ${zone+1} de 4`;document.getElementById('hearts').textContent='♥'.repeat(hp)+'♡'.repeat(5-hp);document.getElementById('inventory').textContent='🏺 '+pots;const b=document.getElementById('heal');if(b){b.disabled=pots<=0||hp>=5;b.innerHTML='✚<br>CURAR';b.title=pots<=0?'No tenés vasijas de curación':(hp>=5?'Ya tenés todos los corazones':`Usar una vasija (${pots} disponibles)`);}}
 function heal(){if(dialog||scene!=='game')return;if(hp>=5){startDialog('Mimi',['¡Estoy llena de energía! No necesito curarme todavía.']);return;}if(pots<=0){startDialog('Mimi',['No me quedan vasijas de curación. ¡Tengo que encontrar una!']);return;}pots--;const before=hp;hp=Math.min(5,hp+2);sfx('heal');updateHUD();saveGame();startDialog('Mimi',[`¡Una vasija mágica! Recuperé ${hp-before} corazón${hp-before===1?'':'es'}.`,`Me quedan ${pots} vasija${pots===1?'':'s'} de curación. ¡Vamos, Mantequilla!`]);}
 function butterflyBurst(px,py){for(let i=0;i<14;i++){let a=Math.PI*2*i/14+(Math.random()-.5)*.22,sp=1.1+Math.random()*2.1;impactBursts.push({x:px,y:py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:18+Math.random()*10,max:28,size:2+Math.random()*2.5,hue:i%3});}impactBursts.push({x:px,y:py,vx:0,vy:0,life:12,max:12,size:13,hue:3});}
@@ -599,7 +643,11 @@ function update(){
  }
  if(boss){
   let dx=mimi.x-boss.x,dy=mimi.y-boss.y,d=Math.hypot(dx,dy)||1;
-  if(d>92){let nx=boss.x+dx/d*.31,ny=boss.y+dy/d*.31;if(!blocked(nx,ny)){boss.x=nx;boss.y=ny}}
+  if(d>92){let nx=boss.x+dx/d*.31,ny=boss.y+dy/d*.31;
+   // El arco del portal tiene una zona física reservada: la jefa no puede invadirlo ni taparlo.
+   if(level===0){const pcx=FOREST_PORTAL.x,pcy=FOREST_PORTAL.y,pr=126,pd=Math.hypot(nx-pcx,ny-pcy)||1;if(pd<pr){nx=pcx+(nx-pcx)/pd*pr;ny=pcy+(ny-pcy)/pd*pr;}}
+   if(!blocked(nx,ny)){boss.x=nx;boss.y=ny}}
+
   // La Bruja dispara abanicos mágicos en dirección a Mimi.
   if(frame-(boss.lastShot||0)>125){let base=Math.atan2(dy,dx);for(let a of [-.42,-.2,0,.2,.42])enemyShots.push({x:boss.x,y:boss.y-10,vx:Math.cos(base+a)*2.15,vy:Math.sin(base+a)*2.15,life:190,kind:'magic'});boss.lastShot=frame;sfx('attack')}
   if(d<31&&frame>hurtUntil&&frame%60===0)takeDamage();
@@ -702,7 +750,15 @@ function drawOpeningCinematic(){
  else cineCaption('Narrador','Y así comienza el rescate de amor.');
  if(t>454){let a=clamp((t-454)/16);box(0,24,480,262,`rgba(20,13,29,${a*.8})`)}
 }
-function draw(){if(scene==='intro'||scene==='pause'){box(0,0,480,300,'#62b8ce');for(let i=0;i<7;i++){x.fillStyle='rgba(255,255,255,.22)';x.beginPath();x.ellipse(45+i*75,42+(i%3)*12,42,9,0,0,Math.PI*2);x.fill()}box(0,190,480,110,'#7fc65e');box(0,220,480,80,'#60465a');box(0,210,480,12,'#a8da77');for(let i=0;i<480;i+=12){box(i,210,7,4,i%24?'#80bd61':'#b8e47b')}house(38,98,0);house(340,110,1);tree(255,205,1);tree(430,190,2);for(let i=0;i<15;i++)flower((i*37+8)%480,205+(i%4)*18,i%2?'#fff0a8':'#f7c4df');sprite(245,183,'mimi',1.35);sprite(278,183,'boy',1.35);sprite(219,202,'dog',.95);text('♥',258,151,'#ffb8d7',15);return;}if(scene==='cutscene'){drawOpeningCinematic();return;}cameraX=Math.max(0,Math.min(WORLD_W-480,mimi.x-240));cameraY=Math.max(0,Math.min(WORLD_H-300,mimi.y-(level===0?215:150)));x.save();x.translate(-Math.round(cameraX),-Math.round(cameraY));let pal=palettes[level];if(level===0){drawForestGround();drawForestRiver()}else{box(0,0,WORLD_W,WORLD_H,pal[0]);for(let i=0;i<320;i++){let xx=(i*71+Math.floor(frame*.15))%WORLD_W, yy=(i*43)%WORLD_H;box(xx,yy,2,2,pal[1])}}decor();if(level===0){drawForestBridge();drawForestPath();drawForestProps()} // capas del escenario
+function draw(){if(scene==='intro'||scene==='pause'){
+  // Menú con un recorte vivo de la Aldea del Roble, en vez de un fondo plano.
+  box(0,0,480,300,'#7db9cf');x.save();x.scale(.42,.42);x.translate(-250,-100);drawForestGround();drawForestRiver();decor();drawForestBridge();drawForestPath();drawForestVillageDetails();drawForestProps();x.restore();
+  box(0,0,480,300,'rgba(16,23,39,.22)');
+  let haze=x.createLinearGradient(0,0,0,300);haze.addColorStop(0,'rgba(24,25,47,.05)');haze.addColorStop(1,'rgba(27,17,34,.42)');x.fillStyle=haze;x.fillRect(0,0,480,300);
+  for(let i=0;i<11;i++){let px=(i*47+Math.sin(frame*.025+i)*9+480)%480,py=30+(i*31)%240+Math.sin(frame*.04+i)*5;x.fillStyle=`rgba(255,240,174,${.28+.42*(.5+.5*Math.sin(frame*.07+i))})`;x.fillRect(px,py,3,3)}
+  sprite(235,244,'mimi',1.55);sprite(269,245,'boy',1.55);sprite(211,260,'dog',1.12);text('♥',251,210,'#ffb8d7',15);
+  return;
+ }if(scene==='cutscene'){drawOpeningCinematic();return;}cameraX=Math.max(0,Math.min(WORLD_W-480,mimi.x-240));cameraY=Math.max(0,Math.min(WORLD_H-300,mimi.y-(level===0?215:150)));x.save();x.translate(-Math.round(cameraX),-Math.round(cameraY));let pal=palettes[level];if(level===0){drawForestGround();drawForestRiver()}else{box(0,0,WORLD_W,WORLD_H,pal[0]);for(let i=0;i<320;i++){let xx=(i*71+Math.floor(frame*.15))%WORLD_W, yy=(i*43)%WORLD_H;box(xx,yy,2,2,pal[1])}}decor();if(level===0){drawForestBridge();drawForestPath();drawForestProps()} // capas del escenario
  if(level===1){for(let i=0;i<24;i++){box(i*72,30+(i%3)*80,4,520,'rgba(180,220,255,.035)')}}if(level===2){for(let i=0;i<22;i++){box(i*78,45+(i%2)*35,48,20,'rgba(255,255,255,.18)')}}if(level===3){box(0,0,WORLD_W,WORLD_H,'rgba(28,13,49,.45)');for(let i=0;i<8;i++){text('✦',i*62+15,(i*41+frame)%280+10,'#e8c6ff',12)}}if(level===4){box(25,20,WORLD_W-50,WORLD_H-40,'rgba(42,22,48,.12)');for(let i=0;i<22;i++)box(50+i*72,20,5,WORLD_H-40,'rgba(255,210,160,.10)')}
  if(level===0){let target=getForestTarget();drawTrail(target);drawForestVillageDetails();drawForestPortal()}
  if(level===1&&zone===2){box(820,235,120,92,'#8b654e');box(830,245,100,72,'#c99a73');box(850,265,55,28,'#346d80');box(870,273,5,5,'#e4c85a');sprite(900,285,'grandpa',1.4)}
@@ -713,24 +769,32 @@ function draw(){if(scene==='intro'||scene==='pause'){box(0,0,480,300,'#62b8ce');
  for(let s of shots){let angle=Math.atan2(s.vy,s.vx);x.save();x.translate(s.x,s.y);x.rotate(angle);x.fillStyle='#f9a9dc';x.beginPath();x.ellipse(-3,-3,4,6,-.55,0,Math.PI*2);x.ellipse(-3,3,4,6,.55,0,Math.PI*2);x.fill();x.fillStyle='#fff4c9';x.fillRect(-1,-4,3,8);x.fillStyle='#fff';x.fillRect(-4,-5,2,2);x.restore()}
  for(let p of impactBursts){let a=Math.max(0,p.life/p.max);if(p.hue===3){x.strokeStyle=`rgba(255,244,205,${a})`;x.lineWidth=2;x.beginPath();x.arc(p.x,p.y,p.size*(1-a*.45),0,Math.PI*2);x.stroke();}else{let colors=['#ffe9a8','#ff9ed2','#b8f1e1'];x.fillStyle=colors[p.hue];x.globalAlpha=a;x.fillRect(p.x,p.y,p.size,p.size);x.globalAlpha=1;}}
  for(let q of enemyShots){x.fillStyle=q.kind==='magic'?'#ff76c7':'#a9e8ff';x.beginPath();x.arc(q.x,q.y, q.kind==='magic'?6:4,0,Math.PI*2);x.fill();x.fillStyle='rgba(255,255,255,.75)';x.fillRect(q.x-1,q.y-1,2,2)}
- drawWaterEffects();sprite(dog.x,dog.y,'dog');sprite(mimi.x,mimi.y,'mimi');
- if(level===0){for(const n of npcs){sprite(n.x,n.y,'neighbor',1.05,n.variant);text(n.name,n.x-18,n.y-25,'#fff6d7',7)}let prop=nearbyForestProp(),near=nearbyNPC(),prompt=prop?prop.prompt:(near?'♡ ACERCATE Y TOCA HABLAR':'');let el=document.getElementById('npcPrompt');el.textContent=prompt;el.style.display=(scene==='game'&&prompt&&!dialog)?'block':'none';}else document.getElementById('npcPrompt').style.display='none';
+ drawWaterEffects();sprite(dog.x,dog.y,'dog');sprite(mimi.x,mimi.y,'mimi');if(level===0)drawForestPortalForeground();
+ if(level===0){for(const n of npcs){sprite(n.x,n.y,'neighbor',1.05,n.variant);text(n.name,n.x-18,n.y-25,'#fff6d7',7);if(n.giftId&&!collectibles[n.giftId]){let sparkle=10+Math.sin(frame*.12+n.x)*2;text('✦',n.x+11,n.y-35-sparkle*.18,'#ffe39a',10)}}let prop=nearbyForestProp(),near=nearbyNPC(),prompt=prop?prop.prompt:(near?'♡ ACERCATE Y TOCA HABLAR':'');let el=document.getElementById('npcPrompt');el.textContent=prompt;el.style.display=(scene==='game'&&prompt&&!dialog)?'block':'none';}else document.getElementById('npcPrompt').style.display='none';
  if(door&&level!==0){box(WORLD_W-112,245,70,92,'#6b536f');box(WORLD_W-103,253,52,79,'#b68bc0');box(WORLD_W-95,261,36,71,'#332842');text('SALIDA',WORLD_W-104,350,'#fff',8)}
  if(scene==='credits'){box(cameraX,cameraY,480,300,'#382444');text('FIN ♥',cameraX+210,cameraY+65,'#ffd8ed',25);sprite(cameraX+155,cameraY+155,'grandpa',1.5);sprite(cameraX+220,cameraY+155,'lu',1.5);sprite(cameraX+280,cameraY+155,'mimi',1.5);sprite(cameraX+320,cameraY+155,'boy',1.5);sprite(cameraX+365,cameraY+175,'dog',1.5);text('El amor siempre encuentra el camino.',cameraX+80,cameraY+245,'#fff0d8',12);}
 if(scene==='dead'){box(cameraX,cameraY,480,300,'rgba(24,16,34,.80)');text('MIMI SE QUEDÓ SIN CORAZONES',cameraX+78,cameraY+125,'#ffe0ef',12);text('Este mundo volverá a comenzar…',cameraX+111,cameraY+151,'#fff4d9',9);}
 x.restore();
 }
+function ownedCollectibleCount(){return COLLECTIBLE_ITEMS.reduce((n,item)=>n+(collectibles[item.id]?1:0),0)}
+function renderCollectibles(){
+ const grid=document.getElementById('collectGrid'),count=document.getElementById('collectCount'),progress=document.getElementById('collectProgress');
+ const owned=ownedCollectibleCount();if(count)count.textContent=`${owned}/${COLLECTIBLE_ITEMS.length}`;if(progress)progress.textContent=`${owned} de ${COLLECTIBLE_ITEMS.length} recuerdos encontrados`;
+ if(grid)grid.innerHTML=COLLECTIBLE_ITEMS.map(item=>{const has=!!collectibles[item.id];return `<div class="collectTile ${has?'owned':''}" title="${has?item.desc:'Todavía no lo encontraste.'}"><div class="collectIcon">${has?item.icon:'？'}</div><div class="collectName">${has?item.name:'Recuerdo oculto'}</div><div class="collectState">${has?'OBTENIDO':'POR DESCUBRIR'}</div></div>`}).join('');
+}
+function openCollectibles(){renderCollectibles();document.querySelector('#titleMenu .menuPanel:not(#collectPanel)').style.display='none';document.getElementById('collectPanel').style.display='block';}
+function closeCollectibles(){document.getElementById('collectPanel').style.display='none';document.querySelector('#titleMenu .menuPanel:not(#collectPanel)').style.display='block';}
 function saveGame(){
  if(scene!=='game'&&scene!=='cutscene')return;
- try{const data={mapVersion:4,level,zone,hp,pots,questStage,encounterActive,bossSpawned,forestFlags,savedFrame:frame,mimi:{x:mimi.x,y:mimi.y},dog:{x:dog.x,y:dog.y},enemies,boss,door,scene:'game',savedAt:Date.now()};localStorage.setItem(SAVE_KEY,JSON.stringify(data));refreshMenu();}catch(e){}
+ try{const data={mapVersion:5,level,zone,hp,pots,questStage,encounterActive,bossSpawned,forestFlags,collectibles,savedFrame:frame,mimi:{x:mimi.x,y:mimi.y},dog:{x:dog.x,y:dog.y},enemies,boss,door,scene:'game',savedAt:Date.now()};localStorage.setItem(SAVE_KEY,JSON.stringify(data));refreshMenu();}catch(e){}
 }
 function hasSave(){try{return !!localStorage.getItem(SAVE_KEY)}catch(e){return false}}
 function refreshMenu(){const b=document.getElementById('continueGame');if(b)b.disabled=!hasSave();}
 function loadGame(){
- try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);level=Math.max(0,Math.min(4,d.level|0));zone=Math.max(0,Math.min(3,d.zone|0));hp=Math.max(1,Math.min(5,d.hp|0));pots=d.pots|0;questStage=d.questStage|0;encounterActive=!!d.encounterActive;bossSpawned=!!d.bossSpawned;forestFlags=d.forestFlags&&typeof d.forestFlags==='object'?d.forestFlags:{};mimi={...mimi,...d.mimi};dog={...dog,...d.dog};if(level===0&&(d.mapVersion||0)<3){mimi.y+=100;dog.y+=100;if(Array.isArray(d.enemies))d.enemies=d.enemies.map(e=>({...e,y:e.y+100}));if(d.boss)d.boss={...d.boss,y:d.boss.y+100};}const savedFrame=Number.isFinite(d.savedFrame)?d.savedFrame:0;enemies=Array.isArray(d.enemies)?d.enemies.map(e=>({...e,wakeAt:Math.max(0,(e.wakeAt||0)-savedFrame),lastShot:(e.lastShot||0)-savedFrame})):[];boss=d.boss?{...d.boss,lastShot:(d.boss.lastShot||0)-savedFrame}:null;door=!!d.door;shots=[];wasInWater=inWater(mimi.x,mimi.y);footstepFrame=frame;initNeighbors();scene='game';document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';dialog=null;updateHUD();refreshMenu();return true;}catch(e){return false;}
+ try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);level=Math.max(0,Math.min(4,d.level|0));zone=Math.max(0,Math.min(3,d.zone|0));hp=Math.max(1,Math.min(5,d.hp|0));pots=d.pots|0;questStage=d.questStage|0;encounterActive=!!d.encounterActive;bossSpawned=!!d.bossSpawned;forestFlags=d.forestFlags&&typeof d.forestFlags==='object'?d.forestFlags:{};collectibles=d.collectibles&&typeof d.collectibles==='object'?d.collectibles:{};renderCollectibles();mimi={...mimi,...d.mimi};dog={...dog,...d.dog};if(level===0&&(d.mapVersion||0)<3){mimi.y+=100;dog.y+=100;if(Array.isArray(d.enemies))d.enemies=d.enemies.map(e=>({...e,y:e.y+100}));if(d.boss)d.boss={...d.boss,y:d.boss.y+100};}const savedFrame=Number.isFinite(d.savedFrame)?d.savedFrame:0;enemies=Array.isArray(d.enemies)?d.enemies.map(e=>({...e,wakeAt:Math.max(0,(e.wakeAt||0)-savedFrame),lastShot:(e.lastShot||0)-savedFrame})):[];boss=d.boss?{...d.boss,lastShot:(d.boss.lastShot||0)-savedFrame}:null;door=!!d.door;shots=[];wasInWater=inWater(mimi.x,mimi.y);footstepFrame=frame;initNeighbors();scene='game';document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';dialog=null;updateHUD();refreshMenu();return true;}catch(e){return false;}
 }
-function startNewGame(){audioStart();level=0;zone=0;hp=5;pots=0;questStage=0;encounterActive=false;bossSpawned=false;forestFlags={};scene='cutscene';cutTick=0;dialog=null;shots=[];enemies=[];wasInWater=false;footstepFrame=frame;mimi.x=205;mimi.y=300;boy.x=275;boy.y=207;dog.x=220;dog.y=225;setupZone();scene='cutscene';document.getElementById('app').classList.remove('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';updateHUD();saveGame();}
-function openMenu(){if(scene==='game'){saveGame();scene='pause';document.getElementById('app').classList.remove('playing');}else if(scene==='cutscene'){return;}document.getElementById('titleMenu').style.display='flex';refreshMenu();}
+function startNewGame(){audioStart();level=0;zone=0;hp=5;pots=0;questStage=0;encounterActive=false;bossSpawned=false;forestFlags={};collectibles={};renderCollectibles();scene='cutscene';cutTick=0;dialog=null;shots=[];enemies=[];wasInWater=false;footstepFrame=frame;mimi.x=205;mimi.y=300;boy.x=275;boy.y=207;dog.x=220;dog.y=225;setupZone();scene='cutscene';document.getElementById('app').classList.remove('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';updateHUD();saveGame();}
+function openMenu(){if(scene==='game'){saveGame();scene='pause';document.getElementById('app').classList.remove('playing');}else if(scene==='cutscene'){return;}document.getElementById('titleMenu').style.display='flex';closeCollectibles();refreshMenu();}
 function closeMenuToGame(){if(loadGame())return;}
 function loop(){update();draw();requestAnimationFrame(loop)}
 c.addEventListener('pointerdown',e=>{if(scene==='cutscene'&&cutTick>45){e.preventDefault();finishOpeningCinematic();}});
@@ -758,7 +822,17 @@ function interact(){
     startDialog('Farol de luciérnagas',['Las luciérnagas rodean a Mimi y a Mantequilla.','Por un instante, el bosque parece susurrar: «El amor siempre encuentra el camino».']);updateHUD();saveGame();return;
    }
   }
-  let n=nearbyNPC();if(n){startDialog(n.name,n.lines);return;}
+  let n=nearbyNPC();if(n){
+   const gift=COLLECTIBLE_ITEMS.find(item=>item.id===n.giftId);
+   if(gift&&!collectibles[gift.id]){
+    const lines=n.lines.concat([`Quiero darte un regalito: ${gift.name}. ¡Guardalo como recuerdo de la Aldea del Roble!`]);
+    startDialog(n.name,lines,()=>{collectibles[gift.id]=true;sfx('pickup');renderCollectibles();saveGame();});
+   }else{
+    const lines=gift?n.lines.concat(['¡Me alegra que todavía conservés el regalito que te di!']) : n.lines;
+    startDialog(n.name,lines);
+   }
+   return;
+  }
  }
  if(level===1&&zone===2&&Math.hypot(mimi.x-900,mimi.y-285)<85){startDialog('Abuelito',['¡Holaaa, Mimi! ¡Qué alegría verte, mi niña!','Nunca dejés de sonreír ni de perseguir lo que te hace feliz. Sos muy valiente.','Quiero regalarte este llaverito de la bola número cuatro. Lleválo con vos como un recuerdito mío.','¡Ahora andá, Mimi! ¡Yo sé que podés!'],()=>{pots++;updateHUD();saveGame()});return}
  if(level===2&&zone===2&&Math.hypot(mimi.x-900,mimi.y-300)<85){startDialog('Lu',['¡¡¡JIMEEEE!!!','¡Qué alegría verte, Lu!','Jime, seguí adelante. Sos fuerte y no estás sola. ¡Mantequilla y yo creemos en vos!','¡Te quiero muchísimo, Lu!','¡Y yo a vos, Jime! ¡Ahora andá a rescatarlo!']);return}
@@ -768,6 +842,8 @@ function interact(){
 }
 function attack(){if(dialog||scene!=='game'||frame-lastAttackFrame<34)return;lastAttackFrame=frame;let target=null,best=1e9;for(let e of enemies.concat(boss?[boss]:[])){let d=(e.x-mimi.x)**2+(e.y-mimi.y)**2;if(d<best&&d<230**2){best=d;target=e}}let dx=0,dy=0;if(target){dx=target.x-mimi.x;dy=target.y-mimi.y}else{let v={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[lastDir];dx=v[0];dy=v[1]}let len=Math.hypot(dx,dy)||1;shots.push({x:mimi.x,y:mimi.y-4,vx:dx/len*2.8,vy:dy/len*2.8,life:95});sfx('attack');}
 document.getElementById('newGame').addEventListener('click',()=>startNewGame());
+document.getElementById('openCollectibles').addEventListener('click',()=>openCollectibles());
+document.getElementById('backMenu').addEventListener('click',()=>closeCollectibles());
 document.getElementById('continueGame').addEventListener('click',()=>{audioStart();if(loadGame()){} });
 document.getElementById('musicToggle').addEventListener('click',()=>{audioStart();musicOn=!musicOn;document.getElementById('musicToggle').textContent='♫ Música: '+(musicOn?'ACTIVADA':'DESACTIVADA');if(musicOn)musicTick();});
 document.getElementById('start').addEventListener('click',()=>{audioStart();if(scene==='game'||scene==='pause')openMenu();else if(scene==='intro'){document.getElementById('titleMenu').style.display='flex';}});
@@ -782,6 +858,6 @@ joy.addEventListener('pointerdown',e=>{e.preventDefault();audioStart();joyPointe
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&scene==='cutscene'&&cutTick>45){e.preventDefault();finishOpeningCinematic();return;}let map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',' ':'attack','e':'interact','q':'heal',Enter:'interact'};let v=map[e.key];if(v){e.preventDefault();audioStart();if(v==='attack'){attack();}else if(v==='interact')interact();else if(v==='heal')heal();else keys[v]=true}});
 window.addEventListener('keyup',e=>{let map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(map[e.key])keys[map[e.key]]=false});
 // Start on a title screen, keep the game easy and welcoming.
-scene='intro';setupZone();updateHUD();document.getElementById('app').classList.remove('playing');refreshMenu();document.getElementById('musicToggle').textContent='♫ Música: '+(musicOn?'ACTIVADA':'DESACTIVADA');loop();
+scene='intro';setupZone();updateHUD();renderCollectibles();closeCollectibles();document.getElementById('app').classList.remove('playing');refreshMenu();document.getElementById('musicToggle').textContent='♫ Música: '+(musicOn?'ACTIVADA':'DESACTIVADA');loop();
 })();
 </script></body></html>
