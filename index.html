@@ -22,6 +22,14 @@
 .collectName{font-size:8px;line-height:1.25;color:#fff2dd;overflow-wrap:anywhere}
 .collectState{font-size:7px;color:#cdbbd3}
 .collectProgress{font-size:11px;color:#ffe4a7;margin:7px 0 10px}
+#collectGrid{display:flex;flex-direction:column;gap:8px;text-align:left}
+.collectWorld{margin:0;padding:8px;border:1px solid rgba(235,210,174,.2);border-radius:7px;background:rgba(29,24,42,.35)}
+.collectWorldHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;color:#ffe5ba;font-size:9px;font-weight:900;text-align:left}
+.collectWorldHead b{font-size:8px;color:#d6c2dc;white-space:nowrap}
+.collectWorld .collectGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:6px}
+.collectWorld .collectTile{min-height:74px;padding:7px 6px}
+.collectWorld .collectName{font-size:9px;line-height:1.25;overflow-wrap:normal;word-break:normal}
+.collectWorld .collectState{font-size:7px;line-height:1.2}
 #collectPanel .menuBtn{margin-top:12px}
 #mainMenuPanel{max-height:calc(100% - 8px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
 #levelsPanel{width:min(430px,96%);max-height:calc(100% - 8px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:8px 12px}
@@ -74,7 +82,7 @@
 }
 .rotateNotice{display:none;position:fixed;inset:0;z-index:20;background:#171323;align-items:center;justify-content:center;text-align:center;padding:28px;color:#ffe0ef;font-size:16px;line-height:1.6}
 .rotateNotice span{display:block;font-size:34px;margin-bottom:12px}
-</style></head><body><div class="rotateNotice"><div><span>↻ 📱</span>Girā tu teléfono de lado para jugar a <b>Rescate de Amor</b> en horizontal.</div></div><main id="app"><header><div><h1>RESCATE DE AMOR</h1><span>Una aventura para Mimi ♡</span></div><button id="start">☰ MENÚ</button></header><div id="screen"><canvas id="game" width="480" height="300"></canvas><div id="titleMenu"><div class="menuPanel" id="mainMenuPanel"><div class="menuTitle">RESCATE DE AMOR</div><div class="menuSub">Una aventura para Mimi ♡</div><button class="menuBtn" id="newGame">▶ INICIAR JUEGO</button><button class="menuBtn secondary" id="continueGame">CONTINUAR</button><button class="menuBtn secondary" id="openLevels">🗺 NIVELES</button><button class="menuBtn secondary" id="openCollectibles">🎁 COLECCIONABLES <span id="collectCount">0/12</span></button><button class="menuBtn secondary" id="musicToggle">♫ Música: ACTIVADA</button><div class="menuHint">Explora la aldea, conoce a sus vecinos y recibe pequeños recuerdos. El progreso se guarda automáticamente en este dispositivo.</div></div><div class="menuPanel" id="levelsPanel" style="display:none"><div class="menuTitle">SELECCIÓN DE NIVELES</div><div class="levelIntro">Elegí un mundo que ya hayas desbloqueado. Los demás se abrirán mientras avances en la aventura.</div><div class="levelList" id="levelList"></div><button class="menuBtn secondary" id="backLevels">← VOLVER AL MENÚ</button></div><div class="menuPanel" id="collectPanel" style="display:none"><div class="menuTitle">RECUERDOS DE MIMI</div><div class="collectIntro">Cada vecino guarda un regalito especial. Hablá con ellos para completar tu colección.</div><div class="collectProgress" id="collectProgress">0 de 12 recuerdos encontrados</div><div class="collectGrid" id="collectGrid"></div><button class="menuBtn secondary" id="backMenu">← VOLVER AL MENÚ</button></div></div><div class="npcPrompt" id="npcPrompt">♡ Acercate y toca HABLAR</div><div id="hud"><div><div id="world">Bosque de los Recuerdos</div><div class="hearts" id="hearts">♥♥♥♥♥</div></div><div class="hudright"><div id="zone">Zona 1 de 4</div><div id="inventory">🏺 0</div></div></div><div id="dialog"><div id="speaker"></div><div id="line"></div><div id="hint">Toca INTERACTUAR para continuar</div></div></div><div class="controls"><div class="joystick" id="joystick" aria-label="Joystick de movimiento"><div class="stick" id="stick"></div></div><div class="actions"><button class="ctl attack" id="attack">🦋<br>ATACAR</button><button class="ctl interact" id="interact">♡<br>HABLAR</button><button class="ctl heal" id="heal" title="Usar una vasija para recuperar corazones">✚<br>CURAR</button></div></div></div><div id="footer"><span>Muévete · dispara mariposas · explora</span><span>♫ Música retro y efectos · Hecho con cariño ♡</span></div></main>
+</style></head><body><div class="rotateNotice"><div><span>↻ 📱</span>Girā tu teléfono de lado para jugar a <b>Rescate de Amor</b> en horizontal.</div></div><main id="app"><header><div><h1>RESCATE DE AMOR</h1><span>Una aventura para Mimi ♡</span></div><button id="start">☰ MENÚ</button></header><div id="screen"><canvas id="game" width="480" height="300"></canvas><div id="titleMenu"><div class="menuPanel" id="mainMenuPanel"><div class="menuTitle">RESCATE DE AMOR</div><div class="menuSub">Una aventura para Mimi ♡</div><button class="menuBtn" id="newGame">▶ INICIAR JUEGO</button><button class="menuBtn secondary" id="continueGame">CONTINUAR</button><button class="menuBtn secondary" id="openLevels">🗺 NIVELES</button><button class="menuBtn secondary" id="openCollectibles">🎁 COLECCIONABLES <span id="collectCount">0/12</span></button><button class="menuBtn secondary" id="musicToggle">♫ Música: ACTIVADA</button><div class="menuHint">Explora la aldea, conoce a sus vecinos y recibe pequeños recuerdos. El progreso se guarda automáticamente en este dispositivo.</div></div><div class="menuPanel" id="levelsPanel" style="display:none"><div class="menuTitle">SELECCIÓN DE NIVELES</div><div class="levelIntro">Elegí un mundo que ya hayas desbloqueado. Los demás se abrirán mientras avances en la aventura.</div><div class="levelList" id="levelList"></div><button class="menuBtn secondary" id="backLevels">← VOLVER AL MENÚ</button></div><div class="menuPanel" id="collectPanel" style="display:none"><div class="menuTitle">RECUERDOS DE MIMI</div><div class="collectIntro">Hay 12 recuerdos escondidos entre los cinco mundos. Hablá con los personajes para descubrir quién guarda cada regalo.</div><div class="collectProgress" id="collectProgress">0 de 12 recuerdos encontrados</div><div class="collectGrid" id="collectGrid"></div><button class="menuBtn secondary" id="backMenu">← VOLVER AL MENÚ</button></div></div><div class="npcPrompt" id="npcPrompt">♡ Acercate y toca HABLAR</div><div id="hud"><div><div id="world">Bosque de los Recuerdos</div><div class="hearts" id="hearts">♥♥♥♥♥</div></div><div class="hudright"><div id="zone">Zona 1 de 4</div><div id="inventory">🏺 0</div></div></div><div id="dialog"><div id="speaker"></div><div id="line"></div><div id="hint">Toca INTERACTUAR para continuar</div></div></div><div class="controls"><div class="joystick" id="joystick" aria-label="Joystick de movimiento"><div class="stick" id="stick"></div></div><div class="actions"><button class="ctl attack" id="attack">🦋<br>ATACAR</button><button class="ctl interact" id="interact">♡<br>HABLAR</button><button class="ctl heal" id="heal" title="Usar una vasija para recuperar corazones">✚<br>CURAR</button></div></div></div><div id="footer"><span>Muévete · dispara mariposas · explora</span><span>♫ Música retro y efectos · Hecho con cariño ♡</span></div></main>
 <script>
 (()=>{
 document.addEventListener('selectstart',e=>e.preventDefault());
@@ -87,18 +95,23 @@ const SAVE_KEY='rescateAmorSave_v2';
 let mimi={x:240,y:190,face:'down',moving:false},dog={x:215,y:204},boy={x:275,y:190},villains=[{x:365,y:145},{x:405,y:175}],cutTick=0;
 const palettes=[['#6eaa72','#b9d88a','#f3c6a0'],['#7566a7','#b4a2e2','#8dd7e7'],['#80b8d8','#d6eaff','#f5b8d9'],['#4d416d','#8870a5','#c0a4d8'],['#9d6b91','#e8a8c7','#e8c7a0']];
 const COLLECTIBLE_ITEMS=[
- {id:'glasses',name:'Lentes de exploradora',icon:'🕶️',desc:'Para mirar cada rincón de la aventura.'},
- {id:'compass',name:'Brújula de bolsillo',icon:'🧭',desc:'Un pequeño regalo para no perder el camino.'},
- {id:'shell',name:'Caracol del arroyo',icon:'🐚',desc:'Lía lo encontró junto al agua.'},
- {id:'badge',name:'Insignia valiente',icon:'🛡️',desc:'Un recuerdo de tu primera gran aventura.'},
- {id:'feather',name:'Pluma de luciérnaga',icon:'🪶',desc:'Brilla suavemente al caer la noche.'},
- {id:'paw',name:'Medallita de Mantequilla',icon:'🐾',desc:'Una huellita dorada para tu compañero.'},
- {id:'mushroom',name:'Broche de honguito',icon:'🍄',desc:'Pablito lo hizo con mucho cariño.'},
- {id:'flower',name:'Prendedor de flor',icon:'🌸',desc:'Una flor rosada de la aldea.'},
- {id:'clover',name:'Trébol de la suerte',icon:'🍀',desc:'Tito dice que trae buena fortuna.'},
- {id:'bracelet',name:'Pulsera de la abuela',icon:'📿',desc:'Un abrazo de Abuela Cata para el camino.'},
- {id:'crystal',name:'Cristal del bosque',icon:'💎',desc:'Un fragmento que guarda luz del bosque.'},
- {id:'ribbon',name:'Lazo del sendero',icon:'🎀',desc:'Un detalle especial para Mimi.'}
+ // Nivel 1 · Bosque de los Recuerdos (3)
+ {id:'glasses',level:0,giver:'Doña Rosa',name:'Lentes de exploradora',icon:'🕶️',desc:'Para mirar cada rincón de la aventura.'},
+ {id:'compass',level:0,giver:'Don Tomás',name:'Brújula de bolsillo',icon:'🧭',desc:'Un pequeño regalo para no perder el camino.'},
+ {id:'shell',level:0,giver:'Lía',name:'Caracol del arroyo',icon:'🐚',desc:'Lía lo encontró junto al agua.'},
+ // Nivel 2 · Cueva de los Secretos (2)
+ {id:'keychain',level:1,giver:'Abuelito',name:'Llavero de la bola número 4',icon:'🎱',desc:'El recuerdo especial que Abuelito le entrega a Mimi.'},
+ {id:'crystal',level:1,giver:'Cora',name:'Cristal de cuarzo',icon:'💎',desc:'Un cristal que guarda la luz de la cueva.'},
+ // Nivel 3 · Reino de las Nubes (2)
+ {id:'cloudflower',level:2,giver:'Lu',name:'Flor de nube',icon:'🌸',desc:'Una flor suave que Lu guardó para su hermana.'},
+ {id:'cloudfeather',level:2,giver:'Celeste',name:'Pluma celeste',icon:'🪶',desc:'Una pluma liviana de las islas flotantes.'},
+ // Nivel 4 · La Pesadilla de Mimi (2)
+ {id:'dreamclock',level:3,giver:'Don Tic',name:'Reloj de bolsillo',icon:'🕰️',desc:'Un reloj que ayuda a encontrar el camino de vuelta.'},
+ {id:'dreamstar',level:3,giver:'Búho Nube',name:'Estrella de los sueños',icon:'🌟',desc:'Una pequeña estrella que ilumina los sueños.'},
+ // Nivel 5 · Castillo del Amor (3)
+ {id:'paw',level:4,giver:'Alma',name:'Medallita de Mantequilla',icon:'🐾',desc:'Una huellita dorada para tu compañero.'},
+ {id:'bracelet',level:4,giver:'Guardia Iris',name:'Brazalete real',icon:'📿',desc:'Un recuerdo de la guardiana del castillo.'},
+ {id:'ribbon',level:4,giver:'Paje Leo',name:'Lazo del corazón',icon:'🎀',desc:'Un detalle especial para Mimi.'}
 ];
 // Audio retro original: se activa con el primer toque del jugador (política de Safari/iOS).
 let audioCtx=null,musicTimer=null,musicStep=0,musicOn=true,currentMusicTrack='';
@@ -448,7 +461,15 @@ function drawForestPath(){
   {p:[[560,465],[525,555],[490,640],[455,730],[425,820],[400,925],[380,1030],[385,1148]],w:11,s:14.1},
   {p:[[1560,685],[1595,750],[1615,825],[1620,920],[1615,1025],[1625,1140]],w:11,s:15.3},
   {p:[[2100,440],[2050,500],[2035,590],[2045,700],[2065,820],[2075,950],[2080,1080],[2100,1180]],w:11,s:16.4},
-  {p:[[2100,440],[2160,470],[2190,535],[2195,640],[2190,760],[2180,900],[2175,1135]],w:11,s:17.5}
+  {p:[[2100,440],[2160,470],[2190,535],[2195,640],[2190,760],[2180,900],[2175,1135]],w:11,s:17.5},
+  // Desvío de la granjita: una vereda que sale del camino oriental sin cortar casas.
+  {p:[[1410,685],[1420,750],[1430,815],[1435,875],[1435,930],[1435,1000]],w:12,s:18.6},
+  {p:[[1435,875],[1465,875],[1490,885],[1505,885]],w:8,s:22.1},
+  // Dos accesos cortos terminan en los portones abiertos de los corrales.
+  {p:[[1435,995],[1410,995],[1390,995]],w:9,s:19.4},
+  {p:[[1435,995],[1460,995],[1480,995]],w:9,s:20.2},
+  // Un pequeño rodeo comunica la granja con el ramal del claro del sur.
+  {p:[[1560,685],[1600,755],[1620,830],[1630,905],[1630,975],[1605,1010]],w:9,s:21.1}
  ];
  const sampled=roads.map(r=>({...r,samples:roadSamples(r.p,12)}));
  const strokeNetwork=(extra,color)=>{
@@ -486,7 +507,67 @@ function drawForestPath(){
  x.fillStyle='#8a816d';x.beginPath();x.ellipse(390,577,51,26,-.08,0,Math.PI*2);x.fill();
  for(let i=0;i<42;i++){let a=i*.73,rx=43+(i%3)*3,ry=17+(i%2)*3,px=390+Math.cos(a)*rx,py=577+Math.sin(a)*ry;x.fillStyle=['#a79a7d','#c0ad8a','#8d806d'][i%3];x.beginPath();x.moveTo(px-4,py-2);x.lineTo(px+1,py-3);x.lineTo(px+5,py);x.lineTo(px+3,py+3);x.lineTo(px-3,py+2);x.closePath();x.fill();x.fillStyle='rgba(255,242,210,.22)';x.fillRect(px-2,py-2,3,1)}
 }
+function drawCow(px,py,variant=0){
+ x.save();x.translate(px,py+Math.sin(frame*.035+variant)*1.1);shadow(0,5,20);
+ // patas y pezuñas
+ x.fillStyle='#eee8d8';x.fillRect(-13,1,6,15);x.fillRect(-3,2,6,14);x.fillRect(9,1,6,15);x.fillStyle='#4b403b';x.fillRect(-14,14,7,4);x.fillRect(-4,14,7,4);x.fillRect(8,14,7,4);
+ // cuerpo blanco con manchas irregulares
+ x.fillStyle='#f3eee0';x.beginPath();x.ellipse(0,-5,20,13,0,0,Math.PI*2);x.fill();
+ x.fillStyle=variant?'#6a5147':'#493f3e';x.fillRect(-12,-14,8,8);x.fillRect(3,-10,9,10);x.fillRect(-4,-2,5,6);
+ // cuello, cabeza, orejas y hocico
+ x.fillStyle='#eee8d8';x.fillRect(11,-15,13,13);x.fillRect(17,-19,5,5);x.fillStyle='#d8a7a0';x.fillRect(22,-11,8,7);x.fillStyle='#f3c5bb';x.fillRect(23,-10,6,5);
+ x.fillStyle='#51423d';x.fillRect(20,-14,2,2);x.fillRect(25,-8,1,1);x.fillStyle='#e9d1a0';x.fillRect(17,-21,3,5);x.fillRect(23,-20,3,4);
+ // cola que se mueve suavemente
+ x.strokeStyle='#55433a';x.lineWidth=2;x.beginPath();x.moveTo(-18,-8);x.quadraticCurveTo(-26,-2+Math.sin(frame*.08+variant)*4,-23,5);x.stroke();x.fillStyle='#493b36';x.fillRect(-25,3,4,4);
+ x.restore();
+}
+function drawPig(px,py,variant=0){
+ x.save();x.translate(px,py+Math.sin(frame*.05+variant)*.8);shadow(0,5,16);
+ x.fillStyle='#cf8b91';x.fillRect(-10,0,5,12);x.fillRect(5,0,5,12);x.fillStyle='#694b45';x.fillRect(-11,10,6,4);x.fillRect(4,10,6,4);
+ x.fillStyle='#edaaa8';x.beginPath();x.ellipse(0,-5,17,12,0,0,Math.PI*2);x.fill();x.fillRect(10,-17,12,14);
+ x.fillStyle='#d88791';x.beginPath();x.moveTo(12,-15);x.lineTo(10,-25);x.lineTo(18,-20);x.closePath();x.fill();x.beginPath();x.moveTo(20,-15);x.lineTo(26,-23);x.lineTo(27,-14);x.closePath();x.fill();
+ x.fillStyle='#f5c1b8';x.fillRect(19,-12,11,8);x.fillStyle='#9c5d63';x.fillRect(22,-9,2,2);x.fillRect(27,-9,2,2);x.fillStyle='#563f41';x.fillRect(17,-15,2,2);x.fillRect(24,-15,2,2);
+ x.strokeStyle='#d98d91';x.lineWidth=2;x.beginPath();x.arc(-18,-7,4,0,Math.PI*1.7);x.stroke();
+ x.restore();
+}
+function drawChicken(px,py){
+ x.save();x.translate(px,py+Math.sin(frame*.08+px)*1);shadow(0,2,7);x.fillStyle='#f1e8c7';x.beginPath();x.ellipse(0,-3,7,6,0,0,Math.PI*2);x.fill();x.fillStyle='#fff4d9';x.fillRect(1,-11,5,6);x.fillStyle='#d76a52';x.fillRect(2,-14,2,3);x.fillRect(5,-13,2,3);x.fillStyle='#e39a50';x.fillRect(6,-7,4,2);x.fillStyle='#493c37';x.fillRect(4,-9,1,1);x.fillRect(-3,2,2,4);x.fillRect(2,2,2,4);x.restore();
+}
+function drawFarmyard(){
+ // Corral de vacas: suelo apisonado, cerca de madera y portón abierto al sendero.
+ x.fillStyle='rgba(39,48,35,.18)';x.fillRect(1224,946,162,128);x.fillStyle='#9a7651';x.fillRect(1228,948,156,123);
+ for(let i=0;i<54;i++){let px=1234+(i*37)%145,py=954+(i*29)%108;x.fillStyle=i%2?'rgba(77,57,44,.22)':'rgba(220,185,130,.28)';x.fillRect(px,py,3+(i%3),2)}
+ // Corral de chanchos
+ x.fillStyle='rgba(39,48,35,.18)';x.fillRect(1484,946,158,126);x.fillStyle='#a07a58';x.fillRect(1488,948,150,121);
+ for(let i=0;i<45;i++){let px=1494+(i*31)%139,py=954+(i*23)%105;x.fillStyle=i%2?'rgba(87,62,48,.20)':'rgba(229,193,147,.25)';x.fillRect(px,py,3+(i%3),2)}
+ // Paja, abrevadero y comedero.
+ x.fillStyle='#bb9859';for(let i=0;i<3;i++){let hx=1248+i*19,hy=1042+(i%2)*4;x.fillRect(hx,hy,15,8);x.fillStyle='#e0c477';x.fillRect(hx+2,hy-2,11,3);x.fillStyle='#bb9859'}
+ x.fillStyle='#6d5e4b';x.fillRect(1305,951,34,12);x.fillStyle='#7fb6b5';x.fillRect(1308,953,28,7);x.fillStyle='#b9d8c2';x.fillRect(1310,954,11,2);
+ x.fillStyle='#80583b';x.fillRect(1585,1040,31,13);x.fillStyle='#b47f50';x.fillRect(1588,1036,25,7);x.fillStyle='#e3c17b';x.fillRect(1591,1038,19,3);
+ // Animales: permanecen dentro de sus corrales.
+ drawCow(1270,1000,0);drawCow(1350,1025,1);drawPig(1525,1000,0);drawPig(1605,1015,1);drawPig(1555,1050,2);
+ // Gallinas picoteando junto al granero, fuera de los caminos.
+ drawChicken(1560,916);drawChicken(1577,906);drawChicken(1594,916);
+ // Cartel rústico y espantapájaros: detalles que hacen reconocible la granja.
+ x.fillStyle='#684733';x.fillRect(1462,842,5,43);x.fillStyle='#8e6040';x.fillRect(1438,840,52,18);x.fillStyle='#d0a36c';x.fillRect(1441,843,46,12);text('GRANJA',1447,852,'#fff0c9',7);
+ x.fillStyle='#765139';x.fillRect(1177,982,4,55);x.fillRect(1159,994,39,4);x.fillStyle='#a8784c';x.fillRect(1162,974,32,17);x.fillStyle='#e1c58f';x.fillRect(1167,978,22,6);x.fillStyle='#6e4b3b';x.fillRect(1166,1000,8,15);x.fillRect(1182,1000,8,15);x.fillStyle='#d2a75f';x.fillRect(1172,972,9,5);
+ // Carretilla de heno y dos bidones junto al corral de los chanchos.
+ shadow(1690,914,13);x.fillStyle='#80553b';x.fillRect(1673,895,37,16);x.fillStyle='#b7834e';x.fillRect(1677,890,29,10);x.fillStyle='#e3c77d';x.fillRect(1680,887,23,5);x.strokeStyle='#644532';x.lineWidth=3;x.beginPath();x.moveTo(1677,907);x.lineTo(1668,922);x.moveTo(1705,907);x.lineTo(1714,922);x.stroke();x.fillStyle='#51433a';x.beginPath();x.arc(1670,923,5,0,Math.PI*2);x.arc(1713,923,5,0,Math.PI*2);x.fill();
+ x.fillStyle='#75513d';x.fillRect(1730,905,11,20);x.fillRect(1745,910,11,15);x.fillStyle='#b58a5b';x.fillRect(1731,910,9,2);x.fillRect(1746,914,9,2);
+ // Cerca de vacas: portón abierto en el lateral este.
+ x.fillStyle='#684833';x.fillRect(1220,940,170,5);x.fillRect(1220,940,5,140);x.fillRect(1220,1075,170,5);x.fillRect(1385,940,5,38);x.fillRect(1385,1014,5,66);
+ x.fillStyle='#c18b58';for(let xx=1230;xx<1385;xx+=21){x.fillRect(xx,937,4,11);x.fillRect(xx,1072,4,11)}
+ // portón semiabierto y postes
+ x.fillStyle='#7d573b';x.fillRect(1382,978,5,29);x.fillRect(1360,979,22,4);x.fillRect(1360,1002,22,4);x.fillRect(1358,979,4,27);
+ // Cerca de chanchos: entrada oeste abierta hacia el sendero central.
+ x.fillStyle='#684833';x.fillRect(1480,940,170,5);x.fillRect(1480,940,5,38);x.fillRect(1480,1014,5,66);x.fillRect(1650,940,5,140);x.fillRect(1480,1075,170,5);
+ x.fillStyle='#c18b58';for(let xx=1490;xx<1650;xx+=21){x.fillRect(xx,937,4,11);x.fillRect(xx,1072,4,11)}
+ // Portón de dos hojas abierto hacia adentro, deja libre el paso de Mimi.
+ x.fillStyle='#7d573b';x.fillRect(1482,978,5,29);x.fillRect(1488,978,22,4);x.fillRect(1488,1002,22,4);x.fillRect(1507,978,4,28);
+}
+
 function drawForestVillageDetails(){
+ drawFarmyard();
  // Huerta cercada al sureste de la tercera casa. La entrada queda hacia el sur.
  const fence=(x0,y0,w,h)=>{
   x.fillStyle='#684833';x.fillRect(x0,y0,w,4);x.fillRect(x0,y0+5,w,3);
@@ -571,7 +652,7 @@ function nearbyForestProp(){let best=null,dist=58;for(const p of FOREST_PROPS){i
 function decor(){
  if(level===0){
   // Bosque alrededor de la aldea: grupos de árboles con claros para caminar.
-  FOREST_TREES.forEach((v,i)=>tree(v[0],v[1],i%3));
+  FOREST_TREES.filter(v=>!(v[0]===1320&&v[1]===920)).forEach((v,i)=>tree(v[0],v[1],i%3));
   FOREST_SAPLING_POSITIONS.forEach((v,i)=>drawForestSapling(v[0],v[1],i%3));
   // Casas separadas, cada una con su propio patio.
   FOREST_HOUSES.forEach(v=>{x.save();x.translate(v[0],v[1]);x.scale(FOREST_HOUSE_SCALE,FOREST_HOUSE_SCALE);house(0,0,v[2]);x.restore()});
@@ -605,28 +686,55 @@ function getForestTarget(){
  return targets[Math.min(questStage,3)];
 }
 function initNeighbors(){
- npcs=[
+ const forest=[
   {id:'rosa',giftId:'glasses',x:255,y:390,name:'Doña Rosa',variant:0,lines:['¡Hola, Mimi! ¡Bienvenida a la Aldea del Roble!','Aquí vivimos tranquilitos, entre flores y árboles. Seguí el caminito de tierra para llegar al bosque.']},
   {id:'tomas',giftId:'compass',x:535,y:420,name:'Don Tomás',variant:1,lines:['¡Buenas, muchacha! Esta es una aldea pequeña, pero siempre hay alguien dispuesto a ayudar.','Más adelante aparecen bichitos traviesos. ¡No dejés de moverte!']},
   {id:'lia',giftId:'shell',x:465,y:590,name:'Lía',variant:2,lines:['¡Hola! Me gusta venir a mirar el arroyo.','El puente de madera te lleva al otro lado del bosque. ¡Cuidá a Mantequilla!']},
-  {id:'mateo',giftId:'badge',x:950,y:495,name:'Mateo',variant:3,lines:['¡Qué aventura tan bonita!','Por el camino de tierra vas a encontrar dos grupos de bichitos y luego a la jefa. ¡Ánimo!']},
-  {id:'elba',giftId:'feather',x:1880,y:835,name:'Señora Elba',variant:4,lines:['¡Mimi! ¡Qué alegría verte!','La salida está pasando el claro. ¡Ya casi lo lográs!']},
-  {id:'nico',giftId:'paw',x:2190,y:1145,name:'Nico',variant:5,lines:['¡Hola! ¿Ese perrito se llama Mantequilla? ¡Qué nombre más lindo!','Vi mariposas luminosas cerca del sendero.']},
-  {id:'pablito',giftId:'mushroom',x:825,y:825,name:'Pablito',variant:1,lines:['¡Estoy buscando honguitos para mi sopa!','Pero los bichitos del sendero están un poco revoltosos.']},
-  {id:'marta',giftId:'flower',x:1555,y:635,name:'Marta',variant:4,lines:['Mi casita tiene flores en la ventana.','La Bruja Coqueta vive más allá del gran claro. ¡Tené cuidado!']},
-  {id:'tito',giftId:'clover',x:2035,y:585,name:'Tito',variant:3,lines:['¡Qué bonito perrito!','Si seguís las lucecitas vas a encontrar el camino correcto.']},
-  {id:'cata',giftId:'bracelet',x:395,y:1160,name:'Abuela Cata',variant:2,lines:['¡Mimi, mi niña! Llevate un poquito de ánimo.','¡No te rindás! Cada paso te acerca a quien querés rescatar.']},
-  {id:'rafa',giftId:'crystal',x:1640,y:1150,name:'Rafa',variant:5,lines:['Escuché un ruido raro cerca del bosque profundo.','Creo que la jefa está preparando algo.']},
-  {id:'ines',giftId:'ribbon',x:2115,y:1190,name:'Inés',variant:0,lines:['¡Hola! Qué alegría ver gente nueva por aquí.','El sendero luminoso te llevará hasta la salida.']}
+  {id:'mateo',x:950,y:495,name:'Mateo',variant:3,lines:['¡Qué aventura tan bonita!','Por el camino de tierra vas a encontrar dos grupos de bichitos y luego a la jefa. ¡Ánimo!']},
+  {id:'elba',x:1880,y:835,name:'Señora Elba',variant:4,lines:['¡Mimi! ¡Qué alegría verte!','La salida está pasando el claro. ¡Ya casi lo lográs!']},
+  {id:'nico',x:2190,y:1145,name:'Nico',variant:5,lines:['¡Hola! ¿Ese perrito se llama Mantequilla? ¡Qué nombre más lindo!','Vi mariposas luminosas cerca del sendero.']},
+  {id:'pablito',x:825,y:825,name:'Pablito',variant:1,lines:['¡Estoy buscando honguitos para mi sopa!','Pero los bichitos del sendero están un poco revoltosos.']},
+  {id:'marta',x:1555,y:635,name:'Marta',variant:4,lines:['Mi casita tiene flores en la ventana.','La Bruja Coqueta vive más allá del gran claro. ¡Tené cuidado!']},
+  {id:'tito',x:2035,y:585,name:'Tito',variant:3,lines:['¡Qué bonito perrito!','Si seguís las lucecitas vas a encontrar el camino correcto.']},
+  {id:'cata',x:395,y:1160,name:'Abuela Cata',variant:2,lines:['¡Mimi, mi niña!','¡No te rindás! Cada paso te acerca a quien querés rescatar.']},
+  {id:'rafa',x:1640,y:1150,name:'Rafa',variant:5,lines:['Escuché un ruido raro cerca del bosque profundo.','Creo que la jefa está preparando algo.']},
+  {id:'ines',x:2115,y:1190,name:'Inés',variant:0,lines:['¡Hola! Qué alegría ver gente nueva por aquí.','El sendero luminoso te llevará hasta la salida.']},
+  {id:'beto',x:1505,y:885,name:'Don Beto',variant:1,lines:['¡Bienvenida a mi granjita, Mimi!','Las vacas están en el corral de la izquierda y los chanchitos en el de la derecha. ¡Podés acercarte a saludarlos!']}
  ];
+ const rosters={
+  1:[
+   {id:'abuelito',giftId:'keychain',x:900,y:285,name:'Abuelito',spriteType:'grandpa',zone:2,variant:0,lines:['¡Holaaa, Mimi! ¡Qué alegría verte, mi niña!','Nunca dejés de sonreír ni de perseguir lo que te hace feliz. Sos muy valiente.','Quiero regalarte mi llaverito de la bola número cuatro. Lo guardé con mucho cariño para vos.']},
+   {id:'cora',giftId:'crystal',x:1510,y:560,name:'Cora, la minera',variant:5,zone:1,lines:['¡Cuidado con esos cristales, Mimi! Algunos llevan siglos aquí.','Encontré uno pequeñito que brilla como tus ojos. Quiero que lo llevés.']}
+  ],
+  2:[
+   {id:'lu',giftId:'cloudflower',x:900,y:300,name:'Lu',spriteType:'lu',zone:2,variant:0,lines:['¡¡¡JIMEEEE!!! ¡Qué alegría verte!','Jime, seguí adelante. Sos fuerte y no estás sola. ¡Mantequilla y yo creemos en vos!','Guardé esta flor de nube para vos. ¡Así llevás un pedacito de este cielo!']},
+   {id:'celeste',giftId:'cloudfeather',x:1450,y:590,name:'Celeste',variant:2,zone:1,lines:['Cuido los caminos entre las islas flotantes.','Esta pluma cayó de un ave del cielo. Es muy ligera y quiero regalártela.']}
+  ],
+  3:[
+   {id:'tic',giftId:'dreamclock',x:860,y:365,name:'Don Tic, el relojero',variant:3,zone:1,lines:['En este sueño los caminos se doblan y el tiempo se confunde.','Llevá este reloj. Sus manecillas siempre buscan el momento de despertar.']},
+   {id:'owl',giftId:'dreamstar',x:1540,y:515,name:'Búho Nube',variant:4,zone:2,lines:['¡Uh-uh! No todo lo que aparece en un sueño da miedo.','Esta estrellita te ayudará a recordar el camino de regreso.']}
+  ],
+  4:[
+   {id:'alma',giftId:'paw',x:590,y:445,name:'Alma, la jardinera',variant:0,zone:0,lines:['¡Bienvenida al jardín del castillo! Mantequilla es adorable.','Preparé esta medallita con una huellita para que la lleve tu compañero.']},
+   {id:'iris',giftId:'bracelet',x:1130,y:560,name:'Guardia Iris',variant:3,zone:1,lines:['No cualquiera llega hasta aquí, Mimi. Has demostrado mucho valor.','Aceptá este brazalete como recuerdo de tu valentía.']},
+   {id:'leo',giftId:'ribbon',x:1740,y:620,name:'Paje Leo',variant:5,zone:2,lines:['El castillo guarda muchos recuerdos y secretos.','Este lazo estaba reservado para alguien que lucha por amor. Es tuyo, Mimi.']}
+  ]
+ };
+ npcs=level===0?forest:(rosters[level]||[]);
 }
-function nearbyNPC(){let best=null,dist=62;for(const n of npcs){let d=Math.hypot(mimi.x-n.x,mimi.y-n.y);if(d<dist){best=n;dist=d}}return best;}
+function nearbyNPC(){let best=null,dist=62;for(const n of npcs){if(n.zone!==undefined&&n.zone!==zone)continue;let d=Math.hypot(mimi.x-n.x,mimi.y-n.y);if(d<dist){best=n;dist=d}}return best;}
 function solids(){
  const homes=level===0?FOREST_HOUSES:HOUSE_POSITIONS;
  const rects=homes.map(([x0,y0])=>level===0?({x:x0-8,y:y0-14,w:104,h:90}):({x:x0-14,y:y0-28,w:178,h:153}));
  rects.push({x:1120,y:320,w:210,h:135},{x:2075,y:660,w:45,h:28});
  if(level===0){
   for(const [fx,fy,fw,fh] of FOREST_FENCE_SOLIDS)rects.push({x:fx,y:fy,w:fw,h:fh});
+  // Corrales de la granjita: los portones quedan abiertos para que Mimi pueda entrar.
+  rects.push(
+   {x:1220,y:940,w:170,h:5},{x:1220,y:940,w:5,h:140},{x:1220,y:1075,w:170,h:5},
+   {x:1385,y:940,w:5,h:38},{x:1385,y:1014,w:5,h:66},
+   {x:1480,y:940,w:170,h:5},{x:1480,y:940,w:5,h:38},{x:1480,y:1014,w:5,h:66},{x:1645,y:940,w:5,h:140},{x:1480,y:1075,w:170,h:5}
+  );
   // Marco de piedra del portal: columnas laterales y dintel superior son sólidos.
   const cx=FOREST_PORTAL.x,base=FOREST_PORTAL.y+68;
   rects.push({x:cx-67,y:base-106,w:20,h:108},{x:cx+47,y:base-106,w:20,h:108},{x:cx-67,y:base-116,w:134,h:20});
@@ -645,7 +753,7 @@ function drawWaterEffects(){
 function blocked(px,py){
  const r=9;
  for(const b of solids()){if(px+r>b.x&&px-r<b.x+b.w&&py+r>b.y&&py-r<b.y+b.h)return true;}
- const trees=level===0?FOREST_TREES:TREE_POSITIONS;
+ const trees=level===0?FOREST_TREES.filter(v=>!(v[0]===1320&&v[1]===920)):TREE_POSITIONS;
  for(const t of trees){if(Math.hypot(px-t[0],py-(t[1]+11))<19)return true;}
  if(level===0)for(const t of FOREST_SAPLING_POSITIONS){if(Math.hypot(px-t[0],py-(t[1]+4))<11)return true;}
  if(level===0&&px>1000&&px<1080&&py>345&&py<860&&!(px>990&&px<1098&&py>548&&py<610))return true;
@@ -654,19 +762,22 @@ function blocked(px,py){
   if(px>cx-82&&px<cx+82&&py>base-122&&py<base+17)return true;
  }
  if(level===0){for(const p of FOREST_PROPS){if(Math.hypot(px-p.x,py-p.y)<(p.id==='spring'?22:p.id==='mailbox'?13:12))return true;}
+  // Vacas y chanchitos: se pueden rodear dentro de sus corrales, no atravesar.
+  for(const [ax,ay,ar] of [[1270,1000,19],[1350,1025,19],[1525,1000,17],[1605,1015,17],[1555,1050,17]])if(Math.hypot(px-ax,py-(ay-5))<ar+9)return true;
   // Pozo de la plazoleta y mobiliario: sólidos, pero rodeables desde el sendero.
   if(px>365&&px<415&&py>545&&py<585)return true;
   if(px>296&&px<334&&py>577&&py<600)return true;
  }
- if(level===0)for(const n of npcs){if(Math.hypot(px-n.x,py-n.y)<15)return true;}
+ for(const n of npcs){if((n.zone===undefined||n.zone===zone)&&Math.hypot(px-n.x,py-n.y)<15)return true;}
  return false;
 }
 function startDialog(s,lines,cb){dialog={s,lines,cb};dialogIndex=0;document.getElementById('speaker').textContent=s;document.getElementById('line').textContent=lines[0];document.getElementById('dialog').style.display='block';sfx('talk')}
 function nextDialog(){if(!dialog)return;dialogIndex++;if(dialogIndex>=dialog.lines.length){let cb=dialog.cb;dialog=null;document.getElementById('dialog').style.display='none';if(cb)cb()}else {document.getElementById('line').textContent=dialog.lines[dialogIndex];sfx('talk')}}
 function setupZone(){
  enemies=[];shots=[];enemyShots=[];boss=null;door=false;encounterActive=false;bossSpawned=false;
- if(level===0){mimi.x=90;mimi.y=420;dog.x=62;dog.y=437;questStage=0;initNeighbors();}
+ if(level===0){mimi.x=90;mimi.y=420;dog.x=62;dog.y=437;questStage=0;}
  else {mimi.x=70;mimi.y=300;dog.x=42;dog.y=315;}
+ initNeighbors();
  if(level!==0){let count=(zone===1||zone===2)?9:0;if(zone===1||zone===2){let types=level===1?['bat','ghost']:level===4?['crab','mush','slime']:['slime','crab','mush','bat'];for(let i=0;i<count;i++)enemies.push({x:390+i*205,y:150+(i%3)*115,hp:3,max:3,type:types[(i+zone)%types.length],cool:0})}if(zone===3){boss={x:1450,y:300,hp:10,max:10,cool:0};}}
  cameraX=0;cameraY=0;
 }
@@ -689,7 +800,7 @@ function spawnForestBoss(){boss={x:2080,y:270,hp:14,max:14,cool:0};bossSpawned=t
 function updateHUD(){document.getElementById('world').textContent=worlds[level][0];document.getElementById('zone').textContent=`Nivel ${level+1}/5 · Zona ${zone+1}/4`;document.getElementById('hearts').textContent='♥'.repeat(hp)+'♡'.repeat(5-hp);document.getElementById('inventory').textContent='🏺 '+pots;const b=document.getElementById('heal');if(b){b.disabled=pots<=0||hp>=5;b.innerHTML='✚<br>CURAR';b.title=pots<=0?'No tenés vasijas de curación':(hp>=5?'Ya tenés todos los corazones':`Usar una vasija (${pots} disponibles)`);}}
 function heal(){if(dialog||scene!=='game')return;if(hp>=5){startDialog('Mimi',['¡Estoy llena de energía! No necesito curarme todavía.']);return;}if(pots<=0){startDialog('Mimi',['No me quedan vasijas de curación. ¡Tengo que encontrar una!']);return;}pots--;const before=hp;hp=Math.min(5,hp+2);sfx('heal');updateHUD();saveGame();startDialog('Mimi',[`¡Una vasija mágica! Recuperé ${hp-before} corazón${hp-before===1?'':'es'}.`,`Me quedan ${pots} vasija${pots===1?'':'s'} de curación. ¡Vamos, Mantequilla!`]);}
 function butterflyBurst(px,py){for(let i=0;i<14;i++){let a=Math.PI*2*i/14+(Math.random()-.5)*.22,sp=1.1+Math.random()*2.1;impactBursts.push({x:px,y:py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:18+Math.random()*10,max:28,size:2+Math.random()*2.5,hue:i%3});}impactBursts.push({x:px,y:py,vx:0,vy:0,life:12,max:12,size:13,hue:3});}
-function advanceZone(){if(zone<3){zone++;pots++;hp=5;setupZone();updateHUD();startDialog('Mimi',['¡Encontré un jarrón mágico! ¡Tengo toda mi energía otra vez!'],null)}else if(level<4){level++;unlockedLevels=Math.max(unlockedLevels,level+1);zone=0;setupZone();updateHUD();if(level===1)startDialog('Narrador',['Mimi y Mantequilla siguen el camino hacia la cueva.','Entre los árboles descubren una casita con luz en la ventana.'],()=>startDialog('Abuelito',['¡Holaaa, Mimi! ¡Qué alegría verte, mi niña!','Nunca dejés de sonreír ni de perseguir lo que te hace feliz. Sos muy valiente.','Quiero regalarte este llaverito de la bola número cuatro. Lleválo con vos como un recuerdito mío.','¡Ahora andá, Mimi! ¡Yo sé que podés!'],()=>{pots++;updateHUD()}));else if(level===2)startDialog('Lu',['¡¡¡JIMEEEE!!!','¡Qué alegría verte, Lu!','Jime, seguí adelante. Sos fuerte y no estás sola. ¡Mantequilla y yo creemos en vos!','¡Te quiero muchísimo, Lu!','¡Y yo a vos, Jime! ¡Ahora andá a rescatarlo!'],null);else if(level===3)startDialog('Narrador',['Mimi se queda dormida bajo un árbol. Mantequilla se acurruca a su lado…','El cielo se vuelve violeta. Un sueño extraño comienza.','¡Mimi, despertá! ¡Tenés que encontrar el camino!'],null);else startDialog('Mimi',['¡El castillo! ¡Ya casi llegamos, Mantequilla!'],null)}else finishGame();}
+function advanceZone(){if(zone<3){zone++;pots++;hp=5;setupZone();updateHUD();startDialog('Mimi',['¡Encontré un jarrón mágico! ¡Tengo toda mi energía otra vez!'],null)}else if(level<4){level++;unlockedLevels=Math.max(unlockedLevels,level+1);zone=0;setupZone();updateHUD();if(level===1)startDialog('Narrador',['Mimi y Mantequilla llegan a la Cueva de los Secretos.','Al fondo de una galería hay una casita iluminada. Alguien conocido podría estar esperándola…']);else if(level===2)startDialog('Narrador',['Mimi y Mantequilla suben al Reino de las Nubes.','Entre las islas flotantes, una voz familiar llama a Mimi desde lejos…']);else if(level===3)startDialog('Narrador',['Mimi se queda dormida bajo un árbol. Mantequilla se acurruca a su lado…','El cielo se vuelve violeta. Un sueño extraño comienza.','¡Mimi, despertá! ¡Tenés que encontrar el camino!'],null);else startDialog('Mimi',['¡El castillo! ¡Ya casi llegamos, Mantequilla!'],null)}else finishGame();}
 function finishGame(){ending=true;scene='ending';startDialog('Vos',['¡Mimi! ¡Sabía que vendrías por mí!','No sabés todo lo que tuve que pasar para encontrarte.','Gracias por venir a rescatarme, mi amor.','Nunca iba a dejarte aquí.'],()=>{dialog=null;document.getElementById('dialog').style.display='none';startDialog('Lu',['¡¡¡JIMEEEE!!! ¡LO LOGRASTE!','¡Te extrañé muchísimo!'],()=>startDialog('Abuelito',['¡Esa es mi niña! Yo sabía que ibas a lograrlo.','Ahora vengan, que hay que celebrar.'],()=>{scene='credits';}));});}
 function move(){
  if(dialog||scene!=='game')return;let dx=0,dy=0;if(keys.up)dy--;if(keys.down)dy++;if(keys.left)dx--;if(keys.right)dx++;
@@ -882,8 +993,7 @@ function draw(){if(scene==='intro'||scene==='pause'){
  }if(scene==='cutscene'){drawOpeningCinematic();return;}cameraX=Math.max(0,Math.min(WORLD_W-480,mimi.x-240));cameraY=Math.max(0,Math.min(WORLD_H-300,mimi.y-(level===0?215:150)));x.save();x.translate(-Math.round(cameraX),-Math.round(cameraY));let pal=palettes[level];if(level===0){drawForestGround();drawForestRiver();drawForestPath();drawForestBridge();decor();drawForestProps()}else{box(0,0,WORLD_W,WORLD_H,pal[0]);for(let i=0;i<320;i++){let xx=(i*71+Math.floor(frame*.15))%WORLD_W, yy=(i*43)%WORLD_H;box(xx,yy,2,2,pal[1])}decor()} // capas de atrás hacia delante
  if(level===1){for(let i=0;i<24;i++){box(i*72,30+(i%3)*80,4,520,'rgba(180,220,255,.035)')}}if(level===2){for(let i=0;i<22;i++){box(i*78,45+(i%2)*35,48,20,'rgba(255,255,255,.18)')}}if(level===3){box(0,0,WORLD_W,WORLD_H,'rgba(28,13,49,.45)');for(let i=0;i<8;i++){text('✦',i*62+15,(i*41+frame)%280+10,'#e8c6ff',12)}}if(level===4){box(25,20,WORLD_W-50,WORLD_H-40,'rgba(42,22,48,.12)');for(let i=0;i<22;i++)box(50+i*72,20,5,WORLD_H-40,'rgba(255,210,160,.10)')}
  if(level===0){let target=getForestTarget();drawTrail(target);drawForestVillageDetails();drawForestPortal()}
- if(level===1&&zone===2){box(820,235,120,92,'#8b654e');box(830,245,100,72,'#c99a73');box(850,265,55,28,'#346d80');box(870,273,5,5,'#e4c85a');sprite(900,285,'grandpa',1.4)}
- if(level===2&&zone===2){sprite(900,300,'lu',1.5)}
+ if(level===1&&zone===2){box(820,235,120,92,'#8b654e');box(830,245,100,72,'#c99a73');box(850,265,55,28,'#346d80');box(870,273,5,5,'#e4c85a')}
  if(level===4&&zone===2){sprite(1350,300,'boy',1.5);text('♥',1350,270,'#ff9cbd',16)}
  for(let e of enemies){sprite(e.x,e.y,e.type);for(let i=0;i<e.hp;i++)box(e.x-9+i*7,e.y-17,5,3,'#ffdb83')}
  if(boss){sprite(boss.x,boss.y,'boss',1.5);box(300,18,150,6,'#39213d');box(300,18,150*boss.hp/boss.max,6,'#f28bb9');text('JEFA',300,13,'#fff',8)}
@@ -891,7 +1001,8 @@ function draw(){if(scene==='intro'||scene==='pause'){
  for(let p of impactBursts){let a=Math.max(0,p.life/p.max);if(p.hue===3){x.strokeStyle=`rgba(255,244,205,${a})`;x.lineWidth=2;x.beginPath();x.arc(p.x,p.y,p.size*(1-a*.45),0,Math.PI*2);x.stroke();}else{let colors=['#ffe9a8','#ff9ed2','#b8f1e1'];x.fillStyle=colors[p.hue];x.globalAlpha=a;x.fillRect(p.x,p.y,p.size,p.size);x.globalAlpha=1;}}
  for(let q of enemyShots){x.fillStyle=q.kind==='magic'?'#ff76c7':'#a9e8ff';x.beginPath();x.arc(q.x,q.y, q.kind==='magic'?6:4,0,Math.PI*2);x.fill();x.fillStyle='rgba(255,255,255,.75)';x.fillRect(q.x-1,q.y-1,2,2)}
  drawWaterEffects();sprite(dog.x,dog.y,'dog');sprite(mimi.x,mimi.y,'mimi');if(level===0)drawForestPortalForeground();
- if(level===0){for(const n of npcs){sprite(n.x,n.y,'neighbor',1.05,n.variant);text(n.name,n.x-18,n.y-25,'#fff6d7',7);if(n.giftId&&!collectibles[n.giftId]){let sparkle=10+Math.sin(frame*.12+n.x)*2;text('✦',n.x+11,n.y-35-sparkle*.18,'#ffe39a',10)}}let prop=nearbyForestProp(),near=nearbyNPC(),prompt=prop?prop.prompt:(near?'♡ ACERCATE Y TOCA HABLAR':'');let el=document.getElementById('npcPrompt');el.textContent=prompt;el.style.display=(scene==='game'&&prompt&&!dialog)?'block':'none';}else document.getElementById('npcPrompt').style.display='none';
+ for(const n of npcs){if(n.zone!==undefined&&n.zone!==zone)continue;sprite(n.x,n.y,n.spriteType||'neighbor',n.spriteType==='grandpa'?1.35:n.spriteType==='lu'?1.25:1.05,n.variant||0);text(n.name,n.x-24,n.y-25,'#fff6d7',7);if(n.giftId&&!collectibles[n.giftId]){let sparkle=10+Math.sin(frame*.12+n.x)*2;text('✦',n.x+11,n.y-35-sparkle*.18,'#ffe39a',10)}}
+ let near=nearbyNPC(),prop=level===0?nearbyForestProp():null,prompt=prop?prop.prompt:(near?'♡ ACERCATE Y TOCA HABLAR':'');let el=document.getElementById('npcPrompt');el.textContent=prompt;el.style.display=(scene==='game'&&prompt&&!dialog)?'block':'none';
  if(door&&level!==0){box(WORLD_W-112,245,70,92,'#6b536f');box(WORLD_W-103,253,52,79,'#b68bc0');box(WORLD_W-95,261,36,71,'#332842');text('SALIDA',WORLD_W-104,350,'#fff',8)}
  if(scene==='credits'){box(cameraX,cameraY,480,300,'#382444');text('FIN ♥',cameraX+210,cameraY+65,'#ffd8ed',25);sprite(cameraX+155,cameraY+155,'grandpa',1.5);sprite(cameraX+220,cameraY+155,'lu',1.5);sprite(cameraX+280,cameraY+155,'mimi',1.5);sprite(cameraX+320,cameraY+155,'boy',1.5);sprite(cameraX+365,cameraY+175,'dog',1.5);text('El amor siempre encuentra el camino.',cameraX+80,cameraY+245,'#fff0d8',12);}
 if(scene==='dead'){box(cameraX,cameraY,480,300,'rgba(24,16,34,.80)');text('MIMI SE QUEDÓ SIN CORAZONES',cameraX+78,cameraY+125,'#ffe0ef',12);text('Este mundo volverá a comenzar…',cameraX+111,cameraY+151,'#fff4d9',9);}
@@ -901,8 +1012,16 @@ function ownedCollectibleCount(){return COLLECTIBLE_ITEMS.reduce((n,item)=>n+(co
 function renderCollectibles(){
  const grid=document.getElementById('collectGrid'),count=document.getElementById('collectCount'),progress=document.getElementById('collectProgress');
  const owned=ownedCollectibleCount();if(count)count.textContent=`${owned}/${COLLECTIBLE_ITEMS.length}`;if(progress)progress.textContent=`${owned} de ${COLLECTIBLE_ITEMS.length} recuerdos encontrados`;
- if(grid)grid.innerHTML=COLLECTIBLE_ITEMS.map(item=>{const has=!!collectibles[item.id];return `<div class="collectTile ${has?'owned':''}" title="${has?item.desc:'Todavía no lo encontraste.'}"><div class="collectIcon">${has?item.icon:'？'}</div><div class="collectName">${has?item.name:'Recuerdo oculto'}</div><div class="collectState">${has?'OBTENIDO':'POR DESCUBRIR'}</div></div>`}).join('');
+ if(grid){
+  grid.innerHTML=worlds.map((world,idx)=>{
+   const items=COLLECTIBLE_ITEMS.filter(item=>item.level===idx),got=items.filter(item=>!!collectibles[item.id]).length;
+   const tiles=items.map(item=>{const has=!!collectibles[item.id];return `<div class="collectTile ${has?'owned':''}" title="${has?item.desc:'Todavía no lo encontraste.'}"><div class="collectIcon">${has?item.icon:'？'}</div><div class="collectName">${has?item.name:'Recuerdo oculto'}</div><div class="collectState">${has?`REGALO DE ${item.giver.toUpperCase()}`:'POR DESCUBRIR'}</div></div>`}).join('');
+   const state=idx<unlockedLevels?`${got}/${items.length} encontrados`:'🔒 Mundo bloqueado';
+   return `<section class="collectWorld"><div class="collectWorldHead"><span>${idx+1}. ${world[0]}</span><b>${state}</b></div><div class="collectGrid">${tiles}</div></section>`;
+  }).join('');
+ }
 }
+
 function renderLevelMenu(){
  const list=document.getElementById('levelList');if(!list)return;
  const icons=['🌳','💎','☁️','🌙','🏰'];
@@ -923,12 +1042,12 @@ function openCollectibles(){renderCollectibles();document.getElementById('mainMe
 function closeCollectibles(){document.getElementById('collectPanel').style.display='none';document.getElementById('levelsPanel').style.display='none';document.getElementById('mainMenuPanel').style.display='block';}
 function saveGame(){
  if(scene!=='game'&&scene!=='cutscene')return;
- try{const data={mapVersion:8,level,zone,unlockedLevels,hp,pots,questStage,encounterActive,bossSpawned,forestFlags,collectibles,savedFrame:frame,mimi:{x:mimi.x,y:mimi.y},dog:{x:dog.x,y:dog.y},enemies,boss,door,scene:'game',savedAt:Date.now()};localStorage.setItem(SAVE_KEY,JSON.stringify(data));refreshMenu();}catch(e){}
+ try{const data={mapVersion:9,collectibleLayout:2,level,zone,unlockedLevels,hp,pots,questStage,encounterActive,bossSpawned,forestFlags,collectibles,savedFrame:frame,mimi:{x:mimi.x,y:mimi.y},dog:{x:dog.x,y:dog.y},enemies,boss,door,scene:'game',savedAt:Date.now()};localStorage.setItem(SAVE_KEY,JSON.stringify(data));refreshMenu();}catch(e){}
 }
 function hasSave(){try{return !!localStorage.getItem(SAVE_KEY)}catch(e){return false}}
 function refreshMenu(){const b=document.getElementById('continueGame');if(b)b.disabled=!hasSave();renderLevelMenu();}
 function loadGame(){
- try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);level=Math.max(0,Math.min(4,d.level|0));unlockedLevels=Math.max(level+1,Math.max(1,Math.min(5,Number.isFinite(d.unlockedLevels)?d.unlockedLevels:1)));zone=Math.max(0,Math.min(3,d.zone|0));hp=Math.max(1,Math.min(5,d.hp|0));pots=d.pots|0;questStage=d.questStage|0;encounterActive=!!d.encounterActive;bossSpawned=!!d.bossSpawned;forestFlags=d.forestFlags&&typeof d.forestFlags==='object'?d.forestFlags:{};collectibles=d.collectibles&&typeof d.collectibles==='object'?d.collectibles:{};renderCollectibles();mimi={...mimi,...d.mimi};dog={...dog,...d.dog};if(level===0&&(d.mapVersion||0)<3){mimi.y+=100;dog.y+=100;if(Array.isArray(d.enemies))d.enemies=d.enemies.map(e=>({...e,y:e.y+100}));if(d.boss)d.boss={...d.boss,y:d.boss.y+100};}const savedFrame=Number.isFinite(d.savedFrame)?d.savedFrame:0;enemies=Array.isArray(d.enemies)?d.enemies.map(e=>({...e,wakeAt:Math.max(0,(e.wakeAt||0)-savedFrame),lastShot:(e.lastShot||0)-savedFrame})):[];boss=d.boss?{...d.boss,lastShot:(d.boss.lastShot||0)-savedFrame}:null;door=!!d.door;shots=[];wasInWater=inWater(mimi.x,mimi.y);footstepFrame=frame;initNeighbors();scene='game';document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';dialog=null;updateHUD();refreshMenu();return true;}catch(e){return false;}
+ try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);level=Math.max(0,Math.min(4,d.level|0));unlockedLevels=Math.max(level+1,Math.max(1,Math.min(5,Number.isFinite(d.unlockedLevels)?d.unlockedLevels:1)));zone=Math.max(0,Math.min(3,d.zone|0));hp=Math.max(1,Math.min(5,d.hp|0));pots=d.pots|0;questStage=d.questStage|0;encounterActive=!!d.encounterActive;bossSpawned=!!d.bossSpawned;forestFlags=d.forestFlags&&typeof d.forestFlags==='object'?d.forestFlags:{};collectibles=d.collectibleLayout===2&&d.collectibles&&typeof d.collectibles==='object'?d.collectibles:{};renderCollectibles();mimi={...mimi,...d.mimi};dog={...dog,...d.dog};if(level===0&&(d.mapVersion||0)<3){mimi.y+=100;dog.y+=100;if(Array.isArray(d.enemies))d.enemies=d.enemies.map(e=>({...e,y:e.y+100}));if(d.boss)d.boss={...d.boss,y:d.boss.y+100};}const savedFrame=Number.isFinite(d.savedFrame)?d.savedFrame:0;enemies=Array.isArray(d.enemies)?d.enemies.map(e=>({...e,wakeAt:Math.max(0,(e.wakeAt||0)-savedFrame),lastShot:(e.lastShot||0)-savedFrame})):[];boss=d.boss?{...d.boss,lastShot:(d.boss.lastShot||0)-savedFrame}:null;door=!!d.door;shots=[];wasInWater=inWater(mimi.x,mimi.y);footstepFrame=frame;initNeighbors();scene='game';document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';dialog=null;updateHUD();refreshMenu();saveGame();return true;}catch(e){return false;}
 }
 function startNewGame(){audioStart();level=0;zone=0;unlockedLevels=1;hp=5;pots=0;questStage=0;encounterActive=false;bossSpawned=false;forestFlags={};collectibles={};renderCollectibles();scene='cutscene';cutTick=0;dialog=null;shots=[];enemies=[];wasInWater=false;footstepFrame=frame;mimi.x=205;mimi.y=300;boy.x=275;boy.y=207;dog.x=220;dog.y=225;setupZone();scene='cutscene';document.getElementById('app').classList.remove('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';updateHUD();saveGame();}
 function openMenu(){if(scene==='game'){saveGame();scene='pause';document.getElementById('app').classList.remove('playing');}else if(scene==='cutscene'){return;}document.getElementById('titleMenu').style.display='flex';closeCollectibles();refreshMenu();}
@@ -959,20 +1078,18 @@ function interact(){
     startDialog('Farol de luciérnagas',['Las luciérnagas rodean a Mimi y a Mantequilla.','Por un instante, el bosque parece susurrar: «El amor siempre encuentra el camino».']);updateHUD();saveGame();return;
    }
   }
-  let n=nearbyNPC();if(n){
-   const gift=COLLECTIBLE_ITEMS.find(item=>item.id===n.giftId);
-   if(gift&&!collectibles[gift.id]){
-    const lines=n.lines.concat([`Quiero darte un regalito: ${gift.name}. ¡Guardalo como recuerdo de la Aldea del Roble!`]);
-    startDialog(n.name,lines,()=>{collectibles[gift.id]=true;sfx('pickup');renderCollectibles();saveGame();});
-   }else{
-    const lines=gift?n.lines.concat(['¡Me alegra que todavía conservés el regalito que te di!']) : n.lines;
-    startDialog(n.name,lines);
-   }
-   return;
-  }
  }
- if(level===1&&zone===2&&Math.hypot(mimi.x-900,mimi.y-285)<85){startDialog('Abuelito',['¡Holaaa, Mimi! ¡Qué alegría verte, mi niña!','Nunca dejés de sonreír ni de perseguir lo que te hace feliz. Sos muy valiente.','Quiero regalarte este llaverito de la bola número cuatro. Lleválo con vos como un recuerdito mío.','¡Ahora andá, Mimi! ¡Yo sé que podés!'],()=>{pots++;updateHUD();saveGame()});return}
- if(level===2&&zone===2&&Math.hypot(mimi.x-900,mimi.y-300)<85){startDialog('Lu',['¡¡¡JIMEEEE!!!','¡Qué alegría verte, Lu!','Jime, seguí adelante. Sos fuerte y no estás sola. ¡Mantequilla y yo creemos en vos!','¡Te quiero muchísimo, Lu!','¡Y yo a vos, Jime! ¡Ahora andá a rescatarlo!']);return}
+ const n=nearbyNPC();if(n){
+  const gift=COLLECTIBLE_ITEMS.find(item=>item.id===n.giftId);
+  if(gift&&!collectibles[gift.id]){
+   const finalLine=n.giftLine||`Quiero darte un regalito: ${gift.name}. ¡Guardalo como recuerdo de este mundo!`;
+   startDialog(n.name,n.lines.concat([finalLine]),()=>{collectibles[gift.id]=true;sfx('pickup');renderCollectibles();saveGame();});
+  }else{
+   const lines=gift?n.lines.concat([`¡Me alegra que todavía conservés ${gift.name.toLowerCase()}!`]):n.lines;
+   startDialog(n.name,lines);
+  }
+  return;
+ }
  if(level===4&&zone===2&&Math.hypot(mimi.x-1350,mimi.y-300)<85){startDialog('Vos',['¡Mimi! ¡Sabía que vendrías por mí!','¡No sabés todo lo que tuve que pasar para encontrarte!'],()=>{scene='rescue';startDialog('Mimi',['¡Nunca iba a dejarte aquí!'],()=>finishGame())});return}
  if(level===0&&door&&Math.hypot(mimi.x-FOREST_PORTAL.x,mimi.y-(FOREST_PORTAL.y+68+24))<58){level=1;unlockedLevels=Math.max(unlockedLevels,2);zone=0;hp=5;setupZone();updateHUD();saveGame();startDialog('Narrador',['La Bruja Coqueta ha sido derrotada. ¡El Bosque de los Recuerdos está a salvo!','Mimi y Mantequilla continúan su aventura hacia la Cueva de los Secretos.']);return;}
  if(door&&Math.hypot(mimi.x-(WORLD_W-75),mimi.y-290)<95){advanceZone();saveGame();return}
