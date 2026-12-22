@@ -163,40 +163,61 @@ function sprite(px,py,type,scale=1){
 }
 const TREE_POSITIONS=[[90,70],[330,95],[590,500],[830,75],[1120,500],[1450,90],[1510,490],[1850,110],[2240,500],[1950,900],[1580,1160],[1050,980],[650,1120],[250,850],[2250,1250],[1200,250],[1750,650],[400,1250],[900,700],[2200,700],[1350,1300],[300,420],[720,280],[2020,80],[2380,900],[980,1120],[1850,300],[450,1050],[1300,900],[2250,600],[70,1180],[1680,1200]];
 const HOUSE_POSITIONS=[[500,155,0],[1740,830,1],[1080,820,2],[160,855,3],[850,1050,1],[1320,170,2],[1980,1080,3],[2100,760,0],[300,650,2],[650,1260,1],[1540,1120,0],[1150,1080,3]];
+// Tres casas separadas forman una aldea pequeña; no una ciudad ni una hilera de edificios.
+const FOREST_HOUSES=[[135,250,0],[410,250,1],[650,650,2]];
+const FOREST_HOUSE_SCALE=.60;
+const FOREST_SAPLING_POSITIONS=[[72,185],[555,190],[560,345],[750,365],[790,675],[1205,645],[1735,480],[1990,700],[2130,610]];
+const FOREST_TREES=[[35,65],[360,55],[45,250],[455,245],[45,585],[310,610],[760,65],[960,105],[1270,70],[1610,55],[1930,65],[2260,65],[45,650],[100,850],[310,760],[690,760],[850,860],[1150,850],[1320,920],[1630,860],[1840,700],[2170,680],[2360,910],[90,1320],[360,1360],[760,1330],[1100,1350],[1470,1350],[1860,1340],[2250,1320],[700,250],[850,240],[1260,300],[1550,330],[1930,260],[2120,940],[1500,1120],[980,1170],[540,1130],[250,1080],[2250,1150]];
+const FOREST_FENCE_SOLIDS=[[75,345,100,5],[240,345,25,5],[355,345,85,5],[530,345,15,5],[790,610,5,78],[897,610,5,78],[790,610,112,5],[790,684,42,5],[860,684,42,5]];
 function tree(px,py,variant=0){
- // Árboles frondosos de varias capas: tronco con raíces, ramas y copas que se mecen suavemente.
- const leafSets=[
-  ['#194f3d','#276c49','#398957','#69ad66','#a4d47c'],
-  ['#24563e','#34784c','#4a9658','#7dbb68','#badb8b'],
-  ['#174e48','#246e5b','#398b6b','#65b58a','#a7d9a0']
+ // Árbol de copa pixelada por capas. El tronco queda firme y la copa se mece con la brisa.
+ const palettes=[
+  ['#174b38','#246c45','#368651','#63a95f','#a5d477'],
+  ['#244d39','#32764a','#4b9658','#7dbd69','#c0df8d'],
+  ['#174b49','#226c5c','#368b6d','#61b38a','#a8d9a0']
  ];
- const colors=leafSets[variant%leafSets.length];
+ const col=palettes[variant%palettes.length];
+ const mask=['000111000','001111100','011111110','111111111','111111111','111111111','011111110','001111100'];
  x.save();x.translate(Math.round(px),Math.round(py));
- shadow(0,11,23);
- // raíces y tronco
- x.fillStyle='#503c32';x.beginPath();x.moveTo(-8,2);x.lineTo(-6,-8);x.lineTo(-4,-18);x.lineTo(4,-18);x.lineTo(7,-7);x.lineTo(10,5);x.lineTo(5,9);x.lineTo(0,5);x.lineTo(-5,9);x.closePath();x.fill();
- x.fillStyle='#80543a';x.fillRect(-4,-13,8,22);x.fillStyle='#a8754c';x.fillRect(-2,-11,2,16);
- x.fillStyle='#604334';x.fillRect(-10,4,9,3);x.fillRect(2,4,10,3);
- // ramas que salen del tronco
- x.strokeStyle='#674834';x.lineWidth=4;x.beginPath();x.moveTo(0,-12);x.lineTo(-13,-28);x.moveTo(1,-13);x.lineTo(14,-29);x.moveTo(0,-18);x.lineTo(0,-37);x.stroke();
- // El follaje pivota desde la parte superior del tronco para simular una brisa.
- const sway=Math.sin(frame*.026+px*.013+variant)*.035;
+ shadow(0,10,25);
+ // raíces y tronco con vetas
+ x.fillStyle='#4d382d';x.fillRect(-9,-4,18,15);x.fillRect(-13,5,8,4);x.fillRect(5,5,9,4);
+ x.fillStyle='#815338';x.fillRect(-5,-22,10,31);x.fillStyle='#a87249';x.fillRect(-2,-20,3,24);
+ x.fillStyle='#64432f';x.fillRect(3,-13,2,12);x.fillRect(-4,-4,2,9);
+ x.strokeStyle='#67452f';x.lineWidth=4;x.beginPath();x.moveTo(0,-15);x.lineTo(-15,-31);x.moveTo(1,-17);x.lineTo(15,-34);x.moveTo(0,-20);x.lineTo(0,-40);x.stroke();
+ const sway=Math.sin(frame*.026+px*.012+variant)*.045;
  x.save();x.translate(0,-24);x.rotate(sway);
- // sombra de copa y silueta irregular
- x.fillStyle=colors[0];
- const blobs=[[-18,-2,17,15],[0,-12,21,19],[18,-3,17,15],[-11,-25,17,16],[10,-28,18,17],[0,4,20,13]];
- for(const [cx,cy,rx,ry] of blobs){x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);x.fill()}
- // capas de hojas en distintos tonos y luces
- x.fillStyle=colors[1];
- for(const [cx,cy,rx,ry] of [[-17,-5,13,12],[-2,-17,16,15],[15,-6,13,12],[-9,-29,12,12],[9,-30,13,12],[1,0,14,9]]){x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);x.fill()}
- x.fillStyle=colors[2];
- for(const [cx,cy,rx,ry] of [[-13,-10,10,9],[-1,-23,12,11],[13,-12,10,9],[-8,-31,9,8],[8,-32,10,8]]){x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);x.fill()}
- // pequeños bloques de luz, como hojas iluminadas en pixel art
- x.fillStyle=colors[3];
- for(const [a,b,w,h] of [[-20,-12,7,4],[-9,-29,8,4],[2,-36,8,4],[12,-19,7,4],[0,-7,8,4]])x.fillRect(a,b,w,h);
- x.fillStyle=colors[4];x.fillRect(-5,-34,5,3);x.fillRect(8,-27,4,3);x.fillRect(-16,-19,4,3);
- // pequeñas hojas sueltas movidas por el viento
- if(variant%2===0){x.fillStyle='#f1d18a';x.fillRect(18,-31,3,3);x.fillRect(-23,-2,3,3)}
+ // silueta profunda pixelada
+ for(let r=0;r<mask.length;r++)for(let c0=0;c0<mask[r].length;c0++)if(mask[r][c0]==='1'){
+  const xx=(c0-4)*8,yy=(r-4)*7-4;
+  x.fillStyle=col[0];x.fillRect(xx,yy,8,8);
+ }
+ // volumen con bloques de hojas de varios tonos
+ for(let r=0;r<mask.length;r++)for(let c0=0;c0<mask[r].length;c0++)if(mask[r][c0]==='1'){
+  const xx=(c0-4)*8,yy=(r-4)*7-4;
+  const edge=(r===7||c0===0||c0===8||mask[r][Math.max(0,c0-1)]==='0'||mask[r][Math.min(8,c0+1)]==='0');
+  x.fillStyle=(r<4&&c0<6)?col[2]:(edge?col[1]:col[2]);x.fillRect(xx+1,yy+1,6,6);
+  if((r+c0+variant)%4===0){x.fillStyle=col[3];x.fillRect(xx+1,yy+1,4,3)}
+  if((r*3+c0+variant)%11===0){x.fillStyle=col[4];x.fillRect(xx+2,yy+1,3,2)}
+  if((r+c0)%5===0){x.fillStyle='rgba(17,62,43,.45)';x.fillRect(xx+6,yy+5,2,2)}
+ }
+ // destellos y hojas sueltas
+ x.fillStyle=col[4];x.fillRect(-17,-47,5,3);x.fillRect(7,-42,4,3);x.fillRect(22,-23,4,3);x.fillStyle=col[3];x.fillRect(-25,-24,5,3);x.fillRect(0,-54,5,3);
+ x.restore();
+ // una o dos hojas que se desprenden con el viento
+ for(let i=0;i<2;i++){let t=frame*.018+i*3+px*.01,xx=Math.sin(t)*31,yy=-23+Math.cos(t*.7)*17;x.fillStyle=i?'#e6c978':'#a6cf75';x.fillRect(Math.round(xx),Math.round(yy),3,2)}
+ x.restore();
+}
+
+function drawForestSapling(px,py,variant=0){
+ const palettes=[['#286543','#438b50','#78b968'],['#315f48','#55966a','#9acb78'],['#2c665f','#4d9c83','#9ad2a2']];
+ const c=palettes[variant%palettes.length],sway=Math.sin(frame*.035+px*.02)*1.4;
+ x.save();x.translate(px,py);shadow(0,7,11);
+ x.fillStyle='#755039';x.fillRect(-2,-1,4,12);x.fillStyle='#a5744b';x.fillRect(-1,1,2,8);
+ x.save();x.translate(sway,0);
+ x.fillStyle=c[0];x.fillRect(-12,-18,24,18);x.fillRect(-8,-24,16,8);x.fillStyle=c[1];x.fillRect(-9,-17,18,13);x.fillRect(-5,-22,11,7);
+ x.fillStyle=c[2];x.fillRect(-7,-20,6,4);x.fillRect(2,-16,5,4);x.fillRect(-2,-11,4,3);
+ x.fillStyle='rgba(255,239,177,.5)';x.fillRect(-4,-23,3,2);
  x.restore();x.restore();
 }
 function flower(px,py,col='#f8c8df'){x.fillStyle='#e5b95f';x.fillRect(px-1,py-1,3,3);x.fillStyle=col;for(let a=0;a<4;a++){let dx=[0,3,0,-3][a],dy=[-3,0,3,0][a];x.fillRect(px+dx-1,py+dy-1,3,3)}}
@@ -229,25 +250,27 @@ function well(px,py){x.fillStyle='#777b7b';x.fillRect(px,py,42,27);x.fillStyle='
 function pond(px,py){x.fillStyle='#426d54';x.fillRect(px,py,260,155);x.fillStyle='#337fc0';x.fillRect(px+8,py+8,244,139);for(let i=0;i<12;i++){x.fillStyle='rgba(170,220,245,.35)';x.fillRect(px+18+(i*41)%220,py+18+(i*29)%115,18,3)}}
 function critter(px,py,t){x.save();x.translate(px,py);shadow(0,0,7);if(t===0){x.fillStyle='#e6c86b';x.fillRect(-5,-5,10,8);x.fillStyle='#493b39';x.fillRect(-3,-3,2,2);x.fillRect(2,-3,2,2);x.fillStyle='#8a573d';x.fillRect(-7,-7,3,5);x.fillRect(4,-7,3,5)}else if(t===1){x.fillStyle='#7f9e55';x.fillRect(-4,-4,8,7);x.fillStyle='#f5d98a';x.fillRect(-2,-2,2,2);x.fillRect(2,-2,2,2)}else{x.fillStyle='#e7b4d0';x.fillRect(-3,-3,6,6);x.fillStyle='#f8edb4';x.fillRect(-1,-6,2,3)}x.restore()}
 const FOREST_ROUTE_POINTS=[
- [35,320],[390,320],[445,329],[500,350],[560,390],[900,420],[980,430],
- [1035,463],[1090,515],[1150,570],[1490,620],[1580,620],[1660,590],
- [1750,510],[1900,445],[2100,355],[2370,285]
+ [35,420],[390,420],[445,429],[500,450],[560,490],[900,520],[980,530],
+ [1035,563],[1090,615],[1150,670],[1490,720],[1580,720],[1660,690],
+ [1750,610],[1900,545],[2100,455],[2240,385]
 ];
 const FOREST_PROPS=[
- {id:'sign',x:315,y:365,prompt:'♡ LEER CARTEL'},
- {id:'basket',x:990,y:505,prompt:'♡ REVISAR CANASTA'},
- {id:'spring',x:1550,y:690,prompt:'♡ FUENTE MÁGICA'},
- {id:'lantern',x:1810,y:465,prompt:'♡ LUCES DEL BOSQUE'}
+ {id:'sign',x:315,y:465,prompt:'♡ LEER CARTEL'},
+ {id:'mailbox',x:245,y:365,prompt:'♡ REVISAR BUZÓN'},
+ {id:'basket',x:990,y:605,prompt:'♡ REVISAR CANASTA'},
+ {id:'spring',x:1550,y:790,prompt:'♡ FUENTE MÁGICA'},
+ {id:'lantern',x:1810,y:565,prompt:'♡ LUCES DEL BOSQUE'}
 ];
+const FOREST_PORTAL={x:2240,y:385};
 function drawForestGround(){
  // La pradera ya no es una superficie plana: manchas de musgo, claros y miles de pequeñas briznas.
  box(0,0,WORLD_W,WORLD_H,'#6fa36b');
- for(let i=0;i<185;i++){
+ for(let i=0;i<265;i++){
   const px=(i*193+61)%WORLD_W,py=(i*127+43)%WORLD_H,rx=24+(i%5)*9,ry=12+(i%4)*6;
   x.fillStyle=i%3===0?'rgba(38,91,59,.17)':i%3===1?'rgba(190,213,126,.15)':'rgba(225,221,150,.10)';
   x.beginPath();x.ellipse(px,py,rx,ry,(i%7)*.17,0,Math.PI*2);x.fill();
  }
- for(let i=0;i<760;i++){
+ for(let i=0;i<1900;i++){
   const px=(i*89+17)%WORLD_W,py=(i*61+29)%WORLD_H;
   const shade=i%4;
   x.fillStyle=shade===0?'#477d50':shade===1?'#8ab777':shade===2?'#b2c783':'#5e965d';
@@ -255,7 +278,7 @@ function drawForestGround(){
   if(i%4===0){x.fillStyle='rgba(239,235,170,.38)';x.fillRect(px+3,py-2,2,2)}
  }
  // matas bajas, hierba alta y pequeños helechos repartidos por los claros
- for(let i=0;i<115;i++){
+ for(let i=0;i<175;i++){
   const px=(i*149+83)%WORLD_W,py=(i*103+71)%WORLD_H;
   x.strokeStyle=i%2?'#477b4c':'#548b53';x.lineWidth=2;x.beginPath();
   for(let k=0;k<4;k++){x.moveTo(px,py+5);x.quadraticCurveTo(px-5+k*3,py-3-k%2*3,px-7+k*5,py-9-(k%2)*2)}x.stroke();
@@ -263,57 +286,123 @@ function drawForestGround(){
  }
 }
 function drawForestRiver(){
- // Un arroyito cruza el sendero y lo conecta con un puente de madera.
- x.save();x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(1040,245);x.bezierCurveTo(990,330,1090,390,1036,470);x.bezierCurveTo(980,555,1090,635,1045,760);
- x.strokeStyle='#426e58';x.lineWidth=69;x.stroke();x.strokeStyle='#397f91';x.lineWidth=56;x.stroke();x.strokeStyle='#5ba8b0';x.lineWidth=43;x.stroke();
- for(let i=0;i<15;i++){let yy=270+i*31,xx=1017+Math.sin(i*.8)*22+Math.sin(frame*.035+i)*3;x.fillStyle='rgba(202,241,224,.47)';x.fillRect(xx,yy,13+(i%4)*4,2);x.fillStyle='rgba(27,83,100,.22)';x.fillRect(xx+9,yy+7,7,2)}
+ // Arroyo curvo con orillas de piedra y reflejos que se mueven lentamente.
+ x.save();x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(1040,345);x.bezierCurveTo(990,430,1090,490,1036,570);x.bezierCurveTo(980,655,1090,735,1045,860);
+ x.strokeStyle='#426e58';x.lineWidth=73;x.stroke();x.strokeStyle='#397f91';x.lineWidth=60;x.stroke();x.strokeStyle='#5ba8b0';x.lineWidth=45;x.stroke();
+ for(let i=0;i<18;i++){let yy=360+i*28,xx=1017+Math.sin(i*.8)*22+Math.sin(frame*.035+i)*4;x.fillStyle='rgba(202,241,224,.48)';x.fillRect(xx,yy,13+(i%4)*4,2);x.fillStyle='rgba(27,83,100,.24)';x.fillRect(xx+9,yy+7,7,2)}
+ // Juncos y piedras en ambas orillas
+ for(let i=0;i<12;i++){let yy=390+i*36,xx=965+Math.sin(i*1.3)*17;x.fillStyle='#47764d';x.fillRect(xx,yy,3,13);x.fillStyle='#77a65f';x.fillRect(xx-4,yy+3,4,3);x.fillRect(xx+2,yy-1,4,3)}
  x.restore();
 }
 function drawForestBridge(){
  x.save();
- // sombra y soportes
- x.fillStyle='rgba(27,46,43,.35)';x.fillRect(984,440,118,64);
- x.fillStyle='#634a38';x.fillRect(988,435,112,57);x.fillStyle='#a8784c';x.fillRect(994,438,100,49);
- for(let i=0;i<8;i++){let bx=997+i*12;x.fillStyle=i%2?'#c18c59':'#d3a36b';x.fillRect(bx,440,8,44);x.fillStyle='#84583d';x.fillRect(bx+7,440,2,44)}
- // barandas, postes y clavos
- x.fillStyle='#704b35';x.fillRect(988,433,112,5);x.fillRect(988,489,112,5);
- for(let i=0;i<8;i++){let bx=991+i*15;x.fillStyle='#8c6040';x.fillRect(bx,423,5,70);x.fillStyle='#d5a36b';x.fillRect(bx,423,2,65)}
- x.fillStyle='#e6bd80';x.fillRect(989,431,110,3);x.fillRect(989,488,110,3);
+ // Puente con tablones, barandas, postes y refuerzos visibles desde arriba.
+ x.fillStyle='rgba(27,46,43,.38)';x.fillRect(980,550,126,76);
+ x.fillStyle='#503a32';x.fillRect(984,546,118,66);x.fillStyle='#a8784c';x.fillRect(990,550,106,57);
+ for(let i=0;i<9;i++){let bx=993+i*11;x.fillStyle=i%2?'#c18c59':'#d3a36b';x.fillRect(bx,553,8,50);x.fillStyle='#84583d';x.fillRect(bx+7,553,2,50);x.fillStyle='rgba(255,225,174,.3)';x.fillRect(bx+1,556,2,43)}
+ // barandas a ambos lados y postes de apoyo
+ x.fillStyle='#704b35';x.fillRect(985,543,116,6);x.fillRect(985,608,116,6);
+ for(let i=0;i<9;i++){let bx=987+i*14;x.fillStyle='#8c6040';x.fillRect(bx,532,5,82);x.fillStyle='#d5a36b';x.fillRect(bx,532,2,76)}
+ x.fillStyle='#e6bd80';x.fillRect(986,542,114,3);x.fillRect(986,607,114,3);
  x.restore();
 }
 function drawForestPath(){
- // Sendero ancho de tierra, con bordes orgánicos, piedras, huellas y luz cálida.
+ // Camino principal de tierra y callejones cortos que conectan la aldea con sus casas.
  x.save();x.lineCap='round';x.lineJoin='round';
- const path=()=>{x.beginPath();x.moveTo(35,320);x.lineTo(390,320);x.quadraticCurveTo(485,320,560,390);x.lineTo(900,420);x.quadraticCurveTo(1045,430,1150,570);x.lineTo(1490,620);x.quadraticCurveTo(1630,620,1750,510);x.lineTo(2100,355);x.lineTo(2370,285)};
- path();x.strokeStyle='#56734b';x.lineWidth=105;x.stroke();
- path();x.strokeStyle='#806047';x.lineWidth=91;x.stroke();
- path();x.strokeStyle='#a97955';x.lineWidth=82;x.stroke();
- path();x.strokeStyle='#c69a6c';x.lineWidth=68;x.stroke();
- path();x.strokeStyle='rgba(238,205,157,.32)';x.lineWidth=3;x.setLineDash([13,19]);x.stroke();x.setLineDash([]);
- // piedras pequeñas colocadas a los lados y dentro del camino
- for(let i=0;i<150;i++){
-  const seg=i%(FOREST_ROUTE_POINTS.length-1),a=FOREST_ROUTE_POINTS[seg],b=FOREST_ROUTE_POINTS[seg+1];const t=((i*37)%101)/100,px=a[0]+(b[0]-a[0])*t,py=a[1]+(b[1]-a[1])*t;
-  const side=(i%2?1:-1)*(25+(i%4)*3),len=Math.hypot(b[0]-a[0],b[1]-a[1])||1;
-  const sx=px-(b[1]-a[1])/len*side,sy=py+(b[0]-a[0])/len*side;
-  x.fillStyle=i%3?'rgba(104,77,57,.38)':'rgba(239,205,155,.5)';x.beginPath();x.ellipse(sx,sy,2+(i%3),1+(i%2),i*.3,0,Math.PI*2);x.fill();
+ const strokeRoad=(build,width,color)=>{x.beginPath();build();x.strokeStyle=color;x.lineWidth=width;x.stroke()};
+ const main=()=>{x.moveTo(35,420);x.lineTo(390,420);x.quadraticCurveTo(485,420,560,490);x.lineTo(900,520);x.quadraticCurveTo(1045,530,1150,670);x.lineTo(1490,720);x.quadraticCurveTo(1630,720,1750,610);x.lineTo(2100,455);x.lineTo(2370,385)};
+ strokeRoad(main,58,'#56734b');strokeRoad(main,50,'#806047');strokeRoad(main,42,'#a97955');strokeRoad(main,32,'#c69a6c');
+ strokeRoad(main,3,'rgba(238,205,157,.32)');
+ // Calles secundarias, con bordes naturales y tierra más clara en el centro.
+ const branch1=()=>{x.moveTo(210,420);x.quadraticCurveTo(208,380,210,335)};
+ const branch2=()=>{x.moveTo(485,435);x.quadraticCurveTo(485,385,485,335)};
+ const branch3=()=>{x.moveTo(575,500);x.quadraticCurveTo(620,570,690,625);x.lineTo(725,720)};
+ const branch4=()=>{x.moveTo(345,420);x.quadraticCurveTo(355,470,360,490)};
+ for(const b of [branch1,branch2,branch3,branch4]){strokeRoad(b,14,'#7d6148');strokeRoad(b,10,'#ad8058');strokeRoad(b,7,'#c9a071');strokeRoad(b,1,'rgba(245,220,178,.25)')}
+ // Pequena placita de piedras alrededor del pozo comunal.
+ x.fillStyle='#9b8a68';x.beginPath();x.ellipse(360,460,54,27,-.08,0,Math.PI*2);x.fill();x.fillStyle='#b9a47b';x.beginPath();x.ellipse(360,457,47,21,-.08,0,Math.PI*2);x.fill();
+ for(let i=0;i<34;i++){let a=i*.73,rx=43+(i%3)*4,ry=16+(i%2)*3,px=360+Math.cos(a)*rx,py=457+Math.sin(a)*ry;x.fillStyle=i%2?'#9b8b70':'#d0bb91';x.fillRect(px,py,5,3)}
+ // Piedras pequeñas en los bordes del camino.
+ for(let i=0;i<165;i++){
+  const seg=i%(FOREST_ROUTE_POINTS.length-1),a=FOREST_ROUTE_POINTS[seg],b=FOREST_ROUTE_POINTS[seg+1],t=((i*37)%101)/100,px=a[0]+(b[0]-a[0])*t,py=a[1]+(b[1]-a[1])*t;
+  const side=(i%2?1:-1)*(34+(i%4)*4),len=Math.hypot(b[0]-a[0],b[1]-a[1])||1,sx=px-(b[1]-a[1])/len*side,sy=py+(b[0]-a[0])/len*side;
+  x.fillStyle=i%3?'rgba(104,77,57,.4)':'rgba(239,205,155,.55)';x.beginPath();x.ellipse(sx,sy,2+(i%3),1+(i%2),i*.3,0,Math.PI*2);x.fill();
  }
- // terrones y pisadas sutiles para que se lea como tierra recorrida
- for(let i=0;i<95;i++){
-  const a=FOREST_ROUTE_POINTS[i% (FOREST_ROUTE_POINTS.length-1)],b=FOREST_ROUTE_POINTS[i%(FOREST_ROUTE_POINTS.length-1)+1],t=((i*29)%97)/97;
+ for(let i=0;i<110;i++){
+  const a=FOREST_ROUTE_POINTS[i%(FOREST_ROUTE_POINTS.length-1)],b=FOREST_ROUTE_POINTS[i%(FOREST_ROUTE_POINTS.length-1)+1],t=((i*29)%97)/97;
   const px=a[0]+(b[0]-a[0])*t+(i%2?12:-12),py=a[1]+(b[1]-a[1])*t+(i%3-1)*8;
-  x.fillStyle='rgba(112,73,49,.20)';x.fillRect(px,py,3,2);x.fillStyle='rgba(255,225,178,.24)';x.fillRect(px+4,py-2,2,2);
+  x.fillStyle='rgba(112,73,49,.22)';x.fillRect(px,py,3,2);x.fillStyle='rgba(255,225,178,.27)';x.fillRect(px+4,py-2,2,2);
  }
  x.restore();
 }
+function drawForestVillageDetails(){
+ // Jardincitos cercados con postes de madera y pequeñas entradas.
+ const fence=(x0,y0,w,h,gapSide='bottom')=>{
+  x.save();x.fillStyle='#684833';
+  if(gapSide!=='top'){x.fillRect(x0,y0,w,4);x.fillRect(x0,y0+5,w,3)}
+  if(gapSide!=='bottom'){x.fillRect(x0,y0+h,w,4);x.fillRect(x0,y0+h-5,w,3)}
+  x.fillRect(x0,y0,4,h);x.fillRect(x0+w-4,y0,4,h);
+  for(let xx=x0+7;xx<x0+w-4;xx+=17){x.fillStyle='#956744';x.fillRect(xx,y0-2,4,10);x.fillRect(xx,y0+h-4,4,9)}
+  x.fillStyle='#c18b58';if(gapSide!=='top')x.fillRect(x0,y0,w,2);if(gapSide!=='bottom')x.fillRect(x0,y0+h,w,2);x.restore();
+ };
+ fence(790,610,112,78,'bottom');
+ // Huerta con surcos, zanahorias y coles junto a la tercera casita.
+ x.fillStyle='#76533d';x.fillRect(808,625,76,48);for(let r=0;r<3;r++){x.fillStyle='#9b704a';x.fillRect(814,631+r*13,64,7);for(let c0=0;c0<4;c0++){let xx=818+c0*15,yy=628+r*13;x.fillStyle=(r+c0)%2?'#4f9652':'#73ad5c';x.fillRect(xx,yy,7,7);x.fillStyle='#b6cf70';x.fillRect(xx+2,yy-3,3,5);if((r+c0)%3===0){x.fillStyle='#e58c50';x.fillRect(xx+3,yy+4,3,5)}}}
+ // Una valla corta separa el jardín de la plaza, sin cerrar el paso.
+ fence(75,345,100,55,'bottom');fence(240,345,25,55,'bottom');
+ fence(355,345,85,55,'bottom');fence(530,345,15,55,'bottom');
+ // Buzones de las casas: pequeño detalle de pueblo vivido.
+ for(const [bx,by] of [[245,375],[520,375],[735,790]]){shadow(bx,by+4,7);x.fillStyle='#604739';x.fillRect(bx-2,by-8,4,13);x.fillStyle='#a9b4b0';x.fillRect(bx-8,by-17,17,10);x.fillStyle='#d2d6c8';x.fillRect(bx-6,by-15,13,6);x.fillStyle='#a34e63';x.fillRect(bx+1,by-19,3,5);x.fillStyle='#6d5960';x.fillRect(bx-3,by-12,6,2)}
+ // Pozo de piedra en el centro de la plaza.
+ shadow(360,466,22);x.fillStyle='#626b68';x.fillRect(336,442,48,26);x.fillStyle='#9da394';x.fillRect(340,439,40,23);x.fillStyle='#344b4d';x.fillRect(346,444,28,14);x.fillStyle='#79b4b4';x.fillRect(349,446,22,9);x.fillStyle='#765039';x.fillRect(331,435,58,5);x.fillRect(337,430,5,17);x.fillRect(378,430,5,17);x.fillStyle='#b88a5a';x.fillRect(330,432,60,4);
+ // Banca de madera y farol junto al pozo.
+ shadow(285,485,15);x.fillStyle='#674532';x.fillRect(268,475,35,5);x.fillRect(268,484,35,5);x.fillStyle='#b77f4e';x.fillRect(270,476,31,5);x.fillStyle='#694832';x.fillRect(273,482,4,12);x.fillRect(294,482,4,12);
+ shadow(435,430,8);x.fillStyle='#6b4936';x.fillRect(432,407,6,26);x.fillStyle='#9a6c45';x.fillRect(426,403,18,6);x.fillStyle='#f7d88d';x.fillRect(430,409,10,13);x.fillStyle='rgba(255,218,125,.16)';x.beginPath();x.arc(435,415,21+Math.sin(frame*.07)*2,0,Math.PI*2);x.fill();
+ // Barriles y cajas junto a la casa del lado este.
+ for(const [bx,by] of [[565,385],[585,385]]){shadow(bx,by+5,8);x.fillStyle='#6a4937';x.fillRect(bx-7,by-8,14,15);x.fillStyle='#a7774b';x.fillRect(bx-6,by-7,12,12);x.fillStyle='#d1a168';x.fillRect(bx-7,by-4,14,2);x.fillRect(bx-7,by+3,14,2)}
+ // Arbustos recortados y matas alrededor de las casas.
+ for(const [bx,by] of [[90,290],[315,300],[560,300],[620,520],[520,680],[760,610],[900,690]]){x.fillStyle='#285e43';x.fillRect(bx-12,by-5,24,12);x.fillStyle='#438653';x.fillRect(bx-9,by-9,18,10);x.fillStyle='#82b96a';x.fillRect(bx-4,by-9,6,3);}
+}
 function drawForestProps(){
- // Cartel de orientación
- let p=FOREST_PROPS[0];x.fillStyle='rgba(31,49,36,.25)';x.fillRect(p.x-3,p.y+4,8,26);x.fillStyle='#74503a';x.fillRect(p.x,p.y-14,5,42);x.fillStyle='#a8794d';x.fillRect(p.x-19,p.y-19,45,18);x.fillStyle='#e0b777';x.fillRect(p.x-17,p.y-17,41,13);x.fillStyle='#684638';x.fillRect(p.x-12,p.y-13,31,2);text('SENDERO',p.x-15,p.y-7,'#fff0c9',6);x.fillStyle='#e8c38b';x.fillRect(p.x+2,p.y+26,2,3);
- // Canasta de moras con manta y frutas
- p=FOREST_PROPS[1];shadow(p.x,p.y+5,17);x.fillStyle='#765038';x.fillRect(p.x-13,p.y-8,27,14);x.fillStyle='#b9824e';x.fillRect(p.x-11,p.y-6,23,10);x.strokeStyle='#e0b77b';x.lineWidth=2;x.beginPath();x.arc(p.x,p.y-4,12,Math.PI,0);x.stroke();if(!forestFlags.basket){for(let i=0;i<7;i++){x.fillStyle=['#553e75','#6d477e','#8c4b7a'][i%3];x.fillRect(p.x-9+(i*7)%18,p.y-11+(i%2)*2,4,4)}}else{x.fillStyle='#d6b078';x.fillRect(p.x-7,p.y-12,14,2)}
- // Fuente escondida entre piedras
- p=FOREST_PROPS[2];shadow(p.x,p.y+5,23);x.fillStyle='#6c6b64';x.fillRect(p.x-22,p.y-3,44,17);x.fillStyle='#999c85';x.fillRect(p.x-18,p.y-7,36,15);x.fillStyle='#5a9aa0';x.fillRect(p.x-14,p.y-5,28,8);x.fillStyle='#b8e7c9';x.fillRect(p.x-8,p.y-5,13,2);x.fillStyle='#c8d7a0';x.fillRect(p.x-24,p.y+8,48,4);for(let i=0;i<5;i++){let a=i*1.25+frame*.025;x.fillStyle='rgba(255,232,157,.8)';x.fillRect(p.x+Math.cos(a)*25,p.y-15+Math.sin(a)*10,3,3)}
+ // Cartel de entrada al pueblecito
+ let p=FOREST_PROPS[0];x.fillStyle='rgba(31,49,36,.3)';x.fillRect(p.x-3,p.y+4,8,26);x.fillStyle='#74503a';x.fillRect(p.x,p.y-14,5,42);x.fillStyle='#a8794d';x.fillRect(p.x-25,p.y-20,57,20);x.fillStyle='#e0b777';x.fillRect(p.x-23,p.y-18,53,15);x.fillStyle='#684638';text('ALDEA',p.x-15,p.y-8,'#fff0c9',7);text('DEL ROBLE',p.x-22,p.y+1,'#fff0c9',6);
+ // Buzón con una notita especial para Mimi
+ p=FOREST_PROPS[1];shadow(p.x,p.y+5,9);x.fillStyle='#634638';x.fillRect(p.x-3,p.y-4,6,16);x.fillStyle='#a9b9b6';x.fillRect(p.x-13,p.y-19,26,15);x.fillStyle='#e0d7ba';x.fillRect(p.x-10,p.y-16,20,9);x.fillStyle='#d36b79';x.fillRect(p.x+6,p.y-23,3,8);if(!forestFlags.mailbox){x.fillStyle='#fff1c5';x.fillRect(p.x-4,p.y-15,8,3);x.fillRect(p.x-2,p.y-12,4,2)}else{x.fillStyle='#89b77e';x.fillRect(p.x-4,p.y-14,8,3)}
+ // Canasta de moras
+ p=FOREST_PROPS[2];shadow(p.x,p.y+5,17);x.fillStyle='#765038';x.fillRect(p.x-13,p.y-8,27,14);x.fillStyle='#b9824e';x.fillRect(p.x-11,p.y-6,23,10);x.strokeStyle='#e0b77b';x.lineWidth=2;x.beginPath();x.arc(p.x,p.y-4,12,Math.PI,0);x.stroke();if(!forestFlags.basket){for(let i=0;i<7;i++){x.fillStyle=['#553e75','#6d477e','#8c4b7a'][i%3];x.fillRect(p.x-9+(i*7)%18,p.y-11+(i%2)*2,4,4)}}else{x.fillStyle='#d6b078';x.fillRect(p.x-7,p.y-12,14,2)}
+ // Fuente mágica entre piedras
+ p=FOREST_PROPS[3];shadow(p.x,p.y+5,23);x.fillStyle='#6c6b64';x.fillRect(p.x-22,p.y-3,44,17);x.fillStyle='#999c85';x.fillRect(p.x-18,p.y-7,36,15);x.fillStyle='#5a9aa0';x.fillRect(p.x-14,p.y-5,28,8);x.fillStyle='#b8e7c9';x.fillRect(p.x-8,p.y-5,13,2);x.fillStyle='#c8d7a0';x.fillRect(p.x-24,p.y+8,48,4);for(let i=0;i<5;i++){let a=i*1.25+frame*.025;x.fillStyle='rgba(255,232,157,.8)';x.fillRect(p.x+Math.cos(a)*25,p.y-15+Math.sin(a)*10,3,3)}
  // Farol de luciérnagas junto a un tocón
- p=FOREST_PROPS[3];shadow(p.x,p.y+8,13);x.fillStyle='#76503a';x.fillRect(p.x-7,p.y-4,14,12);x.fillStyle='#a9794f';x.fillRect(p.x-5,p.y-2,10,8);x.fillStyle='#5b4b43';x.fillRect(p.x-5,p.y-27,10,24);x.fillStyle='#b88656';x.fillRect(p.x-9,p.y-29,18,4);x.fillStyle='#ffe69b';x.fillRect(p.x-4,p.y-23,8,15);x.fillStyle='rgba(255,221,130,.17)';x.beginPath();x.arc(p.x,p.y-19,22+Math.sin(frame*.08)*2,0,Math.PI*2);x.fill();for(let i=0;i<4;i++){let a=frame*.025+i*Math.PI/2;x.fillStyle='#fff1a7';x.fillRect(p.x+Math.cos(a)*16,p.y-19+Math.sin(a)*13,3,3)}
+ p=FOREST_PROPS[4];shadow(p.x,p.y+8,13);x.fillStyle='#76503a';x.fillRect(p.x-7,p.y-4,14,12);x.fillStyle='#a9794f';x.fillRect(p.x-5,p.y-2,10,8);x.fillStyle='#5b4b43';x.fillRect(p.x-5,p.y-27,10,24);x.fillStyle='#b88656';x.fillRect(p.x-9,p.y-29,18,4);x.fillStyle='#ffe69b';x.fillRect(p.x-4,p.y-23,8,15);x.fillStyle='rgba(255,221,130,.17)';x.beginPath();x.arc(p.x,p.y-19,22+Math.sin(frame*.08)*2,0,Math.PI*2);x.fill();for(let i=0;i<4;i++){let a=frame*.025+i*Math.PI/2;x.fillStyle='#fff1a7';x.fillRect(p.x+Math.cos(a)*16,p.y-19+Math.sin(a)*13,3,3)}
+}
+function drawForestPortal(){
+ const cx=FOREST_PORTAL.x,base=FOREST_PORTAL.y+68,unlocked=door;
+ // Sombra profunda bajo la entrada y escalones integrados al sendero.
+ x.fillStyle='rgba(24,35,35,.42)';x.beginPath();x.ellipse(cx,base+7,78,18,0,0,Math.PI*2);x.fill();
+ x.fillStyle='#665b4e';x.fillRect(cx-63,base-9,126,20);x.fillStyle='#a18c70';x.fillRect(cx-58,base-9,116,13);
+ for(let i=0;i<12;i++){x.fillStyle=i%2?'#b39b78':'#83745f';x.fillRect(cx-54+i*9,base-8,7,10);x.fillStyle='rgba(255,255,255,.18)';x.fillRect(cx-53+i*9,base-8,4,2)}
+ // Arco de roca en bloques: piedra exterior, juntas y musgo.
+ x.fillStyle='#3f514c';x.fillRect(cx-66,base-105,17,105);x.fillRect(cx+49,base-105,17,105);x.fillRect(cx-66,base-106,132,21);
+ x.fillStyle='#68786b';x.fillRect(cx-58,base-98,15,88);x.fillRect(cx+43,base-98,15,88);x.fillRect(cx-51,base-101,102,16);
+ x.fillStyle='#87927a';x.fillRect(cx-45,base-105,17,12);x.fillRect(cx-24,base-112,17,13);x.fillRect(cx-3,base-114,17,13);x.fillRect(cx+18,base-108,17,12);
+ // juntas de piedra y pequeñas vetas
+ x.fillStyle='#4b5b50';for(let i=0;i<6;i++){x.fillRect(cx-58,base-82+i*14,15,2);x.fillRect(cx+43,base-76+i*14,15,2)}
+ x.fillStyle='#9ba087';x.fillRect(cx-56,base-91,4,13);x.fillRect(cx+49,base-64,4,12);x.fillRect(cx-28,base-106,8,3);x.fillRect(cx+19,base-101,9,3);
+ // interior de la cueva con profundidad, destellos y un sello mágico.
+ x.fillStyle='#1f2d35';x.beginPath();x.moveTo(cx-42,base);x.lineTo(cx-42,base-72);x.quadraticCurveTo(cx-42,base-101,cx,base-101);x.quadraticCurveTo(cx+42,base-101,cx+42,base-72);x.lineTo(cx+42,base);x.closePath();x.fill();
+ x.fillStyle=unlocked?'rgba(94,196,180,.23)':'rgba(64,139,163,.18)';x.beginPath();x.ellipse(cx,base-47,30+Math.sin(frame*.07)*3,44+Math.sin(frame*.06)*2,0,0,Math.PI*2);x.fill();
+ x.strokeStyle=unlocked?'#e7ca78':'#80b8c4';x.lineWidth=3;x.beginPath();x.ellipse(cx,base-50,25+Math.sin(frame*.07)*2,36,0,0,Math.PI*2);x.stroke();
+ x.strokeStyle=unlocked?'rgba(255,222,137,.8)':'rgba(159,222,229,.7)';x.lineWidth=1;x.beginPath();x.ellipse(cx,base-50,17,27,0,0,Math.PI*2);x.stroke();
+ // glifos y runas laterales
+ for(let i=0;i<7;i++){let yy=base-88+i*12;x.fillStyle=unlocked?'#f3d889':'#92d3d5';x.fillRect(cx-51,yy,4,3);x.fillRect(cx+47,yy+3,4,3)}
+ // enredaderas y musgo hacen que la puerta parezca parte del bosque.
+ for(let side of [-1,1]){x.strokeStyle='#386b4a';x.lineWidth=3;x.beginPath();x.moveTo(cx+side*57,base-97);x.quadraticCurveTo(cx+side*71,base-72,cx+side*56,base-49);x.quadraticCurveTo(cx+side*47,base-37,cx+side*60,base-23);x.stroke();for(let j=0;j<4;j++){let yy=base-84+j*16;x.fillStyle=j%2?'#6fa45d':'#4f8a52';x.fillRect(cx+side*(57+(j%2)*5),yy,7,4)}}
+ for(let i=0;i<9;i++){let a=frame*.025+i*Math.PI*2/9,rr=43+Math.sin(frame*.06+i)*3;x.fillStyle=unlocked?'#ffe4a0':'#b8eced';x.fillRect(cx+Math.cos(a)*rr,base-50+Math.sin(a)*rr*.78,3,3)}
+ // placa frontal y texto legible
+ x.fillStyle='#493a37';x.fillRect(cx-72,base+20,144,21);x.fillStyle='#b98d5e';x.fillRect(cx-68,base+22,136,15);x.fillStyle='#e3c18a';x.fillRect(cx-65,base+24,130,2);text('CUEVA DE LOS SECRETOS',cx-62,base+33,'#fff0c9',7);
+ if(unlocked){text('ENTRAR  →',cx-25,base+53,'#ffe6a1',8)}else{text('SELLO MÁGICO',cx-28,base+53,'#bfe9e8',7)}
+ // Dos cristales pequeños iluminan la entrada y proyectan color sobre las piedras.
+ for(const side of [-1,1]){let gx=cx+side*72,gy=base-22;x.fillStyle='rgba(139,229,225,.15)';x.beginPath();x.arc(gx,gy,14+Math.sin(frame*.08)*2,0,Math.PI*2);x.fill();x.fillStyle=unlocked?'#ffe29b':'#8bd8dc';x.beginPath();x.moveTo(gx,gy-9);x.lineTo(gx+5,gy);x.lineTo(gx,gy+7);x.lineTo(gx-5,gy);x.closePath();x.fill();x.fillStyle='rgba(255,255,255,.65)';x.fillRect(gx-1,gy-6,2,4)}
 }
 function closestForestRoutePoint(px,py){
  let best={distance:Infinity,x:FOREST_ROUTE_POINTS[0][0],y:FOREST_ROUTE_POINTS[0][1],index:0};
@@ -326,22 +415,25 @@ function closestForestRoutePoint(px,py){
 }
 function nearbyForestProp(){let best=null,dist=58;for(const p of FOREST_PROPS){if(p.id!=='sign'&&forestFlags[p.id])continue;let d=Math.hypot(mimi.x-p.x,mimi.y-p.y);if(d<dist){best=p;dist=d}}return best;}
 function decor(){
- // Ground texture
+ if(level===0){
+  // Bosque alrededor de la aldea: grupos de árboles con claros para caminar.
+  FOREST_TREES.forEach((v,i)=>tree(v[0],v[1],i%3));
+  FOREST_SAPLING_POSITIONS.forEach((v,i)=>drawForestSapling(v[0],v[1],i%3));
+  // Casas separadas, cada una con su propio patio.
+  FOREST_HOUSES.forEach(v=>{x.save();x.translate(v[0],v[1]);x.scale(FOREST_HOUSE_SCALE,FOREST_HOUSE_SCALE);house(0,0,v[2]);x.restore()});
+  // Rocas, honguitos y flores distribuidos en manchas, no como una alfombra uniforme.
+  for(let i=0;i<95;i++){let xx=(i*157+77)%WORLD_W,yy=(i*113+91)%WORLD_H;flower(xx,yy,i%4===0?'#fff0a8':i%3===0?'#f7c4df':'#d9d0ff')}
+  for(let i=0;i<32;i++){let xx=(i*181+130)%WORLD_W,yy=(i*137+170)%WORLD_H;x.fillStyle='#526b4d';x.beginPath();x.ellipse(xx,yy,13,7,-.2,0,Math.PI*2);x.fill();x.fillStyle='#82936a';x.fillRect(xx-5,yy-5,7,3);if(i%3===0){x.fillStyle='#d78aa8';x.fillRect(xx+10,yy-8,5,8);x.fillStyle='#f4d8bd';x.fillRect(xx+11,yy-10,3,3)}}
+  // Farther into the forest, add scattered bushes, tree stumps and tiny glints.
+  for(let i=0;i<26;i++){let xx=(i*173+95)%WORLD_W,yy=(i*127+145)%WORLD_H;x.fillStyle='#3d794d';x.fillRect(xx-8,yy-4,17,9);x.fillStyle='#75a960';x.fillRect(xx-5,yy-8,10,6);if(i%4===0){x.fillStyle='#e7b5d0';x.fillRect(xx+7,yy-8,3,3)}}
+  for(let i=0;i<20;i++){let xx=(i*137+Math.floor(frame*.24*(i%2?1:-1))+WORLD_W*2)%WORLD_W,yy=(i*83+Math.floor(Math.sin(frame*.025+i)*9)+WORLD_H)%WORLD_H;critter(xx,yy,i%3)}
+  return;
+ }
+ // Escenarios base de los otros mundos, conservados sin rediseñarlos.
  for(let i=0;i<720;i++){let xx=(i*97+31)%WORLD_W,yy=(i*53+19)%WORLD_H;x.fillStyle=i%2?'rgba(238,239,173,.35)':'rgba(38,92,65,.22)';x.fillRect(xx,yy,3,2);x.fillRect(xx+3,yy-2,2,3)}
- TREE_POSITIONS.forEach((v,i)=>tree(v[0],v[1],i));
- HOUSE_POSITIONS.forEach(v=>house(v[0],v[1],v[2]));
- garden(1120,220);well(2080,560);pond(350,980);garden(1880,210);well(760,760);pond(1510,980);
+ TREE_POSITIONS.forEach((v,i)=>tree(v[0],v[1],i));HOUSE_POSITIONS.forEach(v=>house(v[0],v[1],v[2]));garden(1120,220);well(2080,560);pond(350,980);garden(1880,210);well(760,760);pond(1510,980);
  for(let i=0;i<360;i++){let xx=(i*67+17)%WORLD_W,yy=(i*41+65)%WORLD_H;flower(xx,yy,i%3===0?'#fff0a8':i%2?'#f7c4df':'#d9d0ff')}
- // Piedras decorativas, troncos caídos, setas y pequeños macizos para dar profundidad al bosque.
- for(let i=0;i<42;i++){let xx=(i*173+95)%WORLD_W,yy=(i*127+145)%WORLD_H;x.fillStyle='#526b4d';x.beginPath();x.ellipse(xx,yy,13,7,-.2,0,Math.PI*2);x.fill();x.fillStyle='#82936a';x.fillRect(xx-5,yy-5,7,3);if(i%3===0){x.fillStyle='#d78aa8';x.fillRect(xx+10,yy-8,5,8);x.fillStyle='#f4d8bd';x.fillRect(xx+11,yy-10,3,3)}}
- // Cercas y pequeños jardines junto a las viviendas.
- for(let i=0;i<7;i++){let fx=250+i*285,fy=130+(i%3)*370;x.fillStyle='#a97850';for(let k=0;k<5;k++)x.fillRect(fx+k*13,fy,4,28);x.fillRect(fx-3,fy+7,60,4);x.fillRect(fx-3,fy+19,60,4)}
- // Tiny birds, butterflies, fireflies and garden critters
  for(let i=0;i<44;i++){let xx=(i*137+Math.floor(frame*.18*(i%2?1:-1))+WORLD_W*2)%WORLD_W,yy=(i*83+Math.floor(Math.sin(frame*.025+i)*9)+WORLD_H)%WORLD_H;critter(xx,yy,i%3)}
- for(let i=0;i<18;i++){let bx=(i*149+Math.floor(frame*.55))%WORLD_W,by=(i*97+Math.floor(Math.sin(frame*.04+i)*13))%WORLD_H;x.fillStyle=i%2?'#ffe3a1':'#ffb9df';x.fillRect(bx-3,by,3,2);x.fillRect(bx+1,by-2,3,2);x.fillRect(bx+1,by+2,3,2)}
- for(let i=0;i<65;i++){let xx=(i*53+40)%WORLD_W,yy=(i*71+35)%WORLD_H;x.fillStyle='#8c927d';x.fillRect(xx,yy,8,5);x.fillStyle='#b9b99a';x.fillRect(xx+2,yy,4,2)}
- // Neighbors and friendly villagers in the forest village
- if(level===0){for(const n of npcs){sprite(n.x,n.y,'neighbor',1.05,n.variant);text(n.name,n.x-18,n.y-25,'#fff6d7',7)}}
 }
 function drawTrail(target){
  if(!target)return;
@@ -355,19 +447,19 @@ function drawTrail(target){
  text('SIGUE EL SENDERO',target.x-55,target.y-31,'#fff7d9',8);
 }
 function getForestTarget(){
- const targets=[{x:700,y:410,label:'Primer grupo de bichitos'},{x:1435,y:620,label:'Segundo grupo de bichitos'},{x:2100,y:355,label:'Jefa del bosque'},{x:2305,y:290,label:'Salida'}];
+ const targets=[{x:700,y:520,label:'Primer grupo de bichitos'},{x:1435,y:720,label:'Segundo grupo de bichitos'},{x:2100,y:455,label:'Jefa del bosque'},{x:2215,y:410,label:'Salida'}];
  return targets[Math.min(questStage,3)];
 }
 function initNeighbors(){
  npcs=[
-  {x:260,y:265,name:'Doña Rosa',variant:0,lines:['¡Hola, Mimi! Qué lindo día para pasear por el bosque.','Vi unas lucecitas siguiendo el sendero. Creo que te quieren mostrar el camino.']},
-  {x:430,y:620,name:'Don Tomás',variant:1,lines:['¡Buenas, muchacha! Por aquí pasan bichitos traviesos.','No te preocupés, las mariposas mágicas te van a ayudar.']},
-  {x:980,y:245,name:'Lía',variant:2,lines:['¡Hola! Soy Lía, vivo en la casita de techo azul.','Escuché ruidos más adelante. Seguí los puntitos brillantes y cuidá a Mantequilla.']},
-  {x:1170,y:900,name:'Mateo',variant:3,lines:['¡Qué aventura tan bonita!','Por el camino de tierra vas a encontrar dos grupos de bichitos y luego a la jefa. ¡Ánimo!']},
-  {x:1840,y:760,name:'Señora Elba',variant:4,lines:['¡Mimi! ¡Qué alegría verte!','La salida está pasando el claro. ¡Ya casi lo lográs!']},
-  {x:2180,y:1050,name:'Nico',variant:5,lines:['¡Hola! ¿Ese perrito se llama Mantequilla? ¡Qué nombre más lindo!','Vi mariposas luminosas cerca del sendero.']},
-  {x:720,y:850,name:'Pablito',variant:1,lines:['¡Estoy buscando honguitos para mi sopa!','Pero los bichitos del sendero están un poco revoltosos.']},
-  {x:1450,y:250,name:'Marta',variant:4,lines:['Mi casita tiene flores en la ventana.','La Bruja Coqueta vive más allá del gran claro. ¡Tené cuidado!']},
+  {x:315,y:340,name:'Doña Rosa',variant:0,lines:['¡Hola, Mimi! ¡Bienvenida a la Aldea del Roble!','Aquí vivimos tranquilitos, entre flores y árboles. Seguí el caminito de tierra para llegar al bosque.']},
+  {x:555,y:360,name:'Don Tomás',variant:1,lines:['¡Buenas, muchacha! Esta es una aldea pequeña, pero siempre hay alguien dispuesto a ayudar.','Más adelante aparecen bichitos traviesos. ¡No dejés de moverte!']},
+  {x:355,y:540,name:'Lía',variant:2,lines:['¡Hola! Me gusta venir a mirar el arroyo.','El puente de madera te lleva al otro lado del bosque. ¡Cuidá a Mantequilla!']},
+  {x:900,y:890,name:'Mateo',variant:3,lines:['¡Qué aventura tan bonita!','Por el camino de tierra vas a encontrar dos grupos de bichitos y luego a la jefa. ¡Ánimo!']},
+  {x:1840,y:860,name:'Señora Elba',variant:4,lines:['¡Mimi! ¡Qué alegría verte!','La salida está pasando el claro. ¡Ya casi lo lográs!']},
+  {x:2180,y:1150,name:'Nico',variant:5,lines:['¡Hola! ¿Ese perrito se llama Mantequilla? ¡Qué nombre más lindo!','Vi mariposas luminosas cerca del sendero.']},
+  {x:755,y:760,name:'Pablito',variant:1,lines:['¡Estoy buscando honguitos para mi sopa!','Pero los bichitos del sendero están un poco revoltosos.']},
+  {x:1450,y:300,name:'Marta',variant:4,lines:['Mi casita tiene flores en la ventana.','La Bruja Coqueta vive más allá del gran claro. ¡Tené cuidado!']},
   {x:1950,y:440,name:'Tito',variant:3,lines:['¡Qué bonito perrito!','Si seguís las lucecitas vas a encontrar el camino correcto.']},
   {x:360,y:1180,name:'Abuela Cata',variant:2,lines:['¡Mimi, mi niña! Llevate un poquito de ánimo.','¡No te rindás! Cada paso te acerca a quien querés rescatar.']},
   {x:1600,y:1280,name:'Rafa',variant:5,lines:['Escuché un ruido raro cerca del bosque profundo.','Creo que la jefa está preparando algo.']},
@@ -376,12 +468,13 @@ function initNeighbors(){
 }
 function nearbyNPC(){let best=null,dist=62;for(const n of npcs){let d=Math.hypot(mimi.x-n.x,mimi.y-n.y);if(d<dist){best=n;dist=d}}return best;}
 function solids(){
- const rects=HOUSE_POSITIONS.map(([x0,y0])=>({x:x0-14,y:y0-28,w:178,h:153}));
- // Los estanques ya no son muros: se puede entrar, caminar despacio y chapotear.
- rects.push({x:1120,y:220,w:210,h:135},{x:2075,y:560,w:45,h:28});
+ const homes=level===0?FOREST_HOUSES:HOUSE_POSITIONS;
+ const rects=homes.map(([x0,y0])=>level===0?({x:x0-8,y:y0-14,w:104,h:90}):({x:x0-14,y:y0-28,w:178,h:153}));
+ rects.push({x:1120,y:320,w:210,h:135},{x:2075,y:660,w:45,h:28});
+ if(level===0)for(const [fx,fy,fw,fh] of FOREST_FENCE_SOLIDS)rects.push({x:fx,y:fy,w:fw,h:fh});
  return rects;
 }
-function inWater(px,py){return (px>358&&px<602&&py>988&&py<1135)||(px>1518&&px<1762&&py>988&&py<1135);}
+function inWater(px,py){if(level===0)return px>1000&&px<1080&&py>345&&py<860&&!(px>990&&px<1098&&py>548&&py<610);return (px>358&&px<602&&py>1088&&py<1235)||(px>1518&&px<1762&&py>1088&&py<1235);}
 function drawWaterEffects(){
  if(!inWater(mimi.x,mimi.y))return;
  const pulse=(frame%28)/28,px=mimi.x,py=mimi.y+10;
@@ -393,8 +486,11 @@ function drawWaterEffects(){
 function blocked(px,py){
  const r=9;
  for(const b of solids()){if(px+r>b.x&&px-r<b.x+b.w&&py+r>b.y&&py-r<b.y+b.h)return true;}
- for(const t of TREE_POSITIONS){if(Math.hypot(px-t[0],py-(t[1]+11))<19)return true;}
- if(level===0){for(const p of FOREST_PROPS){if(Math.hypot(px-p.x,py-p.y)<(p.id==='spring'?22:12))return true;}}
+ const trees=level===0?FOREST_TREES:TREE_POSITIONS;
+ for(const t of trees){if(Math.hypot(px-t[0],py-(t[1]+11))<19)return true;}
+ if(level===0)for(const t of FOREST_SAPLING_POSITIONS){if(Math.hypot(px-t[0],py-(t[1]+4))<11)return true;}
+ if(level===0&&px>1000&&px<1080&&py>345&&py<860&&!(px>990&&px<1098&&py>548&&py<610))return true;
+ if(level===0){for(const p of FOREST_PROPS){if(Math.hypot(px-p.x,py-p.y)<(p.id==='spring'?22:p.id==='mailbox'?13:12))return true;}}
  if(level===0)for(const n of npcs){if(Math.hypot(px-n.x,py-n.y)<15)return true;}
  return false;
 }
@@ -402,29 +498,27 @@ function startDialog(s,lines,cb){dialog={s,lines,cb};dialogIndex=0;document.getE
 function nextDialog(){if(!dialog)return;dialogIndex++;if(dialogIndex>=dialog.lines.length){let cb=dialog.cb;dialog=null;document.getElementById('dialog').style.display='none';if(cb)cb()}else {document.getElementById('line').textContent=dialog.lines[dialogIndex];sfx('talk')}}
 function setupZone(){
  enemies=[];shots=[];enemyShots=[];boss=null;door=false;encounterActive=false;bossSpawned=false;
- if(level===0){mimi.x=90;mimi.y=320;dog.x=62;dog.y=337;questStage=0;initNeighbors();}
+ if(level===0){mimi.x=90;mimi.y=420;dog.x=62;dog.y=437;questStage=0;initNeighbors();}
  else {mimi.x=70;mimi.y=300;dog.x=42;dog.y=315;}
  if(level!==0){let count=(zone===1||zone===2)?9:0;if(zone===1||zone===2){let types=level===1?['bat','ghost']:level===4?['crab','mush','slime']:['slime','crab','mush','bat'];for(let i=0;i<count;i++)enemies.push({x:390+i*205,y:150+(i%3)*115,hp:3,max:3,type:types[(i+zone)%types.length],cool:0})}if(zone===3){boss={x:1450,y:300,hp:10,max:10,cool:0};}}
  cameraX=0;cameraY=0;
 }
 function spawnForestWave(stage){
- const center=[{x:700,y:410},{x:1435,y:620}][stage];
+ const center=[{x:700,y:520},{x:1435,y:720}][stage];
  const types=['slime','crab','mush','bat','ghost','wolf'];const count=6;
  for(let i=0;i<count;i++){
-  const angle=(Math.PI*2*i/count)+(stage ? 0.22 : 0),baseRadius=190+(i%2)*36;
-  let ex=center.x,ey=center.y;
-  // Busca un punto despejado y mantiene siempre distancia suficiente con Mimi.
-  for(let attempt=0;attempt<10;attempt++){
-   const rad=baseRadius+attempt*22;ex=center.x+Math.cos(angle)*rad;ey=center.y+Math.sin(angle)*rad;
-   if(Math.hypot(ex-mimi.x,ey-mimi.y)>=155&&!blocked(ex,ey))break;
+  const angle=(Math.PI*2*i/count)+(stage ? 0.22 : 0),baseRadius=220+(i%2)*42;let ex=center.x,ey=center.y;
+  for(let attempt=0;attempt<12;attempt++){
+   const rad=baseRadius+attempt*20;ex=center.x+Math.cos(angle)*rad;ey=center.y+Math.sin(angle)*rad;
+   if(Math.hypot(ex-mimi.x,ey-mimi.y)>=190&&!blocked(ex,ey))break;
   }
-  const pair=Math.floor(i/2),wakeAt=frame+pair*52;
-  enemies.push({x:ex,y:ey,hp:3,max:3,type:types[(i+stage)%types.length],cool:0,attackGroup:pair,lastShot:wakeAt+95,wakeAt});
+  const pair=Math.floor(i/2),wakeAt=frame+pair*58;
+  enemies.push({x:ex,y:ey,hp:3,max:3,type:types[(i+stage)%types.length],cool:0,attackGroup:pair,lastShot:wakeAt+115,wakeAt});
  }
  encounterActive=true;
- startDialog('Mantequilla',stage===0?['¡Guau! ¡Mimi, mirá! ¡Hay bichitos más adelante!','No vienen todos de golpe. ¡Movete por el claro y usá tus mariposas mágicas!']:['¡Muy bien, Mimi! ¡Los primeros bichitos ya no molestan!','El sendero sigue hacia el otro claro. ¡Vamos con cuidado!']);
+ startDialog('Mantequilla',stage===0?['¡Guau! ¡Mimi, mirá! ¡Hay bichitos en el claro!','No vienen todos de golpe. ¡Movete por el sendero y usá tus mariposas mágicas!']:['¡Muy bien, Mimi! ¡Los primeros bichitos ya no molestan!','El camino sigue por el puente y llega a otro claro. ¡Vamos con cuidado!']);
 }
-function spawnForestBoss(){boss={x:2100,y:355,hp:14,max:14,cool:0};bossSpawned=true;startDialog('Narrador',['Al final del sendero aparece la Bruja Coqueta.','¡Es hora de enfrentar a la jefa del Bosque de los Recuerdos!']);}
+function spawnForestBoss(){boss={x:2280,y:300,hp:14,max:14,cool:0};bossSpawned=true;startDialog('Narrador',['Al final del sendero aparece la Bruja Coqueta.','¡Se encuentra al otro lado del claro! ¡Mimi, preparate para esquivar sus hechizos!']);}
 function updateHUD(){document.getElementById('world').textContent=worlds[level][0];document.getElementById('zone').textContent=`Zona ${zone+1} de 4`;document.getElementById('hearts').textContent='♥'.repeat(hp)+'♡'.repeat(5-hp);document.getElementById('inventory').textContent='🏺 '+pots}
 function advanceZone(){if(zone<3){zone++;pots++;hp=5;setupZone();updateHUD();startDialog('Mimi',['¡Encontré un jarrón mágico! ¡Tengo toda mi energía otra vez!'],null)}else if(level<4){level++;zone=0;setupZone();updateHUD();if(level===1)startDialog('Narrador',['Mimi y Mantequilla siguen el camino hacia la cueva.','Entre los árboles descubren una casita con luz en la ventana.'],()=>startDialog('Abuelito',['¡Holaaa, Mimi! ¡Qué alegría verte, mi niña!','Nunca dejés de sonreír ni de perseguir lo que te hace feliz. Sos muy valiente.','Quiero regalarte este llaverito de la bola número cuatro. Lleválo con vos como un recuerdito mío.','¡Ahora andá, Mimi! ¡Yo sé que podés!'],()=>{pots++;updateHUD()}));else if(level===2)startDialog('Lu',['¡¡¡JIMEEEE!!!','¡Qué alegría verte, Lu!','Jime, seguí adelante. Sos fuerte y no estás sola. ¡Mantequilla y yo creemos en vos!','¡Te quiero muchísimo, Lu!','¡Y yo a vos, Jime! ¡Ahora andá a rescatarlo!'],null);else if(level===3)startDialog('Narrador',['Mimi se queda dormida bajo un árbol. Mantequilla se acurruca a su lado…','El cielo se vuelve violeta. Un sueño extraño comienza.','¡Mimi, despertá! ¡Tenés que encontrar el camino!'],null);else startDialog('Mimi',['¡El castillo! ¡Ya casi llegamos, Mantequilla!'],null)}else finishGame();}
 function finishGame(){ending=true;scene='ending';startDialog('Vos',['¡Mimi! ¡Sabía que vendrías por mí!','No sabés todo lo que tuve que pasar para encontrarte.','Gracias por venir a rescatarme, mi amor.','Nunca iba a dejarte aquí.'],()=>{dialog=null;document.getElementById('dialog').style.display='none';startDialog('Lu',['¡¡¡JIMEEEE!!! ¡LO LOGRASTE!','¡Te extrañé muchísimo!'],()=>startDialog('Abuelito',['¡Esa es mi niña! Yo sabía que ibas a lograrlo.','Ahora vengan, que hay que celebrar.'],()=>{scene='credits';}));});}
@@ -503,7 +597,7 @@ function update(){
  }
  if(boss){
   let dx=mimi.x-boss.x,dy=mimi.y-boss.y,d=Math.hypot(dx,dy)||1;
-  if(d>70){let nx=boss.x+dx/d*.43,ny=boss.y+dy/d*.43;if(!blocked(nx,ny)){boss.x=nx;boss.y=ny}}
+  if(d>92){let nx=boss.x+dx/d*.31,ny=boss.y+dy/d*.31;if(!blocked(nx,ny)){boss.x=nx;boss.y=ny}}
   // La Bruja dispara abanicos mágicos en dirección a Mimi.
   if(frame-(boss.lastShot||0)>125){let base=Math.atan2(dy,dx);for(let a of [-.42,-.2,0,.2,.42])enemyShots.push({x:boss.x,y:boss.y-10,vx:Math.cos(base+a)*2.15,vy:Math.sin(base+a)*2.15,life:190,kind:'magic'});boss.lastShot=frame;sfx('attack')}
   if(d<31&&frame>hurtUntil&&frame%60===0)takeDamage();
@@ -543,9 +637,9 @@ function draw(){if(scene==='intro'||scene==='pause'){box(0,0,480,300,'#62b8ce');
  if(cutTick>=220){let away=Math.min(1,(cutTick-220)/75);sprite(boyX+away*150,207-away*18,'boy',1.45);sprite(v1x+away*115,190-away*15,'villain',1.35);sprite(v2x+away*105,226-away*14,'villain',1.35);}
  if(cutTick>255){text('¡MIMI, AYUDAME!',155,145,'#fff6df',11);text('¡Voy a encontrarte!',165,163,'#ffe0ef',9)}
  // viñeta y título discreto para dar sensación de escena cinematográfica
- box(0,0,480,18,'rgba(30,20,38,.22)');box(0,282,480,18,'rgba(30,20,38,.22)');text('BOSQUE DE LOS RECUERDOS',12,13,'#fff0df',8);return;}cameraX=Math.max(0,Math.min(WORLD_W-480,mimi.x-240));cameraY=Math.max(0,Math.min(WORLD_H-300,mimi.y-150));x.save();x.translate(-Math.round(cameraX),-Math.round(cameraY));let pal=palettes[level];if(level===0){drawForestGround();drawForestRiver()}else{box(0,0,WORLD_W,WORLD_H,pal[0]);for(let i=0;i<320;i++){let xx=(i*71+Math.floor(frame*.15))%WORLD_W, yy=(i*43)%WORLD_H;box(xx,yy,2,2,pal[1])}}decor();if(level===0){drawForestBridge();drawForestPath();drawForestProps()} // capas del escenario
+ box(0,0,480,18,'rgba(30,20,38,.22)');box(0,282,480,18,'rgba(30,20,38,.22)');text('BOSQUE DE LOS RECUERDOS',12,13,'#fff0df',8);return;}cameraX=Math.max(0,Math.min(WORLD_W-480,mimi.x-240));cameraY=Math.max(0,Math.min(WORLD_H-300,mimi.y-(level===0?215:150)));x.save();x.translate(-Math.round(cameraX),-Math.round(cameraY));let pal=palettes[level];if(level===0){drawForestGround();drawForestRiver()}else{box(0,0,WORLD_W,WORLD_H,pal[0]);for(let i=0;i<320;i++){let xx=(i*71+Math.floor(frame*.15))%WORLD_W, yy=(i*43)%WORLD_H;box(xx,yy,2,2,pal[1])}}decor();if(level===0){drawForestBridge();drawForestPath();drawForestProps()} // capas del escenario
  if(level===1){for(let i=0;i<24;i++){box(i*72,30+(i%3)*80,4,520,'rgba(180,220,255,.035)')}}if(level===2){for(let i=0;i<22;i++){box(i*78,45+(i%2)*35,48,20,'rgba(255,255,255,.18)')}}if(level===3){box(0,0,WORLD_W,WORLD_H,'rgba(28,13,49,.45)');for(let i=0;i<8;i++){text('✦',i*62+15,(i*41+frame)%280+10,'#e8c6ff',12)}}if(level===4){box(25,20,WORLD_W-50,WORLD_H-40,'rgba(42,22,48,.12)');for(let i=0;i<22;i++)box(50+i*72,20,5,WORLD_H-40,'rgba(255,210,160,.10)')}
- if(level===0){let target=getForestTarget();drawTrail(target)}
+ if(level===0){let target=getForestTarget();drawTrail(target);drawForestVillageDetails();drawForestPortal()}
  if(level===1&&zone===2){box(820,235,120,92,'#8b654e');box(830,245,100,72,'#c99a73');box(850,265,55,28,'#346d80');box(870,273,5,5,'#e4c85a');sprite(900,285,'grandpa',1.4)}
  if(level===2&&zone===2){sprite(900,300,'lu',1.5)}
  if(level===4&&zone===2){sprite(1350,300,'boy',1.5);text('♥',1350,270,'#ff9cbd',16)}
@@ -554,22 +648,20 @@ function draw(){if(scene==='intro'||scene==='pause'){box(0,0,480,300,'#62b8ce');
  for(let s of shots){text('🦋',s.x-5,s.y+4,'#ffd4f0',12)}
  for(let q of enemyShots){x.fillStyle=q.kind==='magic'?'#ff76c7':'#a9e8ff';x.beginPath();x.arc(q.x,q.y, q.kind==='magic'?6:4,0,Math.PI*2);x.fill();x.fillStyle='rgba(255,255,255,.75)';x.fillRect(q.x-1,q.y-1,2,2)}
  drawWaterEffects();sprite(dog.x,dog.y,'dog');sprite(mimi.x,mimi.y,'mimi');
- if(level===0){let prop=nearbyForestProp(),near=nearbyNPC(),prompt=prop?prop.prompt:(near?'♡ ACERCATE Y TOCA HABLAR':'');let el=document.getElementById('npcPrompt');el.textContent=prompt;el.style.display=(scene==='game'&&prompt&&!dialog)?'block':'none';}else document.getElementById('npcPrompt').style.display='none';
- if(door){if(level===0){ // Entrada de cueva de piedra que anuncia el siguiente mundo.
- x.fillStyle='#52604f';x.beginPath();x.moveTo(WORLD_W-150,330);x.lineTo(WORLD_W-150,280);x.quadraticCurveTo(WORLD_W-150,205,WORLD_W-105,205);x.quadraticCurveTo(WORLD_W-55,205,WORLD_W-55,280);x.lineTo(WORLD_W-55,330);x.closePath();x.fill();x.fillStyle='#293747';x.beginPath();x.moveTo(WORLD_W-137,330);x.lineTo(WORLD_W-137,282);x.quadraticCurveTo(WORLD_W-137,224,WORLD_W-105,224);x.quadraticCurveTo(WORLD_W-68,224,WORLD_W-68,282);x.lineTo(WORLD_W-68,330);x.closePath();x.fill();x.fillStyle='#9ad8df';for(let i=0;i<9;i++){let px=WORLD_W-132+(i*17)%65,py=250+(i*29)%65;x.fillRect(px,py,3,3)}x.fillStyle='#8b765c';for(let i=0;i<8;i++){x.fillRect(WORLD_W-153+i*13,330+(i%2)*4,11,5)}text('CUEVA DE LOS SECRETOS',WORLD_W-190,350,'#fff0c9',8);text('ENTRAR  →',WORLD_W-135,365,'#b9efff',8);
- }else{box(WORLD_W-112,245,70,92,'#6b536f');box(WORLD_W-103,253,52,79,'#b68bc0');box(WORLD_W-95,261,36,71,'#332842');text('SALIDA',WORLD_W-104,350,'#fff',8)}}
+ if(level===0){for(const n of npcs){sprite(n.x,n.y,'neighbor',1.05,n.variant);text(n.name,n.x-18,n.y-25,'#fff6d7',7)}let prop=nearbyForestProp(),near=nearbyNPC(),prompt=prop?prop.prompt:(near?'♡ ACERCATE Y TOCA HABLAR':'');let el=document.getElementById('npcPrompt');el.textContent=prompt;el.style.display=(scene==='game'&&prompt&&!dialog)?'block':'none';}else document.getElementById('npcPrompt').style.display='none';
+ if(door&&level!==0){box(WORLD_W-112,245,70,92,'#6b536f');box(WORLD_W-103,253,52,79,'#b68bc0');box(WORLD_W-95,261,36,71,'#332842');text('SALIDA',WORLD_W-104,350,'#fff',8)}
  if(scene==='credits'){box(cameraX,cameraY,480,300,'#382444');text('FIN ♥',cameraX+210,cameraY+65,'#ffd8ed',25);sprite(cameraX+155,cameraY+155,'grandpa',1.5);sprite(cameraX+220,cameraY+155,'lu',1.5);sprite(cameraX+280,cameraY+155,'mimi',1.5);sprite(cameraX+320,cameraY+155,'boy',1.5);sprite(cameraX+365,cameraY+175,'dog',1.5);text('El amor siempre encuentra el camino.',cameraX+80,cameraY+245,'#fff0d8',12);}
 if(scene==='dead'){box(cameraX,cameraY,480,300,'rgba(24,16,34,.80)');text('MIMI SE QUEDÓ SIN CORAZONES',cameraX+78,cameraY+125,'#ffe0ef',12);text('Este mundo volverá a comenzar…',cameraX+111,cameraY+151,'#fff4d9',9);}
 x.restore();
 }
 function saveGame(){
  if(scene!=='game'&&scene!=='cutscene')return;
- try{const data={level,zone,hp,pots,questStage,encounterActive,bossSpawned,forestFlags,savedFrame:frame,mimi:{x:mimi.x,y:mimi.y},dog:{x:dog.x,y:dog.y},enemies,boss,door,scene:'game',savedAt:Date.now()};localStorage.setItem(SAVE_KEY,JSON.stringify(data));refreshMenu();}catch(e){}
+ try{const data={mapVersion:4,level,zone,hp,pots,questStage,encounterActive,bossSpawned,forestFlags,savedFrame:frame,mimi:{x:mimi.x,y:mimi.y},dog:{x:dog.x,y:dog.y},enemies,boss,door,scene:'game',savedAt:Date.now()};localStorage.setItem(SAVE_KEY,JSON.stringify(data));refreshMenu();}catch(e){}
 }
 function hasSave(){try{return !!localStorage.getItem(SAVE_KEY)}catch(e){return false}}
 function refreshMenu(){const b=document.getElementById('continueGame');if(b)b.disabled=!hasSave();}
 function loadGame(){
- try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);level=Math.max(0,Math.min(4,d.level|0));zone=Math.max(0,Math.min(3,d.zone|0));hp=Math.max(1,Math.min(5,d.hp|0));pots=d.pots|0;questStage=d.questStage|0;encounterActive=!!d.encounterActive;bossSpawned=!!d.bossSpawned;forestFlags=d.forestFlags&&typeof d.forestFlags==='object'?d.forestFlags:{};mimi={...mimi,...d.mimi};dog={...dog,...d.dog};const savedFrame=Number.isFinite(d.savedFrame)?d.savedFrame:0;enemies=Array.isArray(d.enemies)?d.enemies.map(e=>({...e,wakeAt:Math.max(0,(e.wakeAt||0)-savedFrame),lastShot:(e.lastShot||0)-savedFrame})):[];boss=d.boss?{...d.boss,lastShot:(d.boss.lastShot||0)-savedFrame}:null;door=!!d.door;shots=[];wasInWater=inWater(mimi.x,mimi.y);footstepFrame=frame;initNeighbors();scene='game';document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';dialog=null;updateHUD();refreshMenu();return true;}catch(e){return false;}
+ try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);level=Math.max(0,Math.min(4,d.level|0));zone=Math.max(0,Math.min(3,d.zone|0));hp=Math.max(1,Math.min(5,d.hp|0));pots=d.pots|0;questStage=d.questStage|0;encounterActive=!!d.encounterActive;bossSpawned=!!d.bossSpawned;forestFlags=d.forestFlags&&typeof d.forestFlags==='object'?d.forestFlags:{};mimi={...mimi,...d.mimi};dog={...dog,...d.dog};if(level===0&&(d.mapVersion||0)<3){mimi.y+=100;dog.y+=100;if(Array.isArray(d.enemies))d.enemies=d.enemies.map(e=>({...e,y:e.y+100}));if(d.boss)d.boss={...d.boss,y:d.boss.y+100};}const savedFrame=Number.isFinite(d.savedFrame)?d.savedFrame:0;enemies=Array.isArray(d.enemies)?d.enemies.map(e=>({...e,wakeAt:Math.max(0,(e.wakeAt||0)-savedFrame),lastShot:(e.lastShot||0)-savedFrame})):[];boss=d.boss?{...d.boss,lastShot:(d.boss.lastShot||0)-savedFrame}:null;door=!!d.door;shots=[];wasInWater=inWater(mimi.x,mimi.y);footstepFrame=frame;initNeighbors();scene='game';document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';dialog=null;updateHUD();refreshMenu();return true;}catch(e){return false;}
 }
 function startNewGame(){audioStart();level=0;zone=0;hp=5;pots=0;questStage=0;encounterActive=false;bossSpawned=false;forestFlags={};scene='cutscene';cutTick=0;dialog=null;shots=[];enemies=[];wasInWater=false;footstepFrame=frame;mimi.x=205;mimi.y=300;boy.x=275;boy.y=207;dog.x=220;dog.y=225;setupZone();scene='cutscene';document.getElementById('app').classList.remove('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';updateHUD();saveGame();}
 function openMenu(){if(scene==='game'){saveGame();scene='pause';document.getElementById('app').classList.remove('playing');}else if(scene==='cutscene'){return;}document.getElementById('titleMenu').style.display='flex';refreshMenu();}
@@ -581,7 +673,10 @@ function interact(){
   let prop=nearbyForestProp();
   if(prop){
    if(prop.id==='sign'){
-    startDialog('Cartel del sendero',['Bosque de los Recuerdos — seguí las lucecitas doradas para avanzar.','En los claros te esperan criaturas traviesas. Podés explorar las casitas y hablar con los vecinos antes de continuar.']);return;
+    startDialog('Cartel del sendero',['Aldea del Roble — bienvenida, Mimi.','Este sendero atraviesa el pueblito, cruza el arroyo y sigue hacia los claros del bosque. Explorá las casitas y hablá con los vecinos.']);return;
+   }
+   if(prop.id==='mailbox'){
+    forestFlags.mailbox=true;startDialog('Una carta para Mimi',['«Mimi: sé que vas a encontrarme. No dejés de avanzar, mi amor. Estoy esperando por vos».','Mimi guarda la cartita con una sonrisa. ¡Mantequilla mueve la colita!']);saveGame();return;
    }
    if(prop.id==='basket'){
     forestFlags.basket=true;let healed=hp<5;if(healed)hp=Math.min(5,hp+1);else pots++;
@@ -601,7 +696,7 @@ function interact(){
  if(level===1&&zone===2&&Math.hypot(mimi.x-900,mimi.y-285)<85){startDialog('Abuelito',['¡Holaaa, Mimi! ¡Qué alegría verte, mi niña!','Nunca dejés de sonreír ni de perseguir lo que te hace feliz. Sos muy valiente.','Quiero regalarte este llaverito de la bola número cuatro. Lleválo con vos como un recuerdito mío.','¡Ahora andá, Mimi! ¡Yo sé que podés!'],()=>{pots++;updateHUD();saveGame()});return}
  if(level===2&&zone===2&&Math.hypot(mimi.x-900,mimi.y-300)<85){startDialog('Lu',['¡¡¡JIMEEEE!!!','¡Qué alegría verte, Lu!','Jime, seguí adelante. Sos fuerte y no estás sola. ¡Mantequilla y yo creemos en vos!','¡Te quiero muchísimo, Lu!','¡Y yo a vos, Jime! ¡Ahora andá a rescatarlo!']);return}
  if(level===4&&zone===2&&Math.hypot(mimi.x-1350,mimi.y-300)<85){startDialog('Vos',['¡Mimi! ¡Sabía que vendrías por mí!','¡No sabés todo lo que tuve que pasar para encontrarte!'],()=>{scene='rescue';startDialog('Mimi',['¡Nunca iba a dejarte aquí!'],()=>finishGame())});return}
- if(level===0&&door&&Math.hypot(mimi.x-(WORLD_W-75),mimi.y-290)<95){level=1;zone=0;hp=5;setupZone();updateHUD();saveGame();startDialog('Narrador',['La Bruja Coqueta ha sido derrotada. ¡El Bosque de los Recuerdos está a salvo!','Mimi y Mantequilla continúan su aventura hacia la Cueva de los Secretos.']);return;}
+ if(level===0&&door&&Math.hypot(mimi.x-FOREST_PORTAL.x,mimi.y-FOREST_PORTAL.y)<105){level=1;zone=0;hp=5;setupZone();updateHUD();saveGame();startDialog('Narrador',['La Bruja Coqueta ha sido derrotada. ¡El Bosque de los Recuerdos está a salvo!','Mimi y Mantequilla continúan su aventura hacia la Cueva de los Secretos.']);return;}
  if(door&&Math.hypot(mimi.x-(WORLD_W-75),mimi.y-290)<95){advanceZone();saveGame();return}
 }
 function attack(){if(dialog||scene!=='game'||frame-lastAttackFrame<34)return;lastAttackFrame=frame;let target=null,best=1e9;for(let e of enemies.concat(boss?[boss]:[])){let d=(e.x-mimi.x)**2+(e.y-mimi.y)**2;if(d<best&&d<230**2){best=d;target=e}}let dx=0,dy=0;if(target){dx=target.x-mimi.x;dy=target.y-mimi.y}else{let v={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[lastDir];dx=v[0];dy=v[1]}let len=Math.hypot(dx,dy)||1;shots.push({x:mimi.x,y:mimi.y-4,vx:dx/len*2.8,vy:dy/len*2.8,life:95});sfx('attack');}
