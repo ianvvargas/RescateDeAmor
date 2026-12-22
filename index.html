@@ -91,6 +91,7 @@ const worlds=[['Bosque de los Recuerdos',['Sendero de las flores','Claro de los 
 let level=0,zone=0,unlockedLevels=1,hp=5,pots=0,dialog=null,dialogIndex=0,scene='intro',enemies=[],shots=[],enemyShots=[],impactBursts=[],frame=0,keys={},lastDir='down',boss=null,worldTick=0,door=false,ending=false;
 let lastAttackFrame=-999, hurtUntil=0;
 let questStage=0,encounterActive=false,bossSpawned=false,npcs=[],lastSaveFrame=0,forestFlags={},collectibles={},interior=false;
+let caveQuestStage=0,bossName='BRUJA COQUETA';
 const SAVE_KEY='rescateAmorSave_v2';
 let mimi={x:240,y:190,face:'down',moving:false},dog={x:215,y:204},boy={x:275,y:190},villains=[{x:365,y:145},{x:405,y:175}],cutTick=0;
 const palettes=[['#6eaa72','#b9d88a','#f3c6a0'],['#7566a7','#b4a2e2','#8dd7e7'],['#80b8d8','#d6eaff','#f5b8d9'],['#4d416d','#8870a5','#c0a4d8'],['#9d6b91','#e8a8c7','#e8c7a0']];
@@ -663,7 +664,9 @@ function drawGrandpaHouseInterior(){
  }
  // Paredes interiores con ventanas, zócalos y cuadros.
  x.fillStyle='#76503d';x.fillRect(left-5,top-7,w+10,15);x.fillRect(left-5,top-7,10,h+14);x.fillRect(left+w-5,top-7,10,h+14);
- x.fillStyle='#e2b17b';x.fillRect(left+8,top+8,w-16,5);x.fillRect(left+8,top+h-13,w-16,5);
+ x.fillStyle='#e2b17b';x.fillRect(left+8,top+8,w-16,5);x.fillRect(left+8,top+h-13,66,5);x.fillRect(left+124,top+h-13,58,5);
+ // Abertura real de la puerta inferior, con un pequeño umbral de madera.
+ x.fillStyle='#684533';x.fillRect(left+75,top+h-8,40,8);x.fillStyle='#e7bd82';x.fillRect(left+80,top+h-7,30,5);
  // Ventana azul de cueva y cortinas.
  x.fillStyle='#503e49';x.fillRect(left+22,top+17,37,29);x.fillStyle='#80b8c8';x.fillRect(left+26,top+21,29,21);x.fillStyle='#d4e8df';x.fillRect(left+39,top+21,2,21);x.fillRect(left+26,top+31,29,2);
  x.fillStyle='#9d5d62';x.fillRect(left+18,top+15,5,33);x.fillRect(left+58,top+15,5,33);
@@ -696,6 +699,100 @@ function drawGrandpaHouseExterior(){
  x.fillStyle='#88766a';for(let i=0;i<5;i++){x.fillRect(hx+10+i*30,hy+103,23,7);x.fillStyle='#b8a28c';x.fillRect(hx+12+i*30,hy+104,18,3);x.fillStyle='#88766a'}
  text('CASITA DEL ABUELITO',hx+25,hy+126,'#f7e4c6',8);
 }
+function drawCaveWorld(){
+ // Cueva de los Secretos: piso de roca, túneles ramificados y vetas de cristal.
+ box(0,0,WORLD_W,WORLD_H,'#303b49');
+ for(let i=0;i<1250;i++){
+  const xx=(i*83+19)%WORLD_W,yy=(i*47+31)%WORLD_H;
+  x.fillStyle=i%5===0?'rgba(150,176,184,.17)':i%3===0?'rgba(13,23,34,.22)':'rgba(204,217,211,.055)';
+  x.fillRect(xx,yy,2+(i%3),1+(i%2));
+ }
+ // Paredes altas y bajas con piedra estratificada.
+ x.fillStyle='#202b38';x.fillRect(0,0,WORLD_W,92);x.fillRect(0,1290,WORLD_W,110);
+ for(let i=0;i<62;i++){
+  let xx=(i*113+18)%WORLD_W;
+  x.fillStyle=i%2?'#394653':'#45515b';x.fillRect(xx,72+(i%3)*6,34+(i%4)*7,18+(i%3)*8);
+  x.fillStyle='rgba(191,205,205,.15)';x.fillRect(xx+4,76+(i%3)*6,18,2);
+  x.fillStyle=i%2?'#35424e':'#414d57';x.fillRect((xx+61)%WORLD_W,1291,28+(i%3)*6,26);
+ }
+ // Sendero natural de grava que conecta la entrada, la casita y las galerías.
+ function cavePath(points,width){
+  x.lineCap='round';x.lineJoin='round';
+  x.beginPath();x.moveTo(points[0][0],points[0][1]);
+  for(let i=1;i<points.length;i++)x.quadraticCurveTo(points[i][0],points[i][1],points[i+1]?.[0]??points[i][0],points[i+1]?.[1]??points[i][1]);
+  x.strokeStyle='#202a34';x.lineWidth=width+14;x.stroke();
+  x.strokeStyle='#6b625d';x.lineWidth=width;x.stroke();
+  x.strokeStyle='rgba(180,171,151,.22)';x.lineWidth=2;x.stroke();
+ }
+ cavePath([[0,360],[280,335],[550,390],[790,350],[1040,370],[1320,340],[1600,392],[1900,350],[2390,380]],94);
+ cavePath([[410,375],[465,500],[620,545],[760,510]],55);
+ cavePath([[1270,360],[1370,505],[1540,535],[1670,485]],58);
+ // Grava y pequeñas losas incrustadas siguiendo el sendero principal.
+ for(let i=0;i<190;i++){
+  const xx=(i*67+26)%WORLD_W, yy=332+Math.sin(xx*.004)*19+((i*29)%74)-37;
+  x.fillStyle=i%3===0?'rgba(203,188,158,.30)':i%2?'rgba(42,49,55,.35)':'rgba(229,216,186,.15)';
+  x.fillRect(xx,yy,3+(i%4),2+(i%2));
+ }
+ // Estalactitas y salientes de roca: dejan libre el pasillo central.
+ for(let i=0;i<42;i++){
+  const xx=(i*137+43)%WORLD_W, len=10+(i%5)*7;
+  x.fillStyle='#202b37';x.beginPath();x.moveTo(xx-8,92);x.lineTo(xx+8,92);x.lineTo(xx+((i%3)-1)*3,92+len);x.closePath();x.fill();
+  x.fillStyle='rgba(161,184,190,.22)';x.fillRect(xx-2,99,2,Math.max(3,len-12));
+ }
+ // Cristales grandes y pequeños con un brillo animado.
+ const clusters=[[260,245],[520,575],[705,190],[1110,520],[1320,220],[1515,560],[1830,245],[2110,555],[2260,190]];
+ clusters.forEach(([cx,cy],i)=>{
+  const pulse=.5+.5*Math.sin(frame*.065+i);
+  x.fillStyle=`rgba(109,221,232,${.06+pulse*.09})`;x.beginPath();x.arc(cx,cy,23+pulse*8,0,Math.PI*2);x.fill();
+  for(let j=0;j<3;j++){
+   const gx=cx+(j-1)*11,gy=cy+(j%2)*4;
+   x.fillStyle=j===1?'#8be1e6':j===0?'#4a9eaf':'#b5f0e7';
+   x.beginPath();x.moveTo(gx,gy-13-(j===1?5:0));x.lineTo(gx+7,gy+2);x.lineTo(gx,gy+13);x.lineTo(gx-6,gy+2);x.closePath();x.fill();
+   x.fillStyle='rgba(255,255,255,.65)';x.fillRect(gx-1,gy-9,2,7);
+  }
+ });
+ // Pequeños charcos, hongos luminosos y una vagoneta minera decorativa.
+ for(const [px,py] of [[330,690],[1700,760],[2160,900]]){
+  x.fillStyle='rgba(72,154,174,.27)';x.beginPath();x.ellipse(px,py,45,15,0,0,Math.PI*2);x.fill();
+  x.strokeStyle='rgba(165,229,232,.34)';x.lineWidth=1;x.beginPath();x.ellipse(px,py,31,8,0,0,Math.PI*2);x.stroke();
+ }
+ for(let i=0;i<17;i++){
+  const px=(i*149+180)%WORLD_W,py=180+(i*97)%950;
+  x.fillStyle='#d08bbd';x.fillRect(px-5,py-3,10,4);x.fillStyle='#f2b8d9';x.fillRect(px-3,py-6,6,4);x.fillStyle='#8e668d';x.fillRect(px-2,py+1,4,7);
+ }
+ // Vagoneta en un ramal lateral, fuera del recorrido principal.
+ x.fillStyle='#3e3031';x.fillRect(455,490,48,24);x.fillStyle='#8a6247';x.fillRect(459,484,40,21);x.fillStyle='#b98d65';x.fillRect(463,487,31,3);
+ x.fillStyle='#262d36';for(const wx of [464,492]){x.beginPath();x.arc(wx,515,6,0,Math.PI*2);x.fill();x.fillStyle='#a8a29a';x.beginPath();x.arc(wx,515,2,0,Math.PI*2);x.fill();x.fillStyle='#262d36'}
+}
+function drawCaveGuide(){
+ if(interior){
+  if(!collectibles.keychain){
+   const gx=900,gy=286,pulse=8+Math.sin(frame*.14)*2;
+   x.strokeStyle='#ffe49d';x.lineWidth=2;x.beginPath();x.arc(gx,gy-35,pulse+5,0,Math.PI*2);x.stroke();
+   x.fillStyle='#ffe49d';x.beginPath();x.moveTo(gx,gy-55);x.lineTo(gx-7,gy-44);x.lineTo(gx+7,gy-44);x.closePath();x.fill();
+   text('HABLÁ CON ABUELITO',gx-74,gy-55,'#fff2c8',8);
+  }else{
+   text('SALÍ POR LA PUERTA',846,426,'#fff0c9',8);
+   x.fillStyle='#ffe3a1';x.beginPath();x.moveTo(900,414);x.lineTo(892,402);x.lineTo(908,402);x.closePath();x.fill();
+  }
+  return;
+ }
+ if(zone===0&&caveQuestStage===0){
+  const pts=[[mimi.x+18,mimi.y-3],[260,346],[470,366],[650,350],[790,352],[900,352]];
+  x.save();x.setLineDash([3,9]);x.lineWidth=3;x.strokeStyle='rgba(255,221,137,.84)';x.beginPath();x.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<pts.length;i++)x.lineTo(pts[i][0],pts[i][1]);x.stroke();x.setLineDash([]);
+  for(let i=0;i<12;i++){const a=(frame*.055+i/12)%1,px=mimi.x+35+(900-mimi.x-35)*a,py=350+Math.sin(a*Math.PI*2)*7;x.fillStyle=i%2?'#fff0b0':'#8de4e7';x.beginPath();x.arc(px,py,2.2,0,Math.PI*2);x.fill()}
+  const pulse=9+Math.sin(frame*.13)*2;x.fillStyle='rgba(255,220,134,.18)';x.beginPath();x.arc(900,286,24+pulse,0,Math.PI*2);x.fill();
+  x.fillStyle='#ffdf92';x.beginPath();x.moveTo(900,268);x.lineTo(890,282);x.lineTo(910,282);x.closePath();x.fill();
+  text('CASITA DEL ABUELITO',825,253,'#fff2ca',9);x.restore();
+ }else if(zone===0&&caveQuestStage===3){
+  text('¡DEFENDÉ LA CASITA!',mimi.x-62,mimi.y-42,'#ffe8b0',8);
+ }else if(zone===0&&caveQuestStage===4){
+  const pulse=8+Math.sin(frame*.12)*2; x.strokeStyle='#ffe29a';x.lineWidth=2;x.beginPath();x.arc(2288,330,pulse+5,0,Math.PI*2);x.stroke();
+  text('CAMINO A LA GALERÍA',2190,294,'#fff0c4',8);
+ }
+}
+
 function decor(){
  if(level===0){
   // Bosque alrededor de la aldea: grupos de árboles con claros para caminar.
@@ -750,7 +847,7 @@ function initNeighbors(){
  ];
  const rosters={
   1:[
-   {id:'abuelito',giftId:'keychain',x:900,y:300,name:'Abuelito',spriteType:'grandpa',zone:2,variant:0,lines:['¡Holaaa, Mimi! ¡Qué alegría verte, mi niña!','Nunca dejés de sonreír ni de perseguir lo que te hace feliz. Sos muy valiente.','Quiero regalarte mi llaverito de la bola número cuatro. Lo guardé con mucho cariño para vos.']},
+   {id:'abuelito',giftId:'keychain',giftLine:'Quiero regalarte este llaverito de la bola número 4 de mi mesa de billar. Me recuerda nuestras partidas y quiero que lo guardés con mucho cariño, Mimi.',x:900,y:286,name:'Abuelito',spriteType:'grandpa',zone:0,variant:0,lines:['¡Mimi! ¡Mi niña! ¡Qué alegría verte. Vení, acercate, quiero verte bien.','Sabía que ibas a encontrar el camino hasta aquí. Sos muy valiente y tenés un corazón enorme.','Quiero que recordés algo: aunque el camino parezca oscuro, siempre hay una luz que nos ayuda a seguir. Nunca perdás esa fuerza tan linda que tenés.','Me alegra mucho que hayás venido a visitarme, Mimi. Nunca dejés de sonreír.']},
    {id:'cora',giftId:'crystal',x:1510,y:560,name:'Cora, la minera',variant:5,zone:1,lines:['¡Cuidado con esos cristales, Mimi! Algunos llevan siglos aquí.','Encontré uno pequeñito que brilla como tus ojos. Quiero que lo llevés.']}
   ],
   2:[
@@ -769,20 +866,29 @@ function initNeighbors(){
  };
  npcs=level===0?forest:(rosters[level]||[]);
 }
-function nearbyNPC(){let best=null,dist=62;for(const n of npcs){if(n.zone!==undefined&&n.zone!==zone)continue;let d=Math.hypot(mimi.x-n.x,mimi.y-n.y);if(d<dist){best=n;dist=d}}return best;}
+function nearbyNPC(){let best=null,dist=62;for(const n of npcs){if(n.zone!==undefined&&n.zone!==zone)continue;if(n.id==='abuelito'&&!interior)continue;if(interior&&n.id!=='abuelito')continue;let d=Math.hypot(mimi.x-n.x,mimi.y-n.y),reach=n.id==='abuelito'?78:62;if(d<reach&&d<dist+(n.id==='abuelito'?16:0)){best=n;dist=d}}return best;}
 function solids(){
+ if(level===1&&zone===0){
+  // Casa del abuelo: laterales y pared superior sólidos; la puerta inferior queda abierta.
+  return [
+   {x:820,y:264,w:67,h:88},{x:916,y:264,w:70,h:88},{x:887,y:264,w:29,h:39},
+   // Rocas de los márgenes del túnel (sin cerrar el sendero central).
+   {x:0,y:0,w:WORLD_W,h:92},{x:0,y:1305,w:WORLD_W,h:95},
+   // Pilares y carretilla en una galería secundaria.
+   {x:420,y:470,w:18,h:64},{x:515,y:470,w:18,h:64},
+   {x:455,y:483,w:48,h:28}
+  ];
+ }
  const homes=level===0?FOREST_HOUSES:HOUSE_POSITIONS;
  const rects=homes.map(([x0,y0])=>level===0?({x:x0-8,y:y0-14,w:104,h:90}):({x:x0-14,y:y0-28,w:178,h:153}));
  rects.push({x:1120,y:320,w:210,h:135},{x:2075,y:660,w:45,h:28});
  if(level===0){
   for(const [fx,fy,fw,fh] of FOREST_FENCE_SOLIDS)rects.push({x:fx,y:fy,w:fw,h:fh});
-  // Corrales de la granjita: los portones quedan abiertos para que Mimi pueda entrar.
   rects.push(
    {x:1220,y:940,w:170,h:5},{x:1220,y:940,w:5,h:140},{x:1220,y:1075,w:170,h:5},
    {x:1385,y:940,w:5,h:38},{x:1385,y:1014,w:5,h:66},
    {x:1480,y:940,w:170,h:5},{x:1480,y:940,w:5,h:38},{x:1480,y:1014,w:5,h:66},{x:1645,y:940,w:5,h:140},{x:1480,y:1075,w:170,h:5}
   );
-  // Marco de piedra del portal: columnas laterales y dintel superior son sólidos.
   const cx=FOREST_PORTAL.x,base=FOREST_PORTAL.y+68;
   rects.push({x:cx-67,y:base-106,w:20,h:108},{x:cx+47,y:base-106,w:20,h:108},{x:cx-67,y:base-116,w:134,h:20});
  }
@@ -800,6 +906,7 @@ function drawWaterEffects(){
 function blocked(px,py){
  const r=9;
  if(interior){if(px<816||px>984||py<228||py>432)return true;const tx=857,ty=329,tw=96,th=58;if(px+r>tx&&px-r<tx+tw&&py+r>ty&&py-r<ty+th)return true;return false;}
+ if(level===1&&zone===0){for(const b of solids()){if(px+r>b.x&&px-r<b.x+b.w&&py+r>b.y&&py-r<b.y+b.h)return true;}return false;}
  for(const b of solids()){if(px+r>b.x&&px-r<b.x+b.w&&py+r>b.y&&py-r<b.y+b.h)return true;}
  const trees=level===0?FOREST_TREES.filter(v=>!(v[0]===1320&&v[1]===920)):TREE_POSITIONS;
  for(const t of trees){if(Math.hypot(px-t[0],py-(t[1]+11))<19)return true;}
@@ -822,12 +929,28 @@ function blocked(px,py){
 function startDialog(s,lines,cb){dialog={s,lines,cb};dialogIndex=0;document.getElementById('speaker').textContent=s;document.getElementById('line').textContent=lines[0];document.getElementById('dialog').style.display='block';sfx('talk')}
 function nextDialog(){if(!dialog)return;dialogIndex++;if(dialogIndex>=dialog.lines.length){let cb=dialog.cb;dialog=null;document.getElementById('dialog').style.display='none';if(cb)cb()}else {document.getElementById('line').textContent=dialog.lines[dialogIndex];sfx('talk')}}
 function setupZone(){
- interior=false;enemies=[];shots=[];enemyShots=[];boss=null;door=false;encounterActive=false;bossSpawned=false;
+ interior=false;enemies=[];shots=[];enemyShots=[];boss=null;door=false;encounterActive=false;bossSpawned=false;bossName=level===1?'REINA VAMPIRA':level===0?'BRUJA COQUETA':'JEFA';
  if(level===0){mimi.x=90;mimi.y=420;dog.x=62;dog.y=437;questStage=0;}
+ else if(level===1&&zone===0){if(caveQuestStage>=3&&!collectibles.keychain)caveQuestStage=0;mimi.x=95;mimi.y=356;dog.x=68;dog.y=372;}
  else {mimi.x=70;mimi.y=300;dog.x=42;dog.y=315;}
  initNeighbors();
- if(level!==0){let count=(zone===1||zone===2)?9:0;if(zone===1||zone===2){let types=level===1?['bat','ghost']:level===4?['crab','mush','slime']:['slime','crab','mush','bat'];for(let i=0;i<count;i++)enemies.push({x:390+i*205,y:150+(i%3)*115,hp:3,max:3,type:types[(i+zone)%types.length],cool:0})}if(zone===3){boss={x:1450,y:300,hp:10,max:10,cool:0};}}
+ if(level===1&&zone===0&&caveQuestStage===3&&collectibles.keychain)spawnCaveAmbush();
+ if(level!==0){
+  let count=(zone===1||zone===2)?(level===1?5:9):0;
+  if(zone===1||zone===2){let types=level===1?['bat','ghost','bat','ghost','slime']:level===4?['crab','mush','slime']:['slime','crab','mush','bat'];for(let i=0;i<count;i++)enemies.push({x:390+i*205,y:150+(i%3)*115,hp:3,max:3,type:types[(i+zone)%types.length],cool:0,wakeAt:frame+Math.floor(i/2)*40,attackGroup:Math.floor(i/2),lastShot:frame+140+i*20});}
+  if(zone===3){boss={x:1450,y:300,hp:level===1?14:10,max:level===1?14:10,cool:0,lastShot:frame};}
+ }
  cameraX=0;cameraY=0;
+}
+function spawnCaveAmbush(){
+ enemies=[];enemyShots=[];shots=[];boss=null;door=false;encounterActive=true;caveQuestStage=3;
+ const group=[
+  {x:1090,y:300,type:'bat'},
+  {x:1210,y:465,type:'ghost'},
+  {x:1395,y:295,type:'bat'},
+  {x:1510,y:445,type:'ghost'}
+ ];
+ group.forEach((e,i)=>{const pair=Math.floor(i/2),wakeAt=frame+pair*72;enemies.push({...e,hp:3,max:3,cool:0,attackGroup:pair,wakeAt,lastShot:wakeAt+145});});
 }
 function spawnForestWave(stage){
  const center=[{x:700,y:520},{x:1435,y:720}][stage];
@@ -845,7 +968,7 @@ function spawnForestWave(stage){
  startDialog('Mantequilla',stage===0?['¡Guau! ¡Mimi, mirá! ¡Hay bichitos en el claro!','No vienen todos de golpe. ¡Movete por el sendero y usá tus mariposas mágicas!']:['¡Muy bien, Mimi! ¡Los primeros bichitos ya no molestan!','El camino sigue por el puente y llega a otro claro. ¡Vamos con cuidado!']);
 }
 function spawnForestBoss(){boss={x:2080,y:270,hp:14,max:14,cool:0};bossSpawned=true;startDialog('Narrador',['Al final del sendero aparece la Bruja Coqueta.','¡Se encuentra al otro lado del claro! ¡Mimi, preparate para esquivar sus hechizos!']);}
-function updateHUD(){document.getElementById('world').textContent=worlds[level][0];document.getElementById('zone').textContent=`Nivel ${level+1}/5 · Zona ${zone+1}/4`;document.getElementById('hearts').textContent='♥'.repeat(hp)+'♡'.repeat(5-hp);document.getElementById('inventory').textContent='🏺 '+pots;const b=document.getElementById('heal');if(b){b.disabled=pots<=0||hp>=5;b.innerHTML='✚<br>CURAR';b.title=pots<=0?'No tenés vasijas de curación':(hp>=5?'Ya tenés todos los corazones':`Usar una vasija (${pots} disponibles)`);}}
+function updateHUD(){document.getElementById('world').textContent=worlds[level][0];document.getElementById('zone').textContent=level===1&&zone===0?'Nivel 2/5 · Investigación':`Nivel ${level+1}/5 · Zona ${zone+1}/4`;document.getElementById('hearts').textContent='♥'.repeat(hp)+'♡'.repeat(5-hp);document.getElementById('inventory').textContent='🏺 '+pots;const b=document.getElementById('heal');if(b){b.disabled=pots<=0||hp>=5;b.innerHTML='✚<br>CURAR';b.title=pots<=0?'No tenés vasijas de curación':(hp>=5?'Ya tenés todos los corazones':`Usar una vasija (${pots} disponibles)`);}}
 function heal(){if(dialog||scene!=='game')return;if(hp>=5){startDialog('Mimi',['¡Estoy llena de energía! No necesito curarme todavía.']);return;}if(pots<=0){startDialog('Mimi',['No me quedan vasijas de curación. ¡Tengo que encontrar una!']);return;}pots--;const before=hp;hp=Math.min(5,hp+2);sfx('heal');updateHUD();saveGame();startDialog('Mimi',[`¡Una vasija mágica! Recuperé ${hp-before} corazón${hp-before===1?'':'es'}.`,`Me quedan ${pots} vasija${pots===1?'':'s'} de curación. ¡Vamos, Mantequilla!`]);}
 function butterflyBurst(px,py){for(let i=0;i<14;i++){let a=Math.PI*2*i/14+(Math.random()-.5)*.22,sp=1.1+Math.random()*2.1;impactBursts.push({x:px,y:py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:18+Math.random()*10,max:28,size:2+Math.random()*2.5,hue:i%3});}impactBursts.push({x:px,y:py,vx:0,vy:0,life:12,max:12,size:13,hue:3});}
 function advanceZone(){if(zone<3){zone++;pots++;hp=5;setupZone();updateHUD();startDialog('Mimi',['¡Encontré un jarrón mágico! ¡Tengo toda mi energía otra vez!'],null)}else if(level<4){level++;unlockedLevels=Math.max(unlockedLevels,level+1);zone=0;setupZone();updateHUD();if(level===1)startDialog('Narrador',['Mimi y Mantequilla llegan a la Cueva de los Secretos.','Al fondo de una galería hay una casita iluminada. Alguien conocido podría estar esperándola…']);else if(level===2)startDialog('Narrador',['Mimi y Mantequilla suben al Reino de las Nubes.','Entre las islas flotantes, una voz familiar llama a Mimi desde lejos…']);else if(level===3)startDialog('Narrador',['Mimi se queda dormida bajo un árbol. Mantequilla se acurruca a su lado…','El cielo se vuelve violeta. Un sueño extraño comienza.','¡Mimi, despertá! ¡Tenés que encontrar el camino!'],null);else startDialog('Mimi',['¡El castillo! ¡Ya casi llegamos, Mantequilla!'],null)}else finishGame();}
@@ -876,7 +999,7 @@ function takeDamage(){
 }
 function restartCurrentWorld(){
  // Reinicia solo el mundo actual; conserva el avance de los mundos anteriores.
- zone=0;hp=5;hurtUntil=0;questStage=0;encounterActive=false;bossSpawned=false;door=false;if(level===0)forestFlags={};
+ zone=0;hp=5;hurtUntil=0;questStage=0;encounterActive=false;bossSpawned=false;door=false;if(level===0)forestFlags={};if(level===1)caveQuestStage=collectibles.keychain?3:0;
  enemies=[];shots=[];enemyShots=[];boss=null;dialog=null;dialogIndex=0;scene='game';wasInWater=false;footstepFrame=frame;
  setupZone();document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';
  updateHUD();sfx('respawn');saveGame();startDialog('Mantequilla',['¡Vamos otra vez, Mimi! Esta vez llegamos más lejos. ¡Guau!']);
@@ -941,7 +1064,7 @@ function update(){
  enemies=enemies.filter(e=>e.hp>0);
  if(level===0&&encounterActive&&enemies.length===0){encounterActive=false;questStage++;saveGame();if(questStage===1)startDialog('Mantequilla',['¡Eso es, Mimi! ¡El primer grupo está vencido!','Seguí los puntitos brillantes. ¡Nos esperan más adelante!']);else if(questStage===2)startDialog('Mantequilla',['¡Lo lograste otra vez! ¡Sos increíble!','Ahora los puntitos nos llevan hasta la Bruja Coqueta.']);}
  if(level===0&&bossSpawned&&boss&&boss.hp<=0){boss=null;door=true;questStage=3;sfx('win');startDialog('Mimi',['¡La Bruja Coqueta está derrotada!','¡El primer mundo está a salvo! Vamos, Mantequilla.']);saveGame();}
- if(level!==0){if(zone===0&&mimi.x>WORLD_W-150)door=true;else if(zone===1||zone===2){if(enemies.length===0&&!door&&frame>60)door=true}else if(zone===3&&boss&&boss.hp<=0){boss=null;door=true}}
+ if(level===1&&zone===0){if(caveQuestStage===3&&encounterActive&&enemies.length===0){encounterActive=false;caveQuestStage=4;door=true;sfx('win');startDialog('Mantequilla',['¡Guau! ¡Lo logramos, Mimi! La galería vuelve a estar tranquila.','Las huellas de cristal continúan hacia las profundidades. ¡Vamos con cuidado!']);saveGame();}}else if(level!==0){if(zone===0&&mimi.x>WORLD_W-150)door=true;else if(zone===1||zone===2){if(enemies.length===0&&!door&&frame>60)door=true}else if(zone===3&&boss&&boss.hp<=0){boss=null;door=true;if(level===1){sfx('win');startDialog('Mimi',['¡La Reina Vampira está derrotada!','¡La Cueva de los Secretos está a salvo! Ahora podemos seguir adelante.']);saveGame();}}}
  updateHUD();
  if(frame-lastSaveFrame>300&&scene==='game'&&!dialog){saveGame();lastSaveFrame=frame;}
 }
@@ -1038,23 +1161,28 @@ function draw(){if(scene==='intro'||scene==='pause'){
   let haze=x.createLinearGradient(0,0,0,300);haze.addColorStop(0,'rgba(24,25,47,.05)');haze.addColorStop(1,'rgba(27,17,34,.42)');x.fillStyle=haze;x.fillRect(0,0,480,300);
   for(let i=0;i<11;i++){let px=(i*47+Math.sin(frame*.025+i)*9+480)%480,py=30+(i*31)%240+Math.sin(frame*.04+i)*5;x.fillStyle=`rgba(255,240,174,${.28+.42*(.5+.5*Math.sin(frame*.07+i))})`;x.fillRect(px,py,3,3)}
   return;
- }if(scene==='cutscene'){drawOpeningCinematic();return;}cameraX=Math.max(0,Math.min(WORLD_W-480,mimi.x-240));cameraY=Math.max(0,Math.min(WORLD_H-300,mimi.y-(level===0?215:150)));x.save();x.translate(-Math.round(cameraX),-Math.round(cameraY));let pal=palettes[level];if(level===0){drawForestGround();drawForestRiver();drawForestPath();drawForestBridge();decor();drawForestProps()}else{box(0,0,WORLD_W,WORLD_H,pal[0]);for(let i=0;i<320;i++){let xx=(i*71+Math.floor(frame*.15))%WORLD_W, yy=(i*43)%WORLD_H;box(xx,yy,2,2,pal[1])}decor()} // capas de atrás hacia delante
- if(level===1){for(let i=0;i<24;i++){box(i*72,30+(i%3)*80,4,520,'rgba(180,220,255,.035)')}}if(level===2){for(let i=0;i<22;i++){box(i*78,45+(i%2)*35,48,20,'rgba(255,255,255,.18)')}}if(level===3){box(0,0,WORLD_W,WORLD_H,'rgba(28,13,49,.45)');for(let i=0;i<8;i++){text('✦',i*62+15,(i*41+frame)%280+10,'#e8c6ff',12)}}if(level===4){box(25,20,WORLD_W-50,WORLD_H-40,'rgba(42,22,48,.12)');for(let i=0;i<22;i++)box(50+i*72,20,5,WORLD_H-40,'rgba(255,210,160,.10)')}
+ }if(scene==='cutscene'){drawOpeningCinematic();return;}cameraX=Math.max(0,Math.min(WORLD_W-480,mimi.x-240));cameraY=interior?145:Math.max(0,Math.min(WORLD_H-300,mimi.y-(level===0?215:150)));x.save();x.translate(-Math.round(cameraX),-Math.round(cameraY));let pal=palettes[level];if(level===0){drawForestGround();drawForestRiver();drawForestPath();drawForestBridge();decor();drawForestProps()}else if(level===1){drawCaveWorld();}else{box(0,0,WORLD_W,WORLD_H,pal[0]);for(let i=0;i<320;i++){let xx=(i*71+Math.floor(frame*.15))%WORLD_W, yy=(i*43)%WORLD_H;box(xx,yy,2,2,pal[1])}decor()} // capas de atrás hacia delante
+ if(level===2){for(let i=0;i<22;i++){box(i*78,45+(i%2)*35,48,20,'rgba(255,255,255,.18)')}}if(level===3){box(0,0,WORLD_W,WORLD_H,'rgba(28,13,49,.45)');for(let i=0;i<8;i++){text('✦',i*62+15,(i*41+frame)%280+10,'#e8c6ff',12)}}if(level===4){box(25,20,WORLD_W-50,WORLD_H-40,'rgba(42,22,48,.12)');for(let i=0;i<22;i++)box(50+i*72,20,5,WORLD_H-40,'rgba(255,210,160,.10)')}
  if(level===0){let target=getForestTarget();drawTrail(target);drawForestVillageDetails();drawForestPortal()}
- if(level===1&&zone===2){if(interior)drawGrandpaHouseInterior();else drawGrandpaHouseExterior()}
+ if(level===1&&zone===0){if(interior){drawGrandpaHouseInterior();drawCaveGuide();}else{drawGrandpaHouseExterior();drawCaveGuide();}}
  if(level===4&&zone===2){sprite(1350,300,'boy',1.5);text('♥',1350,270,'#ff9cbd',16)}
  if(!interior)for(let e of enemies){sprite(e.x,e.y,e.type);for(let i=0;i<e.hp;i++)box(e.x-9+i*7,e.y-17,5,3,'#ffdb83')}
- if(boss&&!interior){sprite(boss.x,boss.y,'boss',1.5);box(300,18,150,6,'#39213d');box(300,18,150*boss.hp/boss.max,6,'#f28bb9');text('JEFA',300,13,'#fff',8)}
+ if(boss&&!interior){sprite(boss.x,boss.y,'boss',1.5);box(250,18,205,6,'#39213d');box(250,18,205*boss.hp/boss.max,6,'#f28bb9');text(bossName,250,13,'#fff',8)}
  for(let s of shots){let angle=Math.atan2(s.vy,s.vx);x.save();x.translate(s.x,s.y);x.rotate(angle);x.fillStyle='#f9a9dc';x.beginPath();x.ellipse(-3,-3,4,6,-.55,0,Math.PI*2);x.ellipse(-3,3,4,6,.55,0,Math.PI*2);x.fill();x.fillStyle='#fff4c9';x.fillRect(-1,-4,3,8);x.fillStyle='#fff';x.fillRect(-4,-5,2,2);x.restore()}
  for(let p of impactBursts){let a=Math.max(0,p.life/p.max);if(p.hue===3){x.strokeStyle=`rgba(255,244,205,${a})`;x.lineWidth=2;x.beginPath();x.arc(p.x,p.y,p.size*(1-a*.45),0,Math.PI*2);x.stroke();}else{let colors=['#ffe9a8','#ff9ed2','#b8f1e1'];x.fillStyle=colors[p.hue];x.globalAlpha=a;x.fillRect(p.x,p.y,p.size,p.size);x.globalAlpha=1;}}
  for(let q of enemyShots){x.fillStyle=q.kind==='magic'?'#ff76c7':'#a9e8ff';x.beginPath();x.arc(q.x,q.y, q.kind==='magic'?6:4,0,Math.PI*2);x.fill();x.fillStyle='rgba(255,255,255,.75)';x.fillRect(q.x-1,q.y-1,2,2)}
  drawWaterEffects();sprite(dog.x,dog.y,'dog');sprite(mimi.x,mimi.y,'mimi');if(level===0)drawForestPortalForeground();
- for(const n of npcs){if(n.zone!==undefined&&n.zone!==zone)continue;if(interior&&n.id!=='abuelito')continue;sprite(n.x,n.y,n.spriteType||'neighbor',n.spriteType==='grandpa'?1.35:n.spriteType==='lu'?1.25:1.05,n.variant||0);text(n.name,n.x-24,n.y-25,'#fff6d7',7);if(n.giftId&&!collectibles[n.giftId]){let sparkle=10+Math.sin(frame*.12+n.x)*2;text('✦',n.x+11,n.y-35-sparkle*.18,'#ffe39a',10)}}
- let near=nearbyNPC(),prop=level===0?nearbyForestProp():null,houseDoor=level===1&&zone===2&&!interior&&Math.hypot(mimi.x-900,mimi.y-352)<58,exitHouse=interior&&mimi.y>390&&Math.abs(mimi.x-900)<55,prompt=houseDoor?'⌂ ENTRAR A LA CASITA':exitHouse?'↩ SALIR DE LA CASITA':prop?prop.prompt:(near?'♡ ACERCATE Y TOCA HABLAR':'');let el=document.getElementById('npcPrompt');el.textContent=prompt;el.style.display=(scene==='game'&&prompt&&!dialog)?'block':'none';
+ for(const n of npcs){if(n.zone!==undefined&&n.zone!==zone)continue;if(n.id==='abuelito'&&!interior)continue;if(interior&&n.id!=='abuelito')continue;sprite(n.x,n.y,n.spriteType||'neighbor',n.spriteType==='grandpa'?1.35:n.spriteType==='lu'?1.25:1.05,n.variant||0);text(n.name,n.x-24,n.y-25,'#fff6d7',7);if(n.giftId&&!collectibles[n.giftId]){let sparkle=10+Math.sin(frame*.12+n.x)*2;text('✦',n.x+11,n.y-35-sparkle*.18,'#ffe39a',10)}}
+ let near=nearbyNPC(),prop=level===0?nearbyForestProp():null,houseDoor=level===1&&zone===0&&!interior&&Math.hypot(mimi.x-900,mimi.y-352)<62,exitHouse=interior&&mimi.y>414&&Math.abs(mimi.x-900)<48,prompt=houseDoor?'⌂ ENTRAR A LA CASITA':exitHouse?'↩ SALIR DE LA CASITA':(level===1&&zone===0&&!interior&&caveQuestStage===0)?'➜ INVESTIGÁ: SEGUÍ LA FLECHA HASTA LA CASITA':(level===1&&interior&&!collectibles.keychain)?(near?'♡ HABLAR CON ABUELITO':'BUSCÁ AL ABUELITO JUNTO A LA MESA DE BILLAR'):prop?prop.prompt:(near?'♡ ACERCATE Y TOCA HABLAR':'');let el=document.getElementById('npcPrompt');el.textContent=prompt;el.style.display=(scene==='game'&&prompt&&!dialog)?'block':'none';
  if(door&&level!==0){box(WORLD_W-112,245,70,92,'#6b536f');box(WORLD_W-103,253,52,79,'#b68bc0');box(WORLD_W-95,261,36,71,'#332842');text('SALIDA',WORLD_W-104,350,'#fff',8)}
  if(scene==='credits'){box(cameraX,cameraY,480,300,'#382444');text('FIN ♥',cameraX+210,cameraY+65,'#ffd8ed',25);sprite(cameraX+155,cameraY+155,'grandpa',1.5);sprite(cameraX+220,cameraY+155,'lu',1.5);sprite(cameraX+280,cameraY+155,'mimi',1.5);sprite(cameraX+320,cameraY+155,'boy',1.5);sprite(cameraX+365,cameraY+175,'dog',1.5);text('El amor siempre encuentra el camino.',cameraX+80,cameraY+245,'#fff0d8',12);}
 if(scene==='dead'){box(cameraX,cameraY,480,300,'rgba(24,16,34,.80)');text('MIMI SE QUEDÓ SIN CORAZONES',cameraX+78,cameraY+125,'#ffe0ef',12);text('Este mundo volverá a comenzar…',cameraX+111,cameraY+151,'#fff4d9',9);}
 x.restore();
+ if(scene==='game'&&level===1&&zone===0&&!interior&&caveQuestStage===0){
+  const tx=900-cameraX,ty=352-cameraY,edgeX=Math.max(35,Math.min(445,tx)),edgeY=Math.max(42,Math.min(264,ty));
+  if(tx<35||tx>445||ty<42||ty>264){const ang=Math.atan2(ty-edgeY,tx-edgeX);x.save();x.translate(edgeX,edgeY);x.rotate(ang);x.fillStyle='#ffe29a';x.beginPath();x.moveTo(12,0);x.lineTo(-7,-7);x.lineTo(-4,0);x.lineTo(-7,7);x.closePath();x.fill();x.restore();}
+  box(165,31,150,17,'rgba(25,23,37,.72)');text('INVESTIGÁ LA CASITA →',174,43,'#fff0be',8);
+ }
 }
 function ownedCollectibleCount(){return COLLECTIBLE_ITEMS.reduce((n,item)=>n+(collectibles[item.id]?1:0),0)}
 function renderCollectibles(){
@@ -1082,31 +1210,45 @@ function closeLevels(){document.getElementById('levelsPanel').style.display='non
 function selectLevel(index){
  if(index<0||index>=unlockedLevels||index>4)return;
  if(index===0&&!hasSave()){startNewGame();return;}
- audioStart();level=index;zone=0;hp=5;questStage=0;encounterActive=false;bossSpawned=false;door=false;shots=[];enemyShots=[];enemies=[];boss=null;
+ audioStart();level=index;zone=0;hp=5;questStage=0;if(index===1)caveQuestStage=0;encounterActive=false;bossSpawned=false;door=false;shots=[];enemyShots=[];enemies=[];boss=null;
  setupZone();scene='game';dialog=null;document.getElementById('dialog').style.display='none';document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';updateHUD();saveGame();
- startDialog('Narrador',[`Mimi regresa a ${worlds[index][0]}.`,`¡A explorar este mundo, Mimi y Mantequilla!`]);
+ startDialog('Narrador',index===1?['La Cueva de los Secretos está llena de galerías y pistas escondidas.','Una flecha de cristales luminosos guiará a Mimi hasta una casita. Entrá e investigá quién la espera.']:[`Mimi regresa a ${worlds[index][0]}.`,`¡A explorar este mundo, Mimi y Mantequilla!`]);
 }
 function openCollectibles(){renderCollectibles();document.getElementById('mainMenuPanel').style.display='none';document.getElementById('levelsPanel').style.display='none';document.getElementById('collectPanel').style.display='block';}
 function closeCollectibles(){document.getElementById('collectPanel').style.display='none';document.getElementById('levelsPanel').style.display='none';document.getElementById('mainMenuPanel').style.display='block';}
 function saveGame(){
  if(scene!=='game'&&scene!=='cutscene')return;
- try{const data={mapVersion:9,collectibleLayout:2,level,zone,unlockedLevels,hp,pots,questStage,encounterActive,bossSpawned,forestFlags,collectibles,interior,savedFrame:frame,mimi:{x:mimi.x,y:mimi.y},dog:{x:dog.x,y:dog.y},enemies,boss,door,scene:'game',savedAt:Date.now()};localStorage.setItem(SAVE_KEY,JSON.stringify(data));refreshMenu();}catch(e){}
+ try{const data={mapVersion:10,collectibleLayout:2,level,zone,unlockedLevels,hp,pots,questStage,caveQuestStage,encounterActive,bossSpawned,forestFlags,collectibles,interior,savedFrame:frame,mimi:{x:mimi.x,y:mimi.y},dog:{x:dog.x,y:dog.y},enemies,boss,door,scene:'game',savedAt:Date.now()};localStorage.setItem(SAVE_KEY,JSON.stringify(data));refreshMenu();}catch(e){}
 }
 function hasSave(){try{return !!localStorage.getItem(SAVE_KEY)}catch(e){return false}}
 function refreshMenu(){const b=document.getElementById('continueGame');if(b)b.disabled=!hasSave();renderLevelMenu();}
 function loadGame(){
- try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);level=Math.max(0,Math.min(4,d.level|0));unlockedLevels=Math.max(level+1,Math.max(1,Math.min(5,Number.isFinite(d.unlockedLevels)?d.unlockedLevels:1)));zone=Math.max(0,Math.min(3,d.zone|0));hp=Math.max(1,Math.min(5,d.hp|0));pots=d.pots|0;questStage=d.questStage|0;encounterActive=!!d.encounterActive;bossSpawned=!!d.bossSpawned;forestFlags=d.forestFlags&&typeof d.forestFlags==='object'?d.forestFlags:{};collectibles=d.collectibleLayout===2&&d.collectibles&&typeof d.collectibles==='object'?d.collectibles:{};renderCollectibles();mimi={...mimi,...d.mimi};dog={...dog,...d.dog};if(level===0&&(d.mapVersion||0)<3){mimi.y+=100;dog.y+=100;if(Array.isArray(d.enemies))d.enemies=d.enemies.map(e=>({...e,y:e.y+100}));if(d.boss)d.boss={...d.boss,y:d.boss.y+100};}const savedFrame=Number.isFinite(d.savedFrame)?d.savedFrame:0;enemies=Array.isArray(d.enemies)?d.enemies.map(e=>({...e,wakeAt:Math.max(0,(e.wakeAt||0)-savedFrame),lastShot:(e.lastShot||0)-savedFrame})):[];boss=d.boss?{...d.boss,lastShot:(d.boss.lastShot||0)-savedFrame}:null;door=!!d.door;interior=!!d.interior&&level===1&&zone===2;shots=[];wasInWater=inWater(mimi.x,mimi.y);footstepFrame=frame;initNeighbors();scene='game';document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';dialog=null;updateHUD();refreshMenu();saveGame();return true;}catch(e){return false;}
+ try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);level=Math.max(0,Math.min(4,d.level|0));unlockedLevels=Math.max(level+1,Math.max(1,Math.min(5,Number.isFinite(d.unlockedLevels)?d.unlockedLevels:1)));zone=Math.max(0,Math.min(3,d.zone|0));hp=Math.max(1,Math.min(5,d.hp|0));pots=d.pots|0;questStage=d.questStage|0;caveQuestStage=Number.isFinite(d.caveQuestStage)?Math.max(0,Math.min(4,d.caveQuestStage)):0;encounterActive=!!d.encounterActive;bossSpawned=!!d.bossSpawned;forestFlags=d.forestFlags&&typeof d.forestFlags==='object'?d.forestFlags:{};collectibles=d.collectibleLayout===2&&d.collectibles&&typeof d.collectibles==='object'?d.collectibles:{};renderCollectibles();
+  // Migración: partidas antiguas que dejaron a Mimi en otra galería sin conocer al abuelo vuelven a la investigación inicial.
+  if(level===1&&!collectibles.keychain&&!Number.isFinite(d.caveQuestStage)){zone=0;caveQuestStage=0;door=false;d.door=false;d.interior=false;d.enemies=[];d.boss=null;d.mimi={x:95,y:356};d.dog={x:68,y:372};}
+  mimi={...mimi,...d.mimi};dog={...dog,...d.dog};if(level===1&&zone===0&&caveQuestStage===0){mimi.x=95;mimi.y=356;dog.x=68;dog.y=372;}
+  if(level===0&&(d.mapVersion||0)<3){mimi.y+=100;dog.y+=100;if(Array.isArray(d.enemies))d.enemies=d.enemies.map(e=>({...e,y:e.y+100}));if(d.boss)d.boss={...d.boss,y:d.boss.y+100};}
+  const savedFrame=Number.isFinite(d.savedFrame)?d.savedFrame:0;enemies=Array.isArray(d.enemies)?d.enemies.map(e=>({...e,wakeAt:Math.max(0,(e.wakeAt||0)-savedFrame),lastShot:(e.lastShot||0)-savedFrame})):[];boss=d.boss?{...d.boss,lastShot:(d.boss.lastShot||0)-savedFrame}:null;door=!!d.door;interior=!!d.interior&&level===1&&zone===0;bossName=level===1?'REINA VAMPIRA':'JEFA';shots=[];wasInWater=inWater(mimi.x,mimi.y);footstepFrame=frame;initNeighbors();scene='game';document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';dialog=null;updateHUD();refreshMenu();saveGame();return true;}catch(e){return false;}
 }
-function startNewGame(){audioStart();level=0;zone=0;unlockedLevels=1;hp=5;pots=0;questStage=0;encounterActive=false;bossSpawned=false;forestFlags={};collectibles={};renderCollectibles();scene='cutscene';cutTick=0;dialog=null;shots=[];enemies=[];wasInWater=false;footstepFrame=frame;mimi.x=205;mimi.y=300;boy.x=275;boy.y=207;dog.x=220;dog.y=225;setupZone();scene='cutscene';document.getElementById('app').classList.remove('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';updateHUD();saveGame();}
+function startNewGame(){audioStart();level=0;zone=0;unlockedLevels=1;hp=5;pots=0;questStage=0;caveQuestStage=0;encounterActive=false;bossSpawned=false;forestFlags={};collectibles={};renderCollectibles();scene='cutscene';cutTick=0;dialog=null;shots=[];enemies=[];wasInWater=false;footstepFrame=frame;mimi.x=205;mimi.y=300;boy.x=275;boy.y=207;dog.x=220;dog.y=225;setupZone();scene='cutscene';document.getElementById('app').classList.remove('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';updateHUD();saveGame();}
 function openMenu(){if(scene==='game'){saveGame();scene='pause';document.getElementById('app').classList.remove('playing');}else if(scene==='cutscene'){return;}document.getElementById('titleMenu').style.display='flex';closeCollectibles();refreshMenu();}
 function closeMenuToGame(){if(loadGame())return;}
 function loop(){update();draw();requestAnimationFrame(loop)}
 c.addEventListener('pointerdown',e=>{if(scene==='cutscene'&&cutTick>45){e.preventDefault();finishOpeningCinematic();}});
 function interact(){
  if(dialog){nextDialog();return}if(scene==='credits'){location.reload();return}if(scene!=='game')return;
- if(level===1&&zone===2){
-  if(!interior&&Math.hypot(mimi.x-900,mimi.y-352)<58){interior=true;mimi.x=900;mimi.y=408;dog.x=875;dog.y=421;saveGame();startDialog('Narrador',['Mimi abre la puerta de la casita escondida.','Al entrar, la vista cambia al interior: el techo desaparece y una cálida luz ilumina la mesa de billar.']);return;}
-  if(interior&&mimi.y>398&&Math.abs(mimi.x-900)<48){interior=false;mimi.x=900;mimi.y=356;dog.x=875;dog.y=369;saveGame();startDialog('Mimi',['¡Gracias, Abuelito! Volveré a visitarte.']);return;}
+ if(level===1&&zone===0){
+  if(!interior&&caveQuestStage===0&&Math.hypot(mimi.x-900,mimi.y-352)<62){
+   interior=true;caveQuestStage=1;mimi.x=900;mimi.y=408;dog.x=875;dog.y=421;saveGame();
+   startDialog('Narrador',['Mimi encuentra la puerta de la casita escondida y entra con Mantequilla.','La cámara cambia a una vista desde arriba: el techo desaparece y aparece una sala cálida con una mesa de billar.','Al fondo está Abuelito, esperándola.']);return;
+  }
+  if(interior&&mimi.y>414&&Math.abs(mimi.x-900)<48){
+   if(!collectibles.keychain){startDialog('Mantequilla',['¡Guau! Antes de salir, Mimi, hablá con Abuelito. ¡Vino hasta aquí para verte!']);return;}
+   interior=false;mimi.x=900;mimi.y=356;dog.x=875;dog.y=369;
+   if(caveQuestStage<3){spawnCaveAmbush();saveGame();startDialog('Narrador',['Mimi sale de la casita con el llavero de la bola 4.','Pero algo se mueve entre los cristales… ¡Un grupo de criaturas de la cueva se acerca!','Defendé la casita y despejá el sendero para continuar.']);}
+   else{saveGame();startDialog('Mimi',['¡Gracias por todo, Abuelito! Voy a seguir adelante.']);}
+   return;
+  }
  }
  if(level===0){
   let prop=nearbyForestProp();
@@ -1135,7 +1277,7 @@ function interact(){
   const gift=COLLECTIBLE_ITEMS.find(item=>item.id===n.giftId);
   if(gift&&!collectibles[gift.id]){
    const finalLine=n.giftLine||`Quiero darte un regalito: ${gift.name}. ¡Guardalo como recuerdo de este mundo!`;
-   startDialog(n.name,n.lines.concat([finalLine]),()=>{collectibles[gift.id]=true;sfx('pickup');renderCollectibles();saveGame();});
+   startDialog(n.name,n.lines.concat([finalLine]),()=>{collectibles[gift.id]=true;if(n.id==='abuelito')caveQuestStage=Math.max(caveQuestStage,2);sfx('pickup');renderCollectibles();saveGame();});
   }else{
    const lines=gift?n.lines.concat([`¡Me alegra que todavía conservés ${gift.name.toLowerCase()}!`]):n.lines;
    startDialog(n.name,lines);
@@ -1143,7 +1285,7 @@ function interact(){
   return;
  }
  if(level===4&&zone===2&&Math.hypot(mimi.x-1350,mimi.y-300)<85){startDialog('Vos',['¡Mimi! ¡Sabía que vendrías por mí!','¡No sabés todo lo que tuve que pasar para encontrarte!'],()=>{scene='rescue';startDialog('Mimi',['¡Nunca iba a dejarte aquí!'],()=>finishGame())});return}
- if(level===0&&door&&Math.hypot(mimi.x-FOREST_PORTAL.x,mimi.y-(FOREST_PORTAL.y+68+24))<58){level=1;unlockedLevels=Math.max(unlockedLevels,2);zone=0;hp=5;setupZone();updateHUD();saveGame();startDialog('Narrador',['La Bruja Coqueta ha sido derrotada. ¡El Bosque de los Recuerdos está a salvo!','Mimi y Mantequilla continúan su aventura hacia la Cueva de los Secretos.']);return;}
+ if(level===0&&door&&Math.hypot(mimi.x-FOREST_PORTAL.x,mimi.y-(FOREST_PORTAL.y+68+24))<58){level=1;unlockedLevels=Math.max(unlockedLevels,2);zone=0;hp=5;caveQuestStage=0;setupZone();updateHUD();saveGame();startDialog('Narrador',['La Bruja Coqueta ha sido derrotada. ¡El Bosque de los Recuerdos está a salvo!','Mimi y Mantequilla llegan a la Cueva de los Secretos. Este lugar guarda pistas y rincones escondidos.','Una flecha de cristales luminosos señala una casita al fondo. Seguí el sendero e investigá quién vive allí.']);return;}
  if(door&&Math.hypot(mimi.x-(WORLD_W-75),mimi.y-290)<95){advanceZone();saveGame();return}
 }
 function attack(){if(dialog||scene!=='game'||frame-lastAttackFrame<34)return;lastAttackFrame=frame;let target=null,best=1e9;for(let e of enemies.concat(boss?[boss]:[])){let d=(e.x-mimi.x)**2+(e.y-mimi.y)**2;if(d<best&&d<230**2){best=d;target=e}}let dx=0,dy=0;if(target){dx=target.x-mimi.x;dy=target.y-mimi.y}else{let v={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[lastDir];dx=v[0];dy=v[1]}let len=Math.hypot(dx,dy)||1;shots.push({x:mimi.x,y:mimi.y-4,vx:dx/len*2.8,vy:dy/len*2.8,life:95});sfx('attack');}
