@@ -117,7 +117,7 @@ function sprite(px,py,type,scale=1){
  x.restore();
 }
 const TREE_POSITIONS=[[90,70],[330,95],[590,500],[830,75],[1120,500],[1450,90],[1510,490],[1850,110],[2240,500],[1950,900],[1580,1160],[1050,980],[650,1120],[250,850],[2250,1250],[1200,250],[1750,650],[400,1250],[900,700],[2200,700],[1350,1300],[300,420],[720,280],[2020,80],[2380,900],[980,1120],[1850,300],[450,1050],[1300,900],[2250,600],[70,1180],[1680,1200]];
-const HOUSE_POSITIONS=[[500,155,0],[1740,830,1],[1080,820,2],[160,855,3]];
+const HOUSE_POSITIONS=[[500,155,0],[1740,830,1],[1080,820,2],[160,855,3],[850,1050,1],[1320,170,2],[1980,1080,3],[2100,760,0],[300,650,2],[650,1260,1],[1540,1120,0],[1150,1080,3]];
 function tree(px,py,variant=0){
  x.save();x.translate(Math.round(px),Math.round(py));shadow(0,8,20);
  x.fillStyle='#684638';x.fillRect(-8,-1,16,27);x.fillStyle='#946346';x.fillRect(-4,2,4,20);
@@ -159,8 +159,12 @@ function decor(){
  for(let i=0;i<720;i++){let xx=(i*97+31)%WORLD_W,yy=(i*53+19)%WORLD_H;x.fillStyle=i%2?'rgba(238,239,173,.35)':'rgba(38,92,65,.22)';x.fillRect(xx,yy,3,2);x.fillRect(xx+3,yy-2,2,3)}
  TREE_POSITIONS.forEach((v,i)=>tree(v[0],v[1],i));
  HOUSE_POSITIONS.forEach(v=>house(v[0],v[1],v[2]));
- garden(1120,220);well(2080,560);pond(350,980);
- for(let i=0;i<190;i++){let xx=(i*67+17)%WORLD_W,yy=(i*41+65)%WORLD_H;flower(xx,yy,i%3===0?'#fff0a8':i%2?'#f7c4df':'#d9d0ff')}
+ garden(1120,220);well(2080,560);pond(350,980);garden(1880,210);well(760,760);pond(1510,980);
+ for(let i=0;i<360;i++){let xx=(i*67+17)%WORLD_W,yy=(i*41+65)%WORLD_H;flower(xx,yy,i%3===0?'#fff0a8':i%2?'#f7c4df':'#d9d0ff')}
+ // Piedras decorativas, troncos caídos, setas y pequeños macizos para dar profundidad al bosque.
+ for(let i=0;i<42;i++){let xx=(i*173+95)%WORLD_W,yy=(i*127+145)%WORLD_H;x.fillStyle='#526b4d';x.beginPath();x.ellipse(xx,yy,13,7,-.2,0,Math.PI*2);x.fill();x.fillStyle='#82936a';x.fillRect(xx-5,yy-5,7,3);if(i%3===0){x.fillStyle='#d78aa8';x.fillRect(xx+10,yy-8,5,8);x.fillStyle='#f4d8bd';x.fillRect(xx+11,yy-10,3,3)}}
+ // Cercas y pequeños jardines junto a las viviendas.
+ for(let i=0;i<7;i++){let fx=250+i*285,fy=130+(i%3)*370;x.fillStyle='#a97850';for(let k=0;k<5;k++)x.fillRect(fx+k*13,fy,4,28);x.fillRect(fx-3,fy+7,60,4);x.fillRect(fx-3,fy+19,60,4)}
  // Tiny birds, butterflies, fireflies and garden critters
  for(let i=0;i<44;i++){let xx=(i*137+Math.floor(frame*.18*(i%2?1:-1))+WORLD_W*2)%WORLD_W,yy=(i*83+Math.floor(Math.sin(frame*.025+i)*9)+WORLD_H)%WORLD_H;critter(xx,yy,i%3)}
  for(let i=0;i<18;i++){let bx=(i*149+Math.floor(frame*.55))%WORLD_W,by=(i*97+Math.floor(Math.sin(frame*.04+i)*13))%WORLD_H;x.fillStyle=i%2?'#ffe3a1':'#ffb9df';x.fillRect(bx-3,by,3,2);x.fillRect(bx+1,by-2,3,2);x.fillRect(bx+1,by+2,3,2)}
@@ -185,7 +189,13 @@ function initNeighbors(){
   {x:980,y:245,name:'Lía',variant:2,lines:['¡Hola! Soy Lía, vivo en la casita de techo azul.','Escuché ruidos más adelante. Seguí los puntitos brillantes y cuidá a Mantequilla.']},
   {x:1170,y:900,name:'Mateo',variant:3,lines:['¡Qué aventura tan bonita!','Por el camino de tierra vas a encontrar dos grupos de bichitos y luego a la jefa. ¡Ánimo!']},
   {x:1840,y:760,name:'Señora Elba',variant:4,lines:['¡Mimi! ¡Qué alegría verte!','La salida está pasando el claro. ¡Ya casi lo lográs!']},
-  {x:2180,y:1050,name:'Nico',variant:5,lines:['¡Hola! ¿Ese perrito se llama Mantequilla? ¡Qué nombre más lindo!','Vi mariposas luminosas cerca del sendero.']}
+  {x:2180,y:1050,name:'Nico',variant:5,lines:['¡Hola! ¿Ese perrito se llama Mantequilla? ¡Qué nombre más lindo!','Vi mariposas luminosas cerca del sendero.']},
+  {x:720,y:850,name:'Pablito',variant:1,lines:['¡Estoy buscando honguitos para mi sopa!','Pero los bichitos del sendero están un poco revoltosos.']},
+  {x:1450,y:250,name:'Marta',variant:4,lines:['Mi casita tiene flores en la ventana.','La Bruja Coqueta vive más allá del gran claro. ¡Tené cuidado!']},
+  {x:1950,y:440,name:'Tito',variant:3,lines:['¡Qué bonito perrito!','Si seguís las lucecitas vas a encontrar el camino correcto.']},
+  {x:360,y:1180,name:'Abuela Cata',variant:2,lines:['¡Mimi, mi niña! Llevate un poquito de ánimo.','¡No te rindás! Cada paso te acerca a quien querés rescatar.']},
+  {x:1600,y:1280,name:'Rafa',variant:5,lines:['Escuché un ruido raro cerca del bosque profundo.','Creo que la jefa está preparando algo.']},
+  {x:2060,y:1200,name:'Inés',variant:0,lines:['¡Hola! Qué alegría ver gente nueva por aquí.','El sendero luminoso te llevará hasta la salida.']}
  ];
 }
 function nearbyNPC(){let best=null,dist=62;for(const n of npcs){let d=Math.hypot(mimi.x-n.x,mimi.y-n.y);if(d<dist){best=n;dist=d}}return best;}
@@ -212,8 +222,8 @@ function setupZone(){
 }
 function spawnForestWave(stage){
  const center=[{x:700,y:410},{x:1435,y:620}][stage];
- const types=['slime','crab','mush','bat','ghost'];const count=stage===0?7:8;
- for(let i=0;i<count;i++){let angle=(Math.PI*2*i/count),rad=52+(i%3)*24;enemies.push({x:center.x+Math.cos(angle)*rad,y:center.y+Math.sin(angle)*rad,hp:3,max:3,type:types[(i+stage*2)%types.length],cool:0});}
+ const types=['slime','crab','mush','bat','ghost','wolf'];const count=6;
+ for(let i=0;i<count;i++){let angle=(Math.PI*2*i/count),rad=88+(i%2)*34;enemies.push({x:center.x+Math.cos(angle)*rad,y:center.y+Math.sin(angle)*rad,hp:3,max:3,type:types[(i+stage)%types.length],cool:0,attackGroup:i%3,lastShot:frame+(i%3)*12});}
  encounterActive=true;startDialog('Mantequilla',stage===0?['¡Guau! ¡Mimi, mirá! ¡Son los primeros bichitos!','¡Vamos a espantarlos con tus mariposas mágicas!']:['¡Muy bien, Mimi! ¡Los primeros bichitos ya no molestan!','¡Los puntitos nos llevan al segundo grupo!']);
 }
 function spawnForestBoss(){boss={x:2100,y:355,hp:14,max:14,cool:0};bossSpawned=true;startDialog('Narrador',['Al final del sendero aparece la Bruja Coqueta.','¡Es hora de enfrentar a la jefa del Bosque de los Recuerdos!']);}
@@ -242,20 +252,38 @@ function update(){
   if(questStage<2&&!encounterActive&&dGoal<68)spawnForestWave(questStage);
   else if(questStage===2&&!bossSpawned&&dGoal<72)spawnForestBoss();
  }
- // Enemigos con comportamiento: se acercan más rápido y lanzan ataques que Mimi puede esquivar.
- for(let e of enemies){
-  let dx=mimi.x-e.x,dy=mimi.y-e.y,d=Math.hypot(dx,dy)||1;
-  if(d>30){let speed=e.type==='bat'?.72:.55;let nx=e.x+dx/d*speed,ny=e.y+dy/d*speed;if(!blocked(nx,ny)){e.x=nx;e.y=ny}}
-  if(d<24&&frame%70===0&&frame>hurtUntil){hp=Math.max(1,hp-1);hurtUntil=frame+55;sfx('hit')}
-  if(d<330&&d>48&&frame-(e.lastShot||0)>(e.type==='bat'?105:145)){
-   let sp=e.type==='bat'?2.15:1.75;enemyShots.push({x:e.x,y:e.y-5,vx:dx/d*sp,vy:dy/d*sp,life:180,kind:e.type});e.lastShot=frame;
+ // Enemigos con personalidades distintas y separación para que no formen una sola pelota.
+ const enemySpeeds={slime:.38,crab:.52,mush:.31,bat:.88,ghost:.64,wolf:1.02};
+ for(let i=0;i<enemies.length;i++){
+  let e=enemies[i],dx=mimi.x-e.x,dy=mimi.y-e.y,d=Math.hypot(dx,dy)||1;
+  let speed=enemySpeeds[e.type]||.5;
+  // Cada criatura intenta rodear a Mimi desde un ángulo ligeramente distinto.
+  let orbit=(i%2===0?1:-1)*Math.min(.28,22/d);
+  let vx=(dx/d)*speed-(dy/d)*speed*orbit,vy=(dy/d)*speed+(dx/d)*speed*orbit;
+  if(d>34){let nx=e.x+vx,ny=e.y+vy;if(!blocked(nx,e.y))e.x=nx;if(!blocked(e.x,ny))e.y=ny;}
+  // Separación física entre enemigos: mantienen espacio y no se apilan.
+  for(let j=i+1;j<enemies.length;j++){
+   let o=enemies[j],sx=e.x-o.x,sy=e.y-o.y,sd=Math.hypot(sx,sy)||1;
+   if(sd<30){let push=(30-sd)*.09,px=sx/sd*push,py=sy/sd*push;
+    if(!blocked(e.x+px,e.y))e.x+=px;if(!blocked(e.x,e.y+py))e.y+=py;
+    if(!blocked(o.x-px,o.y))o.x-=px;if(!blocked(o.x,o.y-py))o.y-=py;
+   }
+  }
+  d=Math.hypot(mimi.x-e.x,mimi.y-e.y)||1;dx=mimi.x-e.x;dy=mimi.y-e.y;
+  if(d<24&&frame>hurtUntil&&frame%80===0){hp=Math.max(1,hp-1);hurtUntil=frame+65;sfx('hit')}
+  // Se turnan en tres parejas. Solo dos enemigos disparan por tanda; las tandas
+  // llegan seguidas, pero dejan una ventana para esquivar.
+  let phase=frame%60,group=Math.floor(phase/20);
+  if(e.attackGroup===group&&d<360&&d>52&&frame-(e.lastShot||0)>150){
+   let sp=(e.type==='bat'?2.5:e.type==='wolf'?2.25:e.type==='ghost'?1.95:1.65);
+   enemyShots.push({x:e.x,y:e.y-5,vx:dx/d*sp,vy:dy/d*sp,life:190,kind:e.type});e.lastShot=frame;sfx('attack');
   }
  }
  if(boss){
   let dx=mimi.x-boss.x,dy=mimi.y-boss.y,d=Math.hypot(dx,dy)||1;
   if(d>70){let nx=boss.x+dx/d*.43,ny=boss.y+dy/d*.43;if(!blocked(nx,ny)){boss.x=nx;boss.y=ny}}
   // La Bruja dispara abanicos mágicos en dirección a Mimi.
-  if(frame-(boss.lastShot||0)>105){let base=Math.atan2(dy,dx);for(let a of [-.28,0,.28])enemyShots.push({x:boss.x,y:boss.y-10,vx:Math.cos(base+a)*2.45,vy:Math.sin(base+a)*2.45,life:190,kind:'magic'});boss.lastShot=frame;sfx('attack')}
+  if(frame-(boss.lastShot||0)>125){let base=Math.atan2(dy,dx);for(let a of [-.42,-.2,0,.2,.42])enemyShots.push({x:boss.x,y:boss.y-10,vx:Math.cos(base+a)*2.15,vy:Math.sin(base+a)*2.15,life:190,kind:'magic'});boss.lastShot=frame;sfx('attack')}
   if(d<31&&frame>hurtUntil&&frame%60===0){hp=Math.max(1,hp-1);hurtUntil=frame+65;sfx('hit')}
  }
  for(let q of enemyShots){q.x+=q.vx;q.y+=q.vy;q.life--;if(Math.hypot(q.x-mimi.x,q.y-mimi.y)<13&&frame>hurtUntil){hp=Math.max(1,hp-1);hurtUntil=frame+65;q.life=0;sfx('hit')}}
@@ -305,7 +333,9 @@ function draw(){if(scene==='intro'||scene==='pause'){box(0,0,480,300,'#62b8ce');
  for(let q of enemyShots){x.fillStyle=q.kind==='magic'?'#ff76c7':'#a9e8ff';x.beginPath();x.arc(q.x,q.y, q.kind==='magic'?6:4,0,Math.PI*2);x.fill();x.fillStyle='rgba(255,255,255,.75)';x.fillRect(q.x-1,q.y-1,2,2)}
  sprite(dog.x,dog.y,'dog');sprite(mimi.x,mimi.y,'mimi');
  if(level===0){let near=nearbyNPC();document.getElementById('npcPrompt').style.display=(scene==='game'&&near&&!dialog)?'block':'none';}else document.getElementById('npcPrompt').style.display='none';
- if(door){box(WORLD_W-95,260,42,64,'#f4c6e5');box(WORLD_W-88,267,28,50,'#77528c');text('SALIDA',WORLD_W-104,338,'#fff',8)}
+ if(door){if(level===0){ // Entrada de cueva de piedra que anuncia el siguiente mundo.
+ x.fillStyle='#52604f';x.beginPath();x.moveTo(WORLD_W-150,330);x.lineTo(WORLD_W-150,280);x.quadraticCurveTo(WORLD_W-150,205,WORLD_W-105,205);x.quadraticCurveTo(WORLD_W-55,205,WORLD_W-55,280);x.lineTo(WORLD_W-55,330);x.closePath();x.fill();x.fillStyle='#293747';x.beginPath();x.moveTo(WORLD_W-137,330);x.lineTo(WORLD_W-137,282);x.quadraticCurveTo(WORLD_W-137,224,WORLD_W-105,224);x.quadraticCurveTo(WORLD_W-68,224,WORLD_W-68,282);x.lineTo(WORLD_W-68,330);x.closePath();x.fill();x.fillStyle='#9ad8df';for(let i=0;i<9;i++){let px=WORLD_W-132+(i*17)%65,py=250+(i*29)%65;x.fillRect(px,py,3,3)}x.fillStyle='#8b765c';for(let i=0;i<8;i++){x.fillRect(WORLD_W-153+i*13,330+(i%2)*4,11,5)}text('CUEVA DE LOS SECRETOS',WORLD_W-190,350,'#fff0c9',8);text('ENTRAR  →',WORLD_W-135,365,'#b9efff',8);
+ }else{box(WORLD_W-112,245,70,92,'#6b536f');box(WORLD_W-103,253,52,79,'#b68bc0');box(WORLD_W-95,261,36,71,'#332842');text('SALIDA',WORLD_W-104,350,'#fff',8)}}
  if(scene==='credits'){box(cameraX,cameraY,480,300,'#382444');text('FIN ♥',cameraX+210,cameraY+65,'#ffd8ed',25);sprite(cameraX+155,cameraY+155,'grandpa',1.5);sprite(cameraX+220,cameraY+155,'lu',1.5);sprite(cameraX+280,cameraY+155,'mimi',1.5);sprite(cameraX+320,cameraY+155,'boy',1.5);sprite(cameraX+365,cameraY+175,'dog',1.5);text('El amor siempre encuentra el camino.',cameraX+80,cameraY+245,'#fff0d8',12);}
 x.restore();
 }
