@@ -82,17 +82,19 @@
 }
 .rotateNotice{display:none;position:fixed;inset:0;z-index:20;background:#171323;align-items:center;justify-content:center;text-align:center;padding:28px;color:#ffe0ef;font-size:16px;line-height:1.6}
 .rotateNotice span{display:block;font-size:34px;margin-bottom:12px}
-</style></head><body><div class="rotateNotice"><div><span>↻ 📱</span>Girā tu teléfono de lado para jugar a <b>Rescate de Amor</b> en horizontal.</div></div><main id="app"><header><div><h1>RESCATE DE AMOR</h1><span>Una aventura para Mimi ♡</span></div><button id="start">☰ MENÚ</button></header><div id="screen"><canvas id="game" width="480" height="300"></canvas><div id="titleMenu"><div class="menuPanel" id="mainMenuPanel"><div class="menuTitle">RESCATE DE AMOR</div><div class="menuSub">Una aventura para Mimi ♡</div><button class="menuBtn" id="newGame">▶ INICIAR JUEGO</button><button class="menuBtn secondary" id="continueGame">CONTINUAR</button><button class="menuBtn secondary" id="openLevels">🗺 NIVELES</button><button class="menuBtn secondary" id="openCollectibles">🎁 COLECCIONABLES <span id="collectCount">0/12</span></button><button class="menuBtn secondary" id="musicToggle">♫ Música: ACTIVADA</button><div class="menuHint">Explora la aldea, conoce a sus vecinos y recibe pequeños recuerdos. El progreso se guarda automáticamente en este dispositivo.</div></div><div class="menuPanel" id="levelsPanel" style="display:none"><div class="menuTitle">SELECCIÓN DE NIVELES</div><div class="levelIntro">Elegí un mundo que ya hayas desbloqueado. Los demás se abrirán mientras avances en la aventura.</div><div class="levelList" id="levelList"></div><button class="menuBtn secondary" id="backLevels">← VOLVER AL MENÚ</button></div><div class="menuPanel" id="collectPanel" style="display:none"><div class="menuTitle">RECUERDOS DE MIMI</div><div class="collectIntro">Hay 12 recuerdos escondidos entre los cinco mundos. Hablá con los personajes para descubrir quién guarda cada regalo.</div><div class="collectProgress" id="collectProgress">0 de 12 recuerdos encontrados</div><div class="collectGrid" id="collectGrid"></div><button class="menuBtn secondary" id="backMenu">← VOLVER AL MENÚ</button></div></div><div class="npcPrompt" id="npcPrompt">♡ Acercate y toca HABLAR</div><div id="hud"><div><div id="world">Bosque de los Recuerdos</div><div class="hearts" id="hearts">♥♥♥♥♥</div></div><div class="hudright"><div id="zone">Zona 1 de 4</div><div id="inventory">🏺 0</div></div></div><div id="dialog"><div id="speaker"></div><div id="line"></div><div id="hint">Toca INTERACTUAR para continuar</div></div></div><div class="controls"><div class="joystick" id="joystick" aria-label="Joystick de movimiento"><div class="stick" id="stick"></div></div><div class="actions"><button class="ctl attack" id="attack">🦋<br>ATACAR</button><button class="ctl interact" id="interact">♡<br>HABLAR</button><button class="ctl heal" id="heal" title="Usar una vasija para recuperar corazones">✚<br>CURAR</button></div></div></div><div id="footer"><span>Muévete · dispara mariposas · explora</span><span>♫ Música retro y efectos · Hecho con cariño ♡</span></div></main>
+</style></head><body><div class="rotateNotice"><div><span>↻ 📱</span>Girā tu teléfono de lado para jugar a <b>Rescate de Amor</b> en horizontal.</div></div><main id="app"><header><div><h1>RESCATE DE AMOR</h1><span>Una aventura para Mimi ♡</span></div><button id="start">☰ MENÚ</button></header><div id="screen"><canvas id="game" width="480" height="300"></canvas><div id="titleMenu"><div class="menuPanel" id="mainMenuPanel"><div class="menuTitle">RESCATE DE AMOR</div><div class="menuSub">Una aventura para Mimi ♡</div><button class="menuBtn" id="newGame">▶ INICIAR JUEGO</button><button class="menuBtn secondary" id="continueGame">CONTINUAR</button><button class="menuBtn secondary" id="openLevels">🗺 NIVELES</button><button class="menuBtn secondary" id="openCollectibles">🎁 COLECCIONABLES <span id="collectCount">0/12</span></button><button class="menuBtn secondary" id="musicToggle">♫ Música: ACTIVADA</button><div class="menuHint">Explora la aldea, conoce a sus vecinos y recibe pequeños recuerdos. El progreso se guarda automáticamente en este dispositivo.</div></div><div class="menuPanel" id="levelsPanel" style="display:none"><div class="menuTitle">SELECCIÓN DE NIVELES</div><div class="levelIntro">MODO DE PRUEBA: los cinco mundos están disponibles para revisarlos sin completar los anteriores.</div><div class="levelList" id="levelList"></div><button class="menuBtn secondary" id="backLevels">← VOLVER AL MENÚ</button></div><div class="menuPanel" id="collectPanel" style="display:none"><div class="menuTitle">RECUERDOS DE MIMI</div><div class="collectIntro">Hay 12 recuerdos escondidos entre los cinco mundos. Hablá con los personajes para descubrir quién guarda cada regalo.</div><div class="collectProgress" id="collectProgress">0 de 12 recuerdos encontrados</div><div class="collectGrid" id="collectGrid"></div><button class="menuBtn secondary" id="backMenu">← VOLVER AL MENÚ</button></div></div><div class="npcPrompt" id="npcPrompt">♡ Acercate y toca HABLAR</div><div id="hud"><div><div id="world">Bosque de los Recuerdos</div><div class="hearts" id="hearts">♥♥♥♥♥</div></div><div class="hudright"><div id="zone">Zona 1 de 4</div><div id="inventory">🏺 0</div></div></div><div id="dialog"><div id="speaker"></div><div id="line"></div><div id="hint">Toca INTERACTUAR para continuar</div></div></div><div class="controls"><div class="joystick" id="joystick" aria-label="Joystick de movimiento"><div class="stick" id="stick"></div></div><div class="actions"><button class="ctl attack" id="attack">🦋<br>ATACAR</button><button class="ctl interact" id="interact">♡<br>HABLAR</button><button class="ctl heal" id="heal" title="Usar una vasija para recuperar corazones">✚<br>CURAR</button></div></div></div><div id="footer"><span>Muévete · dispara mariposas · explora</span><span>♫ Música retro y efectos · Hecho con cariño ♡</span></div></main>
 <script>
 (()=>{
 document.addEventListener('selectstart',e=>e.preventDefault());
 const c=document.getElementById('game');c.width=960;c.height=600;const x=c.getContext('2d');x.scale(2,2);x.imageSmoothingEnabled=true;
-const worlds=[['Bosque de los Recuerdos',['Sendero de las flores','Claro de los bichitos','Jardín escondido','Guarida de la Bruja Coqueta']],['Cueva de los Secretos',['Entrada y casita','Galería de los colosos','Santuario de la Reina','Salida de la cueva']],['Reino de las Nubes',['Islas flotantes','Pradera del cielo','Campo de flores de Lu','Nido del Hada Traviesa']],['La Pesadilla de Mimi',['Bosque de los relojes','Laberinto de sombras','Camino al despertar','Torre del sueño']],['Castillo del Amor',['Jardín de guardianes','Pasillos del castillo','Prisión del corazón','Salón de la Reina']]];
-let level=0,zone=0,unlockedLevels=1,hp=5,pots=0,dialog=null,dialogIndex=0,scene='intro',enemies=[],shots=[],enemyShots=[],impactBursts=[],frame=0,keys={},lastDir='down',boss=null,worldTick=0,door=false,ending=false;
+const worlds=[['Bosque de los Recuerdos',['Sendero de las flores','Claro de los bichitos','Jardín escondido','Guarida de la Bruja Coqueta']],['Cueva de los Secretos',['Entrada y casita','Galería de los colosos','Santuario de la Reina','Salida de la cueva']],['Reino de las Nubes',['Casa de Lu','Pradera Celeste','Círculo de Tormenta','Puerta del Arcoíris']],['La Pesadilla de Mimi',['Bosque de los relojes','Laberinto de sombras','Camino al despertar','Torre del sueño']],['Castillo del Amor',['Jardín de guardianes','Pasillos del castillo','Prisión del corazón','Salón de la Reina']]];
+const TEST_ALL_LEVELS_UNLOCKED=true;
+let level=0,zone=0,unlockedLevels=TEST_ALL_LEVELS_UNLOCKED?5:1,hp=5,pots=0,dialog=null,dialogIndex=0,scene='intro',enemies=[],shots=[],enemyShots=[],impactBursts=[],frame=0,keys={},lastDir='down',boss=null,worldTick=0,door=false,ending=false;
 let lastAttackFrame=-999, hurtUntil=0;
 let questStage=0,encounterActive=false,bossSpawned=false,npcs=[],lastSaveFrame=0,forestFlags={},collectibles={},interior=false;
 let caveQuestStage=0,bossName='BRUJA COQUETA',caveFlags={};
 let caveAmbushKills=0,caveAmbushSpawned=0,caveTrialStage=0,caveTrialKills=0,caveHeavyKills=0,caveHeavyNextVolley=0;
+let cloudQuestStage=0,cloudMeadowStage=0,cloudMeadowKills=0,cloudBossStage=0,cloudBossIntroUntil=0,cloudBossKills=0;
 const SAVE_KEY='rescateAmorSave_v2';
 let mimi={x:240,y:190,face:'down',moving:false},dog={x:215,y:204},boy={x:275,y:190},villains=[{x:365,y:145},{x:405,y:175}],cutTick=0;
 const palettes=[['#6eaa72','#b9d88a','#f3c6a0'],['#7566a7','#b4a2e2','#8dd7e7'],['#80b8d8','#d6eaff','#f5b8d9'],['#4d416d','#8870a5','#c0a4d8'],['#9d6b91','#e8a8c7','#e8c7a0']];
@@ -123,6 +125,24 @@ const CAVE_HOUSE_ROUTE=[[95,356],[235,356],[390,365],[520,382],[620,415],[650,46
 const CAVE_EXIT_ROUTE=[[900,398],[1080,382],[1260,405],[1470,386],[1690,410],[1900,385],[2100,405],[2295,392]];
 const CAVE_COLOSSUS_ROUTE=[[105,392],[250,370],[500,450],[760,630],[980,710],[1190,625],[1370,690],[1475,805],[1580,930]];
 const CAVE_TRIAL_ROUTE=[[1580,930],[1740,905],[1885,825],[2025,710],[2155,520],[2295,392]];
+// Reino de las Nubes: pueblo, pradera y círculo de tormenta.
+const CLOUD_HOUSE_DOOR={x:910,y:505};
+const CLOUD_HOUSE_ROUTE=[[90,390],[235,390],[390,412],[555,430],[710,458],[742,520],[810,555],[910,555],[910,505]];
+const CLOUD_EXIT_VILLAGE={x:2290,y:480};
+const CLOUD_MEADOW_TARGET={x:1320,y:700};
+const CLOUD_MEADOW_GATE={x:2290,y:700};
+const CLOUD_STORM_CENTER={x:1450,y:700};
+const CLOUD_STORM_GATE={x:2290,y:700};
+const CLOUD_LU_ROUTE=[[910,555],[910,510],[910,470],[920,408]];
+const CLOUD_EXIT_ROUTE=[[910,500],[1080,480],[1310,470],[1540,510],[1800,470],[2050,480],[2290,480]];
+const CLOUD_MEADOW_ROUTE=[[90,700],[300,685],[540,730],[760,680],[980,720],[1160,700],[1320,700]];
+const CLOUD_ARENA_ROUTE=[[90,700],[330,680],[580,720],[820,680],[1070,720],[1260,700],[1450,700]];
+const CLOUD_ARENA_EXIT_ROUTE=[[1450,700],[1670,680],[1880,720],[2100,690],[2290,700]];
+const CLOUD_SOLIDS={
+ 0:[{x:760,y:300,w:126,h:160},{x:934,y:300,w:130,h:160},{x:875,y:270,w:55,h:118},{x:340,y:180,w:70,h:46},{x:1335,y:230,w:76,h:52},{x:1640,y:860,w:62,h:52},{x:570,y:830,w:60,h:44},{x:1760,y:215,w:88,h:62},{x:1825,y:1018,w:82,h:58}],
+ 1:[{x:390,y:230,w:75,h:55},{x:730,y:970,w:90,h:55},{x:1010,y:300,w:70,h:54},{x:1540,y:240,w:82,h:64},{x:1850,y:930,w:84,h:58},{x:2040,y:340,w:60,h:50},{x:610,y:550,w:54,h:44},{x:1720,y:570,w:72,h:50},{x:315,y:500,w:100,h:70},{x:790,y:330,w:65,h:65},{x:1005,y:920,w:60,h:60},{x:1170,y:430,w:140,h:70},{x:1495,y:900,w:130,h:92},{x:1638,y:955,w:30,h:38},{x:1958,y:400,w:195,h:100},{x:540,y:875,w:210,h:45},{x:145,y:825,w:155,h:100},{x:425,y:455,w:72,h:55},{x:485,y:920,w:72,h:42},{x:730,y:505,w:66,h:72},{x:865,y:1100,w:58,h:56},{x:150,y:545,w:15,h:65},{x:245,y:545,w:15,h:65},{x:170,y:585,w:72,h:22}],
+ 2:[{x:930,y:300,w:60,h:120},{x:1860,y:300,w:60,h:120},{x:930,y:980,w:60,h:120},{x:1860,y:980,w:60,h:120},{x:1160,y:480,w:72,h:58},{x:1680,y:480,w:72,h:58},{x:1160,y:860,w:72,h:58},{x:1680,y:860,w:72,h:58},{x:700,y:490,w:72,h:50},{x:2160,y:490,w:72,h:50},{x:740,y:865,w:64,h:48},{x:2128,y:885,w:72,h:50},{x:1112,y:340,w:16,h:90},{x:1772,y:340,w:16,h:90},{x:1112,y:960,w:16,h:90},{x:1772,y:960,w:16,h:90}]
+};
 const CAVE_INTERACTIVE_FEATURES=[
  {id:'caveMural',zone:0,x:470,y:845,prompt:'⌕ LEER EL MURAL',name:'Mural de los mineros',lines:['El mural muestra a varias familias que vivían en estas galerías hace muchos años.','Una inscripción dice: «La luz se encuentra siguiendo los pasos de quienes nos cuidan».']},
  {id:'mineMap',zone:1,x:658,y:325,prompt:'⌕ REVISAR EL MAPA',name:'Mapa de la Mina Hundida',lines:['El mapa muestra tres ramales: el campamento, el puente de madera y la arena de los guardianes.','Mimi reconoce que la ruta central conduce a la cámara de la Reina Vampira.']},
@@ -233,6 +253,7 @@ function musicTick(){
 }
 function sfx(kind){if(!audioCtx)return;
  if(kind==='step'){tone(150,.04,'triangle',.012);setTimeout(()=>tone(92,.035,'triangle',.008),24);return;}
+ if(kind==='waterStep'){try{const len=Math.floor(audioCtx.sampleRate*.26),buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<len;i++){const t=i/len,env=Math.sin(Math.PI*t)*Math.pow(1-t,.55);data[i]=(Math.random()*2-1)*env;}const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();src.buffer=buf;filter.type='lowpass';filter.frequency.setValueAtTime(1250,audioCtx.currentTime);filter.frequency.exponentialRampToValueAtTime(360,audioCtx.currentTime+.26);filter.Q.value=.55;gain.gain.setValueAtTime(.026,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.26);src.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);src.start();}catch(e){}tone(205,.09,'sine',.005);return;}
  if(kind==='splash'){try{const len=Math.floor(audioCtx.sampleRate*.16),buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*(1-i/len);const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();src.buffer=buf;filter.type='highpass';filter.frequency.value=850;gain.gain.setValueAtTime(.032,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.16);src.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);src.start();}catch(e){}tone(420,.06,'sine',.018);setTimeout(()=>tone(260,.08,'triangle',.018),35);return;}
  if(kind==='death'){tone(392,.18,'triangle',.035);setTimeout(()=>tone(294,.22,'triangle',.03),130);setTimeout(()=>tone(196,.34,'triangle',.026),280);return;}
  if(kind==='respawn'){tone(523,.12,'sine',.025);setTimeout(()=>tone(659,.14,'sine',.025),90);setTimeout(()=>tone(784,.2,'sine',.022),180);return;}
@@ -248,7 +269,7 @@ function sprite(px,py,type,scale=1){
  if(type==='mimi'||type==='boy'||type==='lu'||type==='grandpa'||type==='villain'||type==='neighbor'){
   // Chibi RPG sprites: silhouette, layered clothes, face, hair and small accessories.
   const skin=type==='grandpa'?'#d9a27f':'#f0bd9b';
-  const shirt=type==='mimi'?'#f08fbd':type==='boy'?'#557eae':type==='lu'?'#9b83d5':type==='grandpa'?'#66899a':type==='neighbor'?(['#c56f72','#598f78','#d5a34f','#6b80b0','#a66f9c','#6e9ca6'][arguments[4]%6]):'#9b4e91';
+  const shirt=type==='mimi'?'#f08fbd':type==='boy'?'#557eae':type==='lu'?'#d88db8':type==='grandpa'?'#66899a':type==='neighbor'?(['#c56f72','#598f78','#d5a34f','#6b80b0','#a66f9c','#6e9ca6'][arguments[4]%6]):'#9b4e91';
   // Animated walk cycle: alternating legs and a gentle body bob.
   const isMoving = type==='mimi' ? !!mimi.moving : (type==='dog' ? true : (type==='neighbor'||type==='villain'||type==='boy'||type==='lu'||type==='grandpa') && (Math.floor(frame/18)%2===0));
   const step = isMoving ? Math.floor(frame/6)%2 : 0;
@@ -262,7 +283,7 @@ function sprite(px,py,type,scale=1){
   r(-12,1,5,12,skin);r(7,1,5,12,skin);
   // torso with outline and clothing panels
   r(-10,-1,20,16,outline);r(-8,0,16,13,shirt);r(-6,1,4,11,'rgba(255,255,255,.18)');r(3,2,4,9,'rgba(70,35,60,.16)');
-  if(type==='mimi'){r(-3,2,6,5,'#fff0df');r(-2,3,4,3,'#f6c9df');r(-11,4,4,5,'#f7d2e5');r(7,4,4,5,'#f7d2e5');}
+  if(type==='mimi'){r(-3,2,6,5,'#fff0df');r(-2,3,4,3,'#f6c9df');r(-11,4,4,5,'#f7d2e5');r(7,4,4,5,'#f7d2e5');}else if(type==='lu'){r(-8,1,16,3,'#f7d9eb');r(-5,5,10,5,'#fff0f5');r(-4,11,8,2,'#f5d18f');}
   if(type==='boy'){r(-3,2,6,5,'#e8d8c7');r(-2,3,4,3,'#b7cde5');}
   if(type==='grandpa'){r(-4,1,8,12,'#d8d2c2');r(-3,3,6,2,'#8a5d50');}
   // neck and ears
@@ -277,8 +298,8 @@ function sprite(px,py,type,scale=1){
   }else if(type==='boy'){
    r(-11,-22,22,8,'#392b3e');r(-9,-26,17,7,'#523b50');r(-7,-23,5,4,'#74506a');r(3,-24,5,4,'#74506a');
   }else if(type==='lu'){
-   // Lu's distinctive fully shaved head
-   r(-10,-21,20,4,'#dca98f');r(-8,-23,16,3,'#f3c8ad');
+   // Lu's distinctive fully shaved head, with a tiny flower pin (no hair).
+   r(-10,-21,20,4,'#dca98f');r(-8,-23,16,3,'#f3c8ad');r(-14,-22,4,3,'#f5a9cc');r(-13,-25,3,3,'#fff0b3');r(-17,-22,3,3,'#e98bb9');
   }else if(type==='grandpa'){
    r(-11,-22,22,8,'#d7d5cb');r(-9,-25,18,5,'#f1eee2');r(-12,-15,4,7,'#c8c7c0');r(8,-15,4,7,'#c8c7c0');
   }else if(type==='neighbor'){
@@ -290,6 +311,34 @@ function sprite(px,py,type,scale=1){
   r(-8,20,7,2,'#b88a70');r(2,20,7,2,'#b88a70');
  }else if(type==='dog'){
   r(-10,-5,20,16,outline);r(-9,-6,18,15,'#efc75f');r(-12,-9,7,12,'#80503a');r(5,-9,7,12,'#80503a');r(-7,-10,14,6,'#f6d77b');r(-5,-1,2,2,'#34223b');r(4,-1,2,2,'#34223b');r(-2,4,5,3,'#a76649');r(-7,9,5,5,'#e5b64e');r(3,9,5,5,'#e5b64e');r(9,7,5,4,'#efc75f');r(11,5,3,3,'#f6d77b');
+ }else if(type==='cloudmite'){
+  const puff=Math.sin(frame*.09)*1.2;r(-14,-3,28,17,outline);r(-12,-5,24,16,'#929eaf');r(-9,-11,18,12,'#bfcbd8');r(-4,-14,9,7,'#e7edf2');r(-6,-1,4,5,'#34445e');r(4,-1,4,5,'#34445e');r(-3,6,7,2,'#657187');r(-18,5+puff,5,3,'#dbe4ed');
+ }else if(type==='stormwisp'){
+  const sparks=Math.sin(frame*.18)*2;r(-12,-4,24,18,outline);r(-10,-7,20,16,'#778aa9');r(-6,-12,13,8,'#a6b8d1');r(-4,-1,3,4,'#fff0a8');r(4,-1,3,4,'#fff0a8');r(-3,7,7,2,'#4c5d7c');r(10,-12+sparks,4,8,'#f7e9a6');
+ }else if(type==='cloudswift'||type==='stormbrute'||type==='cloudseer'){
+  const bob=Math.sin(frame*.08+(type==='cloudseer'?1.2:0))*1.8;x.translate(0,bob);
+  if(type==='cloudswift'){
+   // Nimbo Veloz: cuerpo aerodinámico de nubes pequeñas y estela de viento.
+   x.strokeStyle='rgba(235,247,255,.8)';x.lineWidth=3;x.beginPath();x.moveTo(-30,8);x.quadraticCurveTo(-43,0,-36,-10);x.moveTo(25,10);x.quadraticCurveTo(43,1,38,-12);x.stroke();
+   cloudBlob(0,0,25,17,'#8ea6c4','rgba(62,82,116,.55)');cloudBlob(-12,-9,13,12,'#dce8f2');cloudBlob(10,-11,15,12,'#c6d6e7');
+   r(-13,-2,7,8,'#fff2b0');r(7,-2,7,8,'#fff2b0');r(-4,8,9,3,'#526583');
+   x.fillStyle='#f5dca0';x.beginPath();x.moveTo(-22,1);x.lineTo(-34,8);x.lineTo(-21,10);x.closePath();x.fill();
+  }
+  else if(type==='stormbrute'){
+   // Trueno Pesado: masa tormentosa, brazos de nube oscura y placas minerales.
+   cloudBlob(0,0,34,25,'#657b9d','rgba(43,58,88,.9)');cloudBlob(-24,-8,18,19,'#7188a9');cloudBlob(24,-8,18,19,'#7188a9');cloudBlob(0,-20,24,15,'#a7bad0');
+   r(-35,-1,13,24,'#526886');r(22,-1,13,24,'#526886');r(-30,18,18,8,'#4c5f7d');r(12,18,18,8,'#4c5f7d');
+   r(-15,-5,8,8,'#fff0a8');r(8,-5,8,8,'#fff0a8');r(-5,8,12,4,'#384c6c');
+   x.strokeStyle='#f2e7a9';x.lineWidth=2;x.beginPath();x.moveTo(2,-17);x.lineTo(-5,-6);x.lineTo(3,0);x.lineTo(-4,12);x.stroke();
+   x.fillStyle='#c8e6ef';x.beginPath();x.moveTo(-23,-22);x.lineTo(-16,-33);x.lineTo(-9,-20);x.closePath();x.fill();
+  }
+  else{
+   // Vigía del Rayo: nube elevada con capucha, ribetes violetas y foco mágico.
+   cloudBlob(0,0,27,20,'#788eb0','rgba(54,66,103,.85)');cloudBlob(0,-17,24,18,'#cbd9e8');cloudBlob(-15,-8,13,15,'#9fb4cf');cloudBlob(15,-8,13,15,'#9fb4cf');
+   r(-13,-3,7,7,'#fff0bd');r(7,-3,7,7,'#fff0bd');r(-5,8,11,3,'#455a79');
+   x.strokeStyle='#e6c9fb';x.lineWidth=3;x.beginPath();x.arc(0,-1,34,Math.PI*1.08,Math.PI*1.92);x.stroke();
+   x.strokeStyle='#f4e6b2';x.lineWidth=3;x.beginPath();x.moveTo(31,-22);x.lineTo(38,-4);x.lineTo(29,3);x.stroke();x.fillStyle='#fff0bf';x.beginPath();x.arc(30,-25,6,0,Math.PI*2);x.fill();
+  }
  }else if(type==='slime'){
   r(-11,-5,22,17,outline);r(-9,-7,18,16,'#75c98d');r(-6,-10,12,5,'#8bdda0');r(-6,-1,2,3,'#29443b');r(4,-1,2,3,'#29443b');r(-2,5,5,2,'#3d7654');r(-7,-6,3,2,'#c4f2bd');
  }else if(type==='crab'){
@@ -974,9 +1023,10 @@ function drawCaveWorld(){
   }
  });
  // Pequeños charcos, hongos luminosos y una vagoneta minera decorativa.
- for(const [px,py] of [[330,690],[1700,760],[2160,900]]){
-  x.fillStyle='rgba(72,154,174,.27)';x.beginPath();x.ellipse(px,py,45,15,0,0,Math.PI*2);x.fill();
-  x.strokeStyle='rgba(165,229,232,.34)';x.lineWidth=1;x.beginPath();x.ellipse(px,py,31,8,0,0,Math.PI*2);x.stroke();
+ for(const [px,py,rx,ry,isWater] of [[330,690,45,15,false],[1700,760,46,16,true],[2160,900,46,16,true]]){
+  x.fillStyle='rgba(7,16,25,.34)';x.beginPath();x.ellipse(px,py+4,rx+7,ry+5,0,0,Math.PI*2);x.fill();
+  if(isWater){x.fillStyle='#24566a';x.beginPath();x.ellipse(px,py,rx,ry,0,0,Math.PI*2);x.fill();x.fillStyle='#2d8194';x.beginPath();x.ellipse(px-2,py-2,rx-5,ry-5,0,0,Math.PI*2);x.fill();x.fillStyle='rgba(182,238,235,.58)';x.beginPath();x.ellipse(px-10,py-6,21,3,-.10,0,Math.PI*2);x.fill();x.strokeStyle='rgba(209,249,243,.44)';x.lineWidth=1.3;x.beginPath();x.ellipse(px+9,py+3,18,5,0,0,Math.PI*2);x.stroke();for(let k=0;k<4;k++){const qx=px-20+k*13;x.fillStyle='rgba(233,255,248,.82)';x.fillRect(qx,py-3-Math.sin(frame*.08+k)*2,3,2);}}
+  else{x.fillStyle='rgba(72,154,174,.22)';x.beginPath();x.ellipse(px,py,rx,ry,0,0,Math.PI*2);x.fill();x.strokeStyle='rgba(165,229,232,.34)';x.lineWidth=1;x.beginPath();x.ellipse(px,py,31,8,0,0,Math.PI*2);x.stroke();}
  }
  for(let i=0;i<17;i++){
   const px=(i*149+180)%WORLD_W,py=180+(i*97)%950;
@@ -1234,57 +1284,299 @@ function drawCaveGate(cx,cy,label){
  x.fillStyle='#4b4140';x.fillRect(cx-88,cy+48,176,22);x.fillStyle='#a78a6c';x.fillRect(cx-83,cy+50,166,14);text(label,cx-50,cy+64,'#fff0c8',8);
 }
 
+function drawGuideArrowAbovePlayer(target,label,mode='normal'){
+ if(!target)return;
+ let dx=target.x-mimi.x,dy=target.y-mimi.y;
+ // Una sola flecha flotante sobre Mimi: no se dibujan rastros, puntos ni flechas sobre el suelo.
+ const angle=Math.atan2(dy,dx),pulse=1+Math.sin(frame*.16)*.08;
+ x.save();x.translate(mimi.x,mimi.y-39);x.rotate(angle);
+ x.fillStyle='rgba(255,233,166,.24)';x.beginPath();x.arc(0,0,19*pulse,0,Math.PI*2);x.fill();
+ x.fillStyle=mode==='cloud'?'#fff7d1':'#ffe29a';x.strokeStyle='rgba(63,48,64,.72)';x.lineWidth=1.5;
+ x.beginPath();x.moveTo(17,0);x.lineTo(-9,-10);x.lineTo(-4,0);x.lineTo(-9,10);x.closePath();x.fill();x.stroke();x.restore();
+ if(label){x.save();x.font='bold 8px monospace';const w=x.measureText(label).width+12;x.fillStyle='rgba(28,24,43,.82)';x.fillRect(mimi.x-w/2,mimi.y-66,w,13);x.strokeStyle='rgba(255,238,193,.45)';x.strokeRect(mimi.x-w/2+.5,mimi.y-65.5,w-1,12);text(label,mimi.x-w/2+6,mimi.y-57,'#fff4d6',8);x.restore();}
+}
+function routeAim(route,target,lookAhead=115){
+ if(!route||route.length<2)return target;
+ const segs=[];let total=0;
+ for(let i=0;i<route.length-1;i++){const a=route[i],b=route[i+1],len=Math.hypot(b[0]-a[0],b[1]-a[1]);segs.push({a,b,len,start:total});total+=len;}
+ let best={distance:Infinity,along:0};
+ for(const seg of segs){const vx=seg.b[0]-seg.a[0],vy=seg.b[1]-seg.a[1],l2=vx*vx+vy*vy||1,t=Math.max(0,Math.min(1,((mimi.x-seg.a[0])*vx+(mimi.y-seg.a[1])*vy)/l2)),px=seg.a[0]+vx*t,py=seg.a[1]+vy*t,d=Math.hypot(mimi.x-px,mimi.y-py);if(d<best.distance)best={distance:d,along:seg.start+seg.len*t};}
+ let d=Math.max(0,Math.min(total,best.along+(best.distance>125?0:lookAhead)));
+ const seg=segs.find(q=>d<=q.start+q.len)||segs[segs.length-1],t=seg.len?Math.max(0,Math.min(1,(d-seg.start)/seg.len)):1;
+ if(best.distance>125){const nearest=segs.reduce((acc,q)=>{const vx=q.b[0]-q.a[0],vy=q.b[1]-q.a[1],l2=vx*vx+vy*vy||1,k=Math.max(0,Math.min(1,((mimi.x-q.a[0])*vx+(mimi.y-q.a[1])*vy)/l2)),px=q.a[0]+vx*k,py=q.a[1]+vy*k,dist=Math.hypot(mimi.x-px,mimi.y-py);return dist<acc.dist?{dist,x:px,y:py}:acc;},{dist:Infinity,x:route[0][0],y:route[0][1]});return{x:nearest.x,y:nearest.y};}
+ return{x:seg.a[0]+(seg.b[0]-seg.a[0])*t,y:seg.a[1]+(seg.b[1]-seg.a[1])*t};
+}
 function drawCaveGuide(){
- const arrow=(px,py,angle,label)=>{
-  const pulse=1+Math.sin(frame*.14)*.1;x.save();x.translate(px,py);x.rotate(angle);
-  x.fillStyle='rgba(255,223,145,.22)';x.beginPath();x.arc(0,0,16*pulse,0,Math.PI*2);x.fill();
-  x.fillStyle='#ffe29a';x.beginPath();x.moveTo(13,0);x.lineTo(-8,-9);x.lineTo(-4,0);x.lineTo(-8,9);x.closePath();x.fill();x.restore();
-  if(label)text(label,Math.max(8,Math.min(410,px-53)),Math.max(13,Math.min(286,py+24)),'#fff2cf',7);
- };
- const routed=(route,target,label)=>{
-  const segs=[];let total=0;
-  for(let i=0;i<route.length-1;i++){let a=route[i],b=route[i+1],len=Math.hypot(b[0]-a[0],b[1]-a[1]);segs.push({a,b,len,start:total});total+=len;}
-  const pointAt=dist=>{dist=Math.max(0,Math.min(total,dist));let seg=segs.find(q=>dist<=q.start+q.len)||segs[segs.length-1],t=seg.len?Math.max(0,Math.min(1,(dist-seg.start)/seg.len)):0;return{x:seg.a[0]+(seg.b[0]-seg.a[0])*t,y:seg.a[1]+(seg.b[1]-seg.a[1])*t,angle:Math.atan2(seg.b[1]-seg.a[1],seg.b[0]-seg.a[0])};};
-  x.save();x.lineCap='round';x.lineJoin='round';
-  x.setLineDash([3,12]);x.strokeStyle='rgba(255,226,154,.36)';x.lineWidth=2;x.beginPath();x.moveTo(route[0][0],route[0][1]);for(let i=1;i<route.length;i++)x.lineTo(route[i][0],route[i][1]);x.stroke();x.setLineDash([]);
-  for(let d=0;d<=total;d+=22){let p=pointAt(d);x.fillStyle=(Math.floor(d/22)%2)?'rgba(255,239,180,.95)':'rgba(141,231,232,.92)';x.beginPath();x.arc(p.x,p.y,2.1+Math.sin(frame*.12+d*.03)*.45,0,Math.PI*2);x.fill();}
-  for(let d=100;d<total-35;d+=170){let p=pointAt(d);arrow(p.x,p.y,p.angle,null);}
-  let pulse=11+Math.sin(frame*.13)*2;x.strokeStyle='#ffe5a0';x.lineWidth=2;x.beginPath();x.arc(target.x,target.y-18,pulse+5,0,Math.PI*2);x.stroke();
-  text(label,Math.max(8,Math.min(WORLD_W-180,target.x-55)),target.y-(interior?12:39),'#fff2d1',8);
-  let best={distance:Infinity,along:0,point:pointAt(0)};
-  for(const seg of segs){let vx=seg.b[0]-seg.a[0],vy=seg.b[1]-seg.a[1],l2=vx*vx+vy*vy||1,t=Math.max(0,Math.min(1,((mimi.x-seg.a[0])*vx+(mimi.y-seg.a[1])*vy)/l2)),px=seg.a[0]+vx*t,py=seg.a[1]+vy*t,d=Math.hypot(mimi.x-px,mimi.y-py);if(d<best.distance)best={distance:d,along:seg.start+seg.len*t,point:{x:px,y:py}};}
-  const aim=best.distance>48?best.point:pointAt(Math.min(total,best.along+78));
-  if(Math.hypot(aim.x-mimi.x,aim.y-mimi.y)>22)arrow(mimi.x,mimi.y-34,Math.atan2(aim.y-mimi.y,aim.x-mimi.x),best.distance>48?'REGRESÁ A LAS LUCES':'SEGUÍ EL SENDERO');
-  const sx=target.x-cameraX,sy=target.y-cameraY;
-  if(sx<24||sx>456||sy<24||sy>276){const dx=target.x-mimi.x,dy=target.y-mimi.y,sc=Math.min(dx===0?Infinity:(dx>0?(cameraX+456-mimi.x)/dx:(cameraX+24-mimi.x)/dx),dy===0?Infinity:(dy>0?(cameraY+276-mimi.y)/dy:(cameraY+24-mimi.y)/dy));if(Number.isFinite(sc)&&sc>=0){let px=mimi.x+dx*sc,py=mimi.y+dy*sc;arrow(px,py,Math.atan2(dy,dx),label);}}
-  x.restore();
- };
- if(interior){
-  const route=collectibles.keychain?[[1070,286],[1022,310],[1022,380],[1022,460],[1022,525],[900,550]]:[[900,420],[1022,420],[1022,380],[1022,330],[1022,300],[1070,286]];
-  const target=collectibles.keychain?{x:900,y:550}:{x:1070,y:286};
-  routed(route,target,collectibles.keychain?'PUERTA DE SALIDA':'ABUELITO · MESA DE BILLAR');return;
- }
- if(zone===0&&caveQuestStage===0){routed(CAVE_HOUSE_ROUTE,CAVE_HOUSE_DOOR,'CASA DEL ABUELITO');return;}
- if(zone===0&&caveQuestStage===3&&enemies.length){
-  const e=enemies.reduce((a,b)=>Math.hypot(a.x-mimi.x,a.y-mimi.y)<Math.hypot(b.x-mimi.x,b.y-mimi.y)?a:b);
-  arrow(mimi.x,mimi.y-34,Math.atan2(e.y-mimi.y,e.x-mimi.x),`CRIATURAS ${caveAmbushKills}/10`);return;
- }
- if(zone===0&&caveQuestStage===4){routed(CAVE_EXIT_ROUTE,CAVE_EXIT_TARGET,'PUERTA A LA GALERÍA');return;}
- if(zone===1&&caveTrialStage===1&&enemies.length){
-  const e=enemies.reduce((a,b)=>Math.hypot(a.x-mimi.x,a.y-mimi.y)<Math.hypot(b.x-mimi.x,b.y-mimi.y)?a:b);
-  arrow(mimi.x,mimi.y-34,Math.atan2(e.y-mimi.y,e.x-mimi.x),`CRIATURAS ${caveTrialKills}/5`);return;
- }
- if(zone===1&&caveTrialStage===2){routed(CAVE_COLOSSUS_ROUTE,CAVE_COLOSSUS_TARGET,'ARENA DE LOS TRES COLOSOS');return;}
- if(zone===1&&caveTrialStage===3&&enemies.length){
-  const e=enemies.reduce((a,b)=>Math.hypot(a.x-mimi.x,a.y-mimi.y)<Math.hypot(b.x-mimi.x,b.y-mimi.y)?a:b);
-  arrow(mimi.x,mimi.y-34,Math.atan2(e.y-mimi.y,e.x-mimi.x),`COLOSOS ${caveHeavyKills}/3 · 5 GOLPES`);return;
- }
- if(zone===1&&caveTrialStage===4){routed(CAVE_TRIAL_ROUTE,CAVE_EXIT_TARGET,'CÁMARA DE LA REINA');return;}
- if(zone===2&&boss){arrow(mimi.x,mimi.y-34,Math.atan2(boss.y-mimi.y,boss.x-mimi.x),'REINA VAMPIRA');return;}
- if(zone===2&&caveTrialStage===5){routed(CAVE_EXIT_ROUTE,CAVE_EXIT_TARGET,'SALIDA');return;}
+ let target=null,label='';
+ if(interior){target=collectibles.keychain?{x:900,y:550}:{x:1070,y:286};label=collectibles.keychain?'PUERTA DE SALIDA':'ABUELITO · MESA DE BILLAR';}
+ else if(zone===0&&caveQuestStage===0){target=routeAim(CAVE_HOUSE_ROUTE,CAVE_HOUSE_DOOR,105);label='CASA DEL ABUELITO';}
+ else if(zone===0&&caveQuestStage===3&&enemies.length){const e=enemies.reduce((a,b)=>Math.hypot(a.x-mimi.x,a.y-mimi.y)<Math.hypot(b.x-mimi.x,b.y-mimi.y)?a:b);target=e;label=`CRIATURAS ${caveAmbushKills}/10`;}
+ else if(zone===0&&caveQuestStage===4){target=routeAim(CAVE_EXIT_ROUTE,CAVE_EXIT_TARGET,125);label='PUERTA A LA GALERÍA';}
+ else if(zone===1&&caveTrialStage===1&&enemies.length){const e=enemies.reduce((a,b)=>Math.hypot(a.x-mimi.x,a.y-mimi.y)<Math.hypot(b.x-mimi.x,b.y-mimi.y)?a:b);target=e;label=`CRIATURAS ${caveTrialKills}/5`;}
+ else if(zone===1&&caveTrialStage===2){target=routeAim(CAVE_COLOSSUS_ROUTE,CAVE_COLOSSUS_TARGET,120);label='ARENA DE LOS TRES COLOSOS';}
+ else if(zone===1&&caveTrialStage===3&&enemies.length){const e=enemies.reduce((a,b)=>Math.hypot(a.x-mimi.x,a.y-mimi.y)<Math.hypot(b.x-mimi.x,b.y-mimi.y)?a:b);target=e;label=`COLOSOS ${caveHeavyKills}/3 · 5 GOLPES`;}
+ else if(zone===1&&caveTrialStage===4){target=routeAim(CAVE_TRIAL_ROUTE,CAVE_EXIT_TARGET,120);label='CÁMARA DE LA REINA';}
+ else if(zone===2&&boss){target=boss;label='REINA VAMPIRA';}
+ else if(zone===2&&caveTrialStage===5){target=routeAim(CAVE_EXIT_ROUTE,CAVE_EXIT_TARGET,120);label='SALIDA';}
+ if(target)drawGuideArrowAbovePlayer(target,label);
 }
 
 
+function cloudBlob(px,py,rx,ry,color,outline='rgba(80,133,164,.22)'){
+ x.fillStyle='rgba(48,79,112,.16)';x.beginPath();x.ellipse(px,py+ry*.55,rx*1.02,ry*.36,0,0,Math.PI*2);x.fill();
+ x.fillStyle=color;x.beginPath();x.ellipse(px-rx*.42,py+ry*.04,rx*.48,ry*.52,0,0,Math.PI*2);x.ellipse(px,py-ry*.23,rx*.58,ry*.72,0,0,Math.PI*2);x.ellipse(px+rx*.43,py+ry*.05,rx*.5,ry*.54,0,0,Math.PI*2);x.ellipse(px,py+ry*.22,rx*.92,ry*.48,0,0,Math.PI*2);x.fill();
+ x.strokeStyle=outline;x.lineWidth=2;x.beginPath();x.ellipse(px,py-ry*.23,rx*.58,ry*.72,0,Math.PI,Math.PI*2);x.stroke();
+ x.fillStyle='rgba(255,255,255,.38)';x.beginPath();x.ellipse(px-rx*.2,py-ry*.37,rx*.28,ry*.14,-.18,0,Math.PI*2);x.fill();
+}
+function cloudPath(points,width=76){
+ x.save();x.lineCap='round';x.lineJoin='round';
+ const stroke=(color,w)=>{x.strokeStyle=color;x.lineWidth=w;x.beginPath();x.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++){const p=points[i-1],q=points[i],mid=(p[0]+q[0])/2;x.quadraticCurveTo(p[0]+(q[0]-p[0])*.62,p[1]+(q[1]-p[1])*.62,q[0],q[1]);}x.stroke();};
+ stroke('rgba(80,111,150,.35)',width+20);stroke('#b4d7e7',width);stroke('#e9f5f4',width-18);stroke('rgba(255,255,255,.24)',3);
+ x.restore();
+}
+function drawCloudHouse(px,py,scale=1,accent='#c8a8ec',main=false){
+ x.save();x.translate(px,py);x.scale(scale,scale);
+ // Cimientos flotantes y paredes de nube, con una fachada que parece esculpida en vapor.
+ x.fillStyle='rgba(40,71,111,.22)';x.beginPath();x.ellipse(0,142,148,25,0,0,Math.PI*2);x.fill();
+ x.fillStyle='#8fb6d1';x.fillRect(-116,36,232,104);x.fillStyle='#f0f8f4';x.fillRect(-108,29,216,107);
+ for(const q of [[-112,35,35,34],[-76,12,47,45],[-28,3,52,54],[26,10,50,48],[76,24,43,42],[112,48,31,30]])cloudBlob(q[0],q[1],q[2],q[3],'#f5fbf7','rgba(110,154,184,.25)');
+ // Roof made from layered cloud scallops rather than a normal house roof.
+ cloudBlob(-78,20,60,45,accent,'rgba(97,118,165,.32)');cloudBlob(0,-10,78,58,accent,'rgba(97,118,165,.32)');cloudBlob(78,20,60,45,accent,'rgba(97,118,165,.32)');
+ x.fillStyle='#7a8fbb';x.fillRect(-96,34,192,9);x.fillStyle='rgba(255,255,255,.52)';x.fillRect(-88,36,176,3);
+ // Door, windows and lanterns. Main house has the centered low doorway.
+ x.fillStyle='#536c90';x.fillRect(-24,78,48,64);x.fillStyle='#a88bc5';x.fillRect(-19,82,38,60);x.fillStyle='#5e567f';x.fillRect(-14,88,28,54);x.fillStyle='#f9dda0';x.beginPath();x.arc(8,115,3,0,Math.PI*2);x.fill();
+ for(const wx of [-76,76]){x.fillStyle='#637b9d';x.fillRect(wx-19,61,38,36);x.fillStyle='#8ad4e6';x.fillRect(wx-14,66,28,26);x.fillStyle='#f4ffff';x.fillRect(wx-2,66,4,26);x.fillRect(wx-14,77,28,4);x.fillStyle='#f6d49d';x.fillRect(wx-23,58,46,4);}
+ for(const lx of [-49,49]){x.fillStyle='#7182a5';x.fillRect(lx-3,100,6,26);x.fillStyle='#ffe6a9';x.fillRect(lx-5,99,10,12);x.fillStyle='rgba(255,227,168,.17)';x.beginPath();x.arc(lx,105,18,0,Math.PI*2);x.fill();}
+ if(main){text('CASA DE LU',-40,-42,'#fff8e8',11);}
+ x.restore();
+}
+function drawCloudHouseExterior(){drawCloudHouse(910,360,1.23,'#d8b6ee',true);}
+function drawCloudHouseInterior(){
+ // Interior compactado para que se vea completo en pantalla horizontal, como una casa de RPG clásico.
+ const L=690,T=310,W=440,H=270;
+ x.save();
+ x.fillStyle='rgba(40,65,95,.36)';x.beginPath();x.ellipse(910,455,245,160,0,0,Math.PI*2);x.fill();
+ x.fillStyle='#8aa9c4';x.beginPath();x.roundRect(L-9,T-10,W+18,H+20,25);x.fill();
+ x.fillStyle='#f5f5ed';x.beginPath();x.roundRect(L,T,W,H,20);x.fill();
+ // Baldosas acolchadas con pequeñas nubes cosidas.
+ for(let row=0;row<5;row++)for(let col=0;col<9;col++){
+  const px=L+12+col*47,py=T+12+row*48;
+  x.fillStyle=(row+col)%2?'#d8eaf0':'#e7f1ef';x.beginPath();x.roundRect(px,py,42,42,10);x.fill();
+  x.fillStyle='rgba(255,255,255,.48)';x.fillRect(px+5,py+5,16,3);
+ }
+ // Paredes trasera y laterales. El vano inferior queda abierto como puerta de entrada.
+ x.fillStyle='#7189ac';x.fillRect(L-5,T-7,W+10,15);x.fillRect(L-5,T-7,14,H+14);x.fillRect(L+W-9,T-7,14,H+14);
+ x.fillRect(L-5,T+H-7,157,14);x.fillRect(L+W-165,T+H-7,170,14);
+ x.fillStyle='#c6dfe8';x.fillRect(L+12,T+9,W-24,4);
+ // Alfombra a la izquierda: deja un pasillo central despejado hacia Lu.
+ x.fillStyle='#c4a8df';x.beginPath();x.roundRect(735,395,112,104,16);x.fill();x.strokeStyle='#fff0f8';x.lineWidth=2;x.stroke();
+ x.fillStyle='rgba(255,255,255,.32)';x.beginPath();x.ellipse(790,447,34,25,0,0,Math.PI*2);x.fill();text('✦',782,456,'#fff9dc',16);
+ // Sofá y cojines en la esquina oeste.
+ x.fillStyle='#7f76ad';x.beginPath();x.roundRect(710,345,104,44,12);x.fill();x.fillStyle='#bba9d8';x.beginPath();x.roundRect(718,351,88,30,9);x.fill();
+ x.fillStyle='#eed3ea';x.fillRect(748,353,24,24);
+ // Estantería y juguetes en el este.
+ x.fillStyle='#6f87a5';x.fillRect(1005,345,94,86);x.fillStyle='#d5b58c';x.fillRect(1011,351,82,74);
+ for(let row=0;row<3;row++){x.fillStyle='#8b6b91';x.fillRect(1017,370+row*17,70,4);for(let k=0;k<4;k++){x.fillStyle=['#e7b4d1','#8cc8cf','#f2d79c','#a9c7a8'][(k+row)%4];x.fillRect(1020+k*17,357+row*17,10,12);}}
+ // Mesita de recuerdos y marco familiar en la pared del fondo.
+ x.fillStyle='#9b795f';x.fillRect(845,343,70,35);x.fillStyle='#d4b18a';x.fillRect(850,347,60,25);x.fillStyle='#f2d9aa';x.fillRect(870,350,21,18);x.fillStyle='#a783ba';x.fillRect(873,353,15,12);
+ // Ventana de cielo con nubes y un pequeño arcoíris.
+ x.fillStyle='#6e8cae';x.fillRect(850,316,122,38);x.fillStyle='#9fd8eb';x.fillRect(856,321,110,28);cloudBlob(914,333,34,10,'#f9ffff');
+ for(let i=0;i<4;i++){x.strokeStyle=['#e6a6cb','#f1d28e','#a9d9c8','#9cc7ec'][i];x.lineWidth=2;x.beginPath();x.arc(910,354,26-i*4,Math.PI,Math.PI*2);x.stroke();}
+ // Mueble pequeño con una caja de música al costado derecho.
+ x.fillStyle='#8e7ba9';x.beginPath();x.roundRect(1000,466,94,52,10);x.fill();x.fillStyle='#e6d6b5';x.fillRect(1010,474,74,35);x.fillStyle='#b68bc8';x.fillRect(1034,480,26,20);text('♪',1042,495,'#fff4d8',12);
+ // Flores en macetas, una alfombra de bienvenida y el umbral.
+ for(const [px,py] of [[718,540],[1100,540]]){x.fillStyle='#b77e65';x.fillRect(px-8,py-9,16,13);x.fillStyle='#7eb98e';x.fillRect(px-2,py-22,4,15);x.fillStyle='#f4c7e4';x.beginPath();x.arc(px-5,py-20,4,0,Math.PI*2);x.arc(px+5,py-20,4,0,Math.PI*2);x.fill();}
+ x.fillStyle='#c89c79';x.fillRect(860,570,100,8);x.fillStyle='#f4dfbd';x.fillRect(870,571,80,3);text('HOGAR DE LU',860,558,'#76648c',9);
+ x.restore();
+}
+function drawCloudWorld(){
+ const storm=zone===2;
+ const sky=x.createLinearGradient(0,0,0,WORLD_H);sky.addColorStop(0,storm?'#596f9d':'#85c4e6');sky.addColorStop(.55,storm?'#8d9fc2':'#c0e5ef');sky.addColorStop(1,storm?'#4d5c80':'#e6f4ec');x.fillStyle=sky;x.fillRect(0,0,WORLD_W,WORLD_H);
+ // Distant cloud banks and drifting wisps create depth in the sky.
+ for(let i=0;i<48;i++){let px=(i*197+Math.sin(frame*.006+i)*34+WORLD_W*2)%WORLD_W,py=85+(i*89)%1180,rx=45+(i%4)*20;x.globalAlpha=storm?.25:.42;cloudBlob(px,py,rx,13+(i%3)*5,storm?'#d4d9eb':'#f5ffff','rgba(255,255,255,.12)');}x.globalAlpha=1;
+ // Main walkable cloud-island surface. Its softly scalloped edge and shadows distinguish it from a flat floor.
+ x.fillStyle=storm?'rgba(48,66,100,.35)':'rgba(94,139,164,.22)';x.beginPath();x.ellipse(1200,710,1240,650,0,0,Math.PI*2);x.fill();
+ x.fillStyle=storm?'#8799b6':'#d5edf0';x.beginPath();x.ellipse(1200,680,1210,635,0,0,Math.PI*2);x.fill();
+ for(let i=0;i<380;i++){const px=(i*131+57)%WORLD_W,py=(i*79+43)%WORLD_H;x.fillStyle=i%4===0?'rgba(255,255,255,.34)':i%4===1?'rgba(111,159,187,.11)':i%4===2?'rgba(214,238,239,.55)':'rgba(153,195,207,.18)';x.fillRect(px,py,5+(i%4)*2,2+(i%2));}
+ // Decorative floating shelves/islands along the edges, leaving paths open.
+ for(const [px,py,rx,ry] of [[200,180,100,55],[620,1200,135,64],[1770,180,120,58],[2190,1160,145,68],[330,980,85,40],[2050,420,95,44]]){
+  x.fillStyle='rgba(51,83,118,.20)';x.beginPath();x.ellipse(px,py+ry*.55,rx,ry*.55,0,0,Math.PI*2);x.fill();cloudBlob(px,py,rx,ry,storm?'#b0bfd8':'#f7ffff');
+ }
+ const P=zone===0?[[0,390],[235,390],[390,412],[555,430],[710,458],[742,520],[810,555],[910,555],[910,505],[1130,500],[1400,525],[1710,500],[2000,490],[2290,480]]:zone===1?[[0,700],[300,685],[540,730],[760,680],[980,720],[1160,700],[1320,700],[1600,720],[1840,680],[2070,715],[2290,700]]:[[0,700],[300,680],[560,720],[820,680],[1070,720],[1260,700],[1450,700],[1670,680],[1880,720],[2100,690],[2290,700]];
+ cloudPath(P,zone===0?82:96);
+ if(zone===0){cloudPath([[380,412],[370,365],[390,333]],46);cloudPath([[1160,500],[1250,610],[1370,650],[1660,665],[1660,850],[1505,870]],48);cloudPath([[910,555],[1015,640],[1130,650]],36);}
+ if(zone===1){cloudPath([[540,730],[530,560],[680,480],[825,460]],48);cloudPath([[1050,715],[1070,900],[1220,1000]],52);cloudPath([[1800,690],[1830,560],[1980,500]],46);cloudPath([[750,735],[800,820],[880,875],[980,900]],38);cloudPath([[1480,715],[1640,800],[1705,920],[1700,1040]],42);cloudPath([[1930,690],[1990,635],[2050,590]],40);}
+ if(zone===2){cloudPath([[1450,700],[1450,520],[1450,420]],60);}
+ if(storm){x.fillStyle='rgba(35,43,74,.18)';x.fillRect(0,0,WORLD_W,WORLD_H);for(let i=0;i<12;i++){let px=(i*211+frame*.22)%WORLD_W,py=110+(i*101)%1000;x.fillStyle='rgba(235,245,255,.14)';x.fillRect(px,py,2,20+(i%3)*12);}}
+}
+function drawCloudDecor(){
+ const storm=zone===2;
+ if(zone===0){
+  drawCloudHouse(390,205,.83,'#a9cce9');drawCloudHouse(1505,720,.88,'#b8c9ef');
+  drawCloudHouse(1820,270,.62,'#e4b9d7');drawCloudHouse(1870,1060,.58,'#b9d5e8');
+  // Ventanas encendidas, buzones de nube y banderines entre las viviendas.
+  for(const [px,py] of [[280,300],[1710,520],[1980,850],[1080,970]]){x.fillStyle='#7895b2';x.fillRect(px-8,py-14,16,26);x.fillStyle='#ffe8ad';x.fillRect(px-4,py-10,8,14);x.fillStyle='rgba(255,232,173,.18)';x.beginPath();x.arc(px,py-3,22,0,Math.PI*2);x.fill();}
+  for(let i=0;i<8;i++){const px=1040+i*84,py=320+Math.sin(i*.9)*18;x.strokeStyle='#a4a8cc';x.lineWidth=2;x.beginPath();x.moveTo(px,py-34);x.lineTo(px,py);x.stroke();x.fillStyle=i%2?'#f4c6dc':'#f6e2a8';x.beginPath();x.moveTo(px,py);x.lineTo(px+18,py+6);x.lineTo(px,py+12);x.closePath();x.fill();}
+  // Sky-gardens, mailbox, lanterns, benches, wishing fountain and cloud hedges.
+  for(const [px,py] of [[305,505],[1180,260],[1660,815],[1870,330]]){cloudBlob(px,py,54,24,'#f7fff8');for(let i=0;i<6;i++){let a=i*Math.PI/3; x.fillStyle=['#f8c8e5','#fff0a8','#b3e6db'][i%3];x.beginPath();x.arc(px+Math.cos(a)*30,py+Math.sin(a)*16,5,0,Math.PI*2);x.fill();}}
+  for(const [px,py] of [[560,560],[1260,540],[1720,610],[2020,820]]){x.fillStyle='#7997b2';x.fillRect(px-5,py-42,10,48);x.fillStyle='#e9cfa0';x.fillRect(px-12,py-44,24,8);x.fillStyle='#fff1bf';x.fillRect(px-4,py-35,8,16);x.fillStyle='rgba(255,238,183,.18)';x.beginPath();x.arc(px,py-25,28,0,Math.PI*2);x.fill();}
+  // A tiny cloud fountain and circular seating area, away from the main path.
+  cloudBlob(1740,1000,58,28,'#f8ffff');x.fillStyle='#86b8d1';x.beginPath();x.ellipse(1740,1000,33,17,0,0,Math.PI*2);x.fill();x.strokeStyle='#f9ffff';x.lineWidth=3;x.stroke();
+  for(const [px,py] of [[650,920],[715,930],[780,920],[1880,1030],[1945,1040]]){x.fillStyle='#7993ae';x.fillRect(px-4,py-18,8,25);cloudBlob(px,py-20,16,10,'#f3fcf8');}
+ }
+ if(zone===1){
+  // Floating meadow: windmills, a suspended footbridge, rainbow waterfall and sky flora.
+  for(const [px,py] of [[420,350],[890,990],[1860,330],[2100,1010]]){x.fillStyle='#8a9bb8';x.fillRect(px-5,py-44,10,68);x.fillStyle='#f8f6e7';x.beginPath();x.arc(px,py-47,7,0,Math.PI*2);x.fill();for(let k=0;k<4;k++){x.save();x.translate(px,py-47);x.rotate(frame*.006+k*Math.PI/2);x.fillStyle='#f5efff';x.beginPath();x.ellipse(0,-22,7,22,0,0,Math.PI*2);x.fill();x.restore();}}
+  // Hanging bridge to the upper floating island.
+  x.strokeStyle='#8298b3';x.lineWidth=11;x.beginPath();x.moveTo(1120,590);x.quadraticCurveTo(1290,540,1470,590);x.stroke();x.strokeStyle='#f3e8d3';x.lineWidth=5;x.beginPath();x.moveTo(1120,583);x.quadraticCurveTo(1290,533,1470,583);x.stroke();for(let i=0;i<13;i++){let px=1120+i*29,py=583-Math.sin(i/12*Math.PI)*9;x.fillStyle='#c7a9d2';x.fillRect(px,py-9,21,18);}
+  // Rainbow waterfall behind a cloud ledge.
+  for(let k=0;k<5;k++){x.strokeStyle=['rgba(244,160,181,.35)','rgba(255,220,157,.35)','rgba(161,225,202,.35)','rgba(142,198,239,.35)','rgba(198,174,237,.35)'][k];x.lineWidth=5;x.beginPath();x.moveTo(2000+k*6,480);x.lineTo(2020+k*6,665);x.stroke();}
+  for(let i=0;i<58;i++){const px=(i*89+120)%WORLD_W,py=120+(i*157)%1100;x.fillStyle=i%3?'rgba(255,255,255,.8)':'rgba(255,219,163,.8)';x.fillRect(px,py,2,3);}
+  // Plaza de la Pradera: tenderete de nubes, huerto flotante y observatorio meteorológico.
+  // Puesto de bebidas de rocío junto al primer ramal.
+  x.fillStyle='rgba(75,103,139,.20)';x.beginPath();x.ellipse(365,558,78,20,0,0,Math.PI*2);x.fill();
+  x.fillStyle='#9b82b7';x.fillRect(317,506,96,54);x.fillStyle='#f3e6f4';x.fillRect(322,512,86,42);
+  for(let i=0;i<5;i++){x.fillStyle=['#e6a8c9','#f4d99c','#a8d8d1'][i%3];x.fillRect(320+i*19,489,17,21);x.fillStyle='rgba(255,255,255,.7)';x.fillRect(323+i*19,493,10,3);}
+  cloudBlob(365,480,72,26,'#fffdf8');for(let i=0;i<3;i++){x.fillStyle='#f2c5df';x.fillRect(338+i*24,474,8,6);}
+  text('ROCIO',342,579,'#758aa9',8);
+  // Árboles de nube con troncos acolchados y frutos luminosos.
+  for(const [tx,ty,sc] of [[820,365,.9],[1035,945,1.0],[1790,400,.85],[2110,995,.9]]){
+   x.fillStyle='rgba(65,93,130,.18)';x.beginPath();x.ellipse(tx,ty+35,34*sc,10*sc,0,0,Math.PI*2);x.fill();
+   x.fillStyle='#a7b6ce';x.fillRect(tx-6*sc,ty+2,12*sc,36*sc);
+   cloudBlob(tx,ty-5,45*sc,33*sc,'#d9f1ed','rgba(114,161,180,.35)');
+   for(let j=0;j<4;j++){x.fillStyle=['#f6c8df','#f6e2a5','#b6e4de','#c6b5ed'][j];x.beginPath();x.arc(tx-22*sc+j*14*sc,ty-9*sc+(j%2)*10,4*sc,0,Math.PI*2);x.fill();}
+  }
+  // Huerto de estrellas con pequeñas camas elevadas y flores de colores.
+  x.fillStyle='#9aabc3';x.fillRect(540,900,210,15);x.fillStyle='#e5eee9';x.fillRect(548,884,194,18);
+  for(let i=0;i<8;i++){x.fillStyle=['#e6b7dd','#f2df9e','#a9d9cf'][i%3];x.beginPath();x.arc(558+i*24,880+(i%2)*3,6,0,Math.PI*2);x.fill();x.fillStyle='#7eae93';x.fillRect(556+i*24,885,3,12);}
+  // Observatorio de viento: plataforma, telescopio, mapa y veleta animada.
+  x.fillStyle='rgba(57,79,119,.22)';x.beginPath();x.ellipse(1240,480,94,25,0,0,Math.PI*2);x.fill();
+  x.fillStyle='#849bb7';x.beginPath();x.roundRect(1170,435,140,58,14);x.fill();x.fillStyle='#d7e8e9';x.beginPath();x.roundRect(1178,441,124,45,10);x.fill();
+  x.fillStyle='#6b7995';x.fillRect(1208,451,56,9);x.fillStyle='#9ad7e6';x.fillRect(1215,453,42,5);
+  x.save();x.translate(1240,425);x.rotate(Math.sin(frame*.025)*.18);x.strokeStyle='#617b9b';x.lineWidth=7;x.beginPath();x.moveTo(-30,15);x.lineTo(30,-15);x.stroke();x.fillStyle='#f6d89f';x.beginPath();x.arc(30,-15,8,0,Math.PI*2);x.fill();x.restore();
+  // Campamento de caminantes: tienda, mochilas, farol y brasero, lejos del camino principal.
+  x.fillStyle='rgba(55,79,119,.20)';x.beginPath();x.ellipse(1570,980,98,22,0,0,Math.PI*2);x.fill();
+  x.fillStyle='#8b91b9';x.beginPath();x.moveTo(1498,975);x.lineTo(1550,900);x.lineTo(1623,975);x.closePath();x.fill();
+  x.fillStyle='#e1d9f1';x.beginPath();x.moveTo(1511,970);x.lineTo(1551,914);x.lineTo(1610,970);x.closePath();x.fill();
+  x.fillStyle='#75658f';x.beginPath();x.moveTo(1540,970);x.lineTo(1551,934);x.lineTo(1583,970);x.closePath();x.fill();
+  x.fillStyle='#9b7d67';x.fillRect(1640,970,22,14);x.fillStyle='#f8c17e';x.beginPath();x.arc(1651,960,7+Math.sin(frame*.16),0,Math.PI*2);x.fill();
+  x.fillStyle='#a68b78';x.fillRect(1460,985,22,17);x.fillStyle='#c4a18b';x.fillRect(1464,980,15,8);
+  // Barcaza nube amarrada a un muelle de piedra suave en el extremo este.
+  x.fillStyle='rgba(48,77,111,.18)';x.beginPath();x.ellipse(2055,475,108,21,0,0,Math.PI*2);x.fill();
+  x.fillStyle='#8d9db8';x.beginPath();x.moveTo(1960,463);x.lineTo(2000,497);x.lineTo(2115,497);x.lineTo(2154,463);x.closePath();x.fill();
+  x.fillStyle='#cfb3d9';x.fillRect(1990,440,130,23);x.fillStyle='#f1e2ee';x.fillRect(1996,444,118,13);
+  x.fillStyle='#7898b4';x.fillRect(2045,408,36,34);cloudBlob(2063,403,35,20,'#f4ffff');
+  // Otras capas de nubes y piedras flotantes hacen que el prado se sienta suspendido.
+  for(const [px,py] of [[270,1040],[945,330],[1375,1080],[1855,1030],[2240,390]]){cloudBlob(px,py,54,24,'#f7ffff');x.fillStyle='rgba(95,129,158,.24)';x.beginPath();x.ellipse(px,py+20,40,8,0,0,Math.PI*2);x.fill();}
+  // Claro de picnic al oeste: manta, cesta, tarros de rocío y farolillos colgantes.
+  x.fillStyle='rgba(82,113,150,.18)';x.beginPath();x.ellipse(190,900,105,24,0,0,Math.PI*2);x.fill();
+  x.fillStyle='#b9a9d6';x.beginPath();x.roundRect(112,835,150,78,14);x.fill();x.fillStyle='#e9dff1';x.beginPath();x.roundRect(120,843,134,62,10);x.fill();
+  for(let i=0;i<4;i++){x.strokeStyle=i%2?'#d995c2':'#9cc7d7';x.lineWidth=3;x.beginPath();x.moveTo(128+i*32,846);x.lineTo(128+i*32,902);x.stroke();}
+  x.fillStyle='#a77f69';x.beginPath();x.roundRect(275,858,34,28,6);x.fill();x.fillStyle='#d8b38d';x.fillRect(280,850,24,10);x.fillStyle='#f1d69c';x.fillRect(287,866,9,9);
+  for(const [px,py] of [[90,770],[290,760],[350,980]]){x.strokeStyle='#8c9db8';x.lineWidth=3;x.beginPath();x.moveTo(px,py-40);x.lineTo(px,py+8);x.stroke();x.fillStyle='#f7e3ac';x.beginPath();x.arc(px,py-26,8+Math.sin(frame*.08+px)*1.5,0,Math.PI*2);x.fill();}
+  // Pequeño pabellón de nube y una fuente de rocío con agua celeste animada.
+  cloudBlob(460,470,72,38,'#edf9f5');x.fillStyle='#879ebb';x.fillRect(426,468,68,34);x.fillStyle='#d6e8ef';x.fillRect(432,474,56,22);x.fillStyle='#b58dca';x.fillRect(450,455,20,18);cloudBlob(460,452,29,15,'#f4e6f8');
+  // Mirador de las cometas cerca del inicio: columnas acolchadas, banderines y banco.
+  x.fillStyle='rgba(76,110,150,.18)';x.beginPath();x.ellipse(205,600,78,18,0,0,Math.PI*2);x.fill();
+  cloudBlob(205,550,84,28,'#f7ffff');
+  for(const sx of [155,255]){x.fillStyle='#9aaec2';x.fillRect(sx-5,552,10,53);cloudBlob(sx,548,18,12,'#e9f5f3');}
+  x.fillStyle='#8a789f';x.fillRect(167,592,76,12);x.fillStyle='#d3c1dc';x.fillRect(171,586,68,7);x.fillStyle='#f3e1a9';x.fillRect(187,574,10,7);x.fillStyle='#e8bbd7';x.fillRect(211,574,10,7);
+  x.strokeStyle='#839bb9';x.lineWidth=2;x.beginPath();x.moveTo(205,525);x.lineTo(205,490);x.stroke();x.fillStyle='#e8a8cf';x.beginPath();x.moveTo(205,490);x.lineTo(230,497);x.lineTo(205,505);x.closePath();x.fill();
+  // Pequeño arco de nubes sobre el camino lateral: guía visual, no obstáculo.
+  for(const sx of [85,315]){cloudBlob(sx,650,30,18,'#f6ffff');x.fillStyle='#9eb3cd';x.fillRect(sx-3,650,6,35);}
+  x.fillStyle='#849fb9';x.beginPath();x.ellipse(520,950,58,20,0,0,Math.PI*2);x.fill();x.fillStyle='#dceff1';x.beginPath();x.ellipse(520,946,48,14,0,0,Math.PI*2);x.fill();x.fillStyle='#80c7e3';x.beginPath();x.ellipse(520,944,35,9,0,0,Math.PI*2);x.fill();
+  for(let i=0;i<5;i++){const a=frame*.035+i*Math.PI*2/5;x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.arc(520+Math.cos(a)*23,938+Math.sin(a)*6,2.5,0,Math.PI*2);x.fill();}
+  // Arbolitos de nube frutales y un pequeño puente entre terrazas.
+  for(const [tx,ty] of [[260,1040],[760,520],[890,1130]]){x.fillStyle='#9aaec0';x.fillRect(tx-5,ty,10,28);cloudBlob(tx,ty-10,39,28,'#d9f2ed');for(let i=0;i<5;i++){const a=i*Math.PI*2/5;x.fillStyle=['#f0a9c8','#f4d88f','#a5d8d0'][i%3];x.beginPath();x.arc(tx+Math.cos(a)*22,ty-16+Math.sin(a)*10,5,0,Math.PI*2);x.fill();}}
+  x.strokeStyle='#9aabc2';x.lineWidth=12;x.beginPath();x.moveTo(650,840);x.quadraticCurveTo(705,800,760,840);x.stroke();x.strokeStyle='#f5eddf';x.lineWidth=5;x.beginPath();x.moveTo(650,835);x.quadraticCurveTo(705,795,760,835);x.stroke();for(let i=0;i<5;i++){x.fillStyle='#b7a1c9';x.fillRect(652+i*25,832-Math.sin(i/4*Math.PI)*10,19,13);}
+ }
+ if(zone===2){
+  // Storm circle, lightning rods and three summoning marks.
+  const cx=CLOUD_STORM_CENTER.x,cy=CLOUD_STORM_CENTER.y;
+  x.fillStyle='rgba(40,50,86,.22)';x.beginPath();x.ellipse(cx,cy+18,290,190,0,0,Math.PI*2);x.fill();
+  x.fillStyle='#667c9d';x.beginPath();x.ellipse(cx,cy,276,178,0,0,Math.PI*2);x.fill();x.strokeStyle='#d7e4f4';x.lineWidth=8;x.stroke();
+  x.setLineDash([12,9]);x.strokeStyle='rgba(255,241,187,.72)';x.lineWidth=3;x.beginPath();x.ellipse(cx,cy,229,145,0,0,Math.PI*2);x.stroke();x.setLineDash([]);
+  for(const [px,py,col] of [[1300,700,'#f1df9b'],[1450,590,'#d9d4fc'],[1600,700,'#a8e8f4']]){x.strokeStyle=col;x.lineWidth=4;x.beginPath();x.arc(px,py,33,0,Math.PI*2);x.stroke();x.fillStyle=`rgba(255,255,255,${.15+.08*Math.sin(frame*.12)})`;x.beginPath();x.arc(px,py,23,0,Math.PI*2);x.fill();}
+  // Tall cloud pylons ring the arena; leave the player entrance open from the west.
+  for(const [px,py] of [[950,390],[1910,390],[950,1015],[1910,1015]]){cloudBlob(px,py,56,72,'#d8e8f0');x.fillStyle='#8197b6';x.fillRect(px-13,py-9,26,56);x.fillStyle='#f7df9c';x.fillRect(px-5,py-16,10,12);}
+  // Rocas flotantes y pararrayos escalonados fuera del círculo central.
+  for(const [px,py,sc] of [[720,520,.8],[2180,520,1],[760,900,.72],[2160,920,.9]]){cloudBlob(px,py,46*sc,28*sc,'#9eacc2','rgba(58,72,105,.42)');x.fillStyle='#7388a8';x.fillRect(px-15*sc,py+13*sc,30*sc,9*sc);}
+  for(const [px,py] of [[1120,380],[1780,380],[1120,1000],[1780,1000]]){x.fillStyle='#586b8a';x.fillRect(px-5,py-40,10,74);x.fillStyle='#d3dced';x.beginPath();x.moveTo(px-15,py-38);x.lineTo(px,py-60);x.lineTo(px+15,py-38);x.closePath();x.fill();x.fillStyle='#fff0b7';x.beginPath();x.arc(px,py-55,5,0,Math.PI*2);x.fill();}
+  if(cloudBossStage===1&&frame<cloudBossIntroUntil){const t=(cloudBossIntroUntil-frame)/90;for(const [px,py] of [[1300,700],[1450,590],[1600,700]]){x.strokeStyle=`rgba(245,250,255,${.35+.5*(1-t)})`;x.lineWidth=4;x.beginPath();x.moveTo(px,py-230);x.lineTo(px-12,py-170);x.lineTo(px+15,py-126);x.lineTo(px-3,py-80);x.stroke();x.fillStyle=`rgba(245,250,255,${.06+.14*(1-t)})`;x.beginPath();x.arc(px,py,75,0,Math.PI*2);x.fill();}}
+ }
+}
+function drawCloudAnimals(){
+ // Pequeños animales del cielo: aves planeando y corderitos-nube con movimiento lento.
+ for(let i=0;i<8;i++){let px=(i*293+frame*(i%2?-.24:.19)+WORLD_W*4)%WORLD_W,py=150+(i*137)%1050+Math.sin(frame*.025+i)*8;x.save();x.translate(px,py);x.strokeStyle='#718aa4';x.lineWidth=2;x.beginPath();x.moveTo(-7,0);x.quadraticCurveTo(-3,-7,0,0);x.quadraticCurveTo(4,-7,8,0);x.stroke();x.restore();}
+ const sheep=[[260,720],[710,1110],[1820,900],[2140,250]];
+ sheep.forEach(([bx,by],i)=>{let px=bx+Math.sin(frame*.018+i)*12,py=by+Math.cos(frame*.02+i)*5;cloudBlob(px,py,24,14,'#fffdf7');x.fillStyle='#8a7990';x.beginPath();x.arc(px+18,py+1,7,0,Math.PI*2);x.fill();x.fillStyle='#393b59';x.fillRect(px+16,py-2,2,2);x.fillRect(px+21,py-2,2,2);for(let k=0;k<4;k++){x.fillStyle='#8a7990';x.fillRect(px-14+k*9,py+9,3,6);}});
+}
+function drawCloudMeadowDetails(){
+ if(level!==2||zone!==1)return;
+ x.save();
+ // Ribbons and tiny cloud flags link the floating islands without drawing a floor-following guide.
+ for(let i=0;i<11;i++){const px=260+i*195,py=625+Math.sin(i*.8)*18;x.strokeStyle='rgba(250,239,255,.48)';x.lineWidth=2;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+18,py-23,px+34,py-8);x.stroke();x.fillStyle=i%2?'#f7d8a8':'#e4c8ef';x.beginPath();x.moveTo(px+34,py-8);x.lineTo(px+50,py-4);x.lineTo(px+34,py+2);x.closePath();x.fill();}
+ // Flotillas of little stepping-clouds on each side of the main path.
+ for(const [px,py] of [[180,510],[690,510],[1010,520],[1390,520],[1760,520],[2220,520],[400,960],[900,1020],[1320,1040],[1880,1010],[2260,980]]){
+  cloudBlob(px,py,32,15,'#f7ffff','rgba(131,170,195,.35)');
+ }
+ // A softly animated hanging bell at the observatory.
+ x.save();x.translate(1318,520);x.rotate(Math.sin(frame*.035)*.10);x.strokeStyle='#8c9db8';x.lineWidth=3;x.beginPath();x.moveTo(0,-26);x.lineTo(0,-4);x.stroke();x.fillStyle='#f2d69b';x.beginPath();x.arc(0,2,9,Math.PI,Math.PI*2);x.lineTo(8,8);x.lineTo(-8,8);x.closePath();x.fill();x.fillStyle='#9d83b5';x.fillRect(-2,8,4,7);x.restore();
+ // Tall cloud-flower beds near the caretaker, with stems and layered petals.
+ for(const [bx,by] of [[865,1095],[900,1105],[970,1087],[1775,1090],[1810,1100]]){
+  x.fillStyle='#87b69b';x.fillRect(bx-1,by-19,3,20);for(let j=0;j<5;j++){const a=j*Math.PI*2/5;x.fillStyle=['#f2bddc','#f4dfa5','#c7b4ed'][j%3];x.beginPath();x.arc(bx+Math.cos(a)*7,by-22+Math.sin(a)*5,4,0,Math.PI*2);x.fill();}x.fillStyle='#e5c36c';x.beginPath();x.arc(bx,by-22,3,0,Math.PI*2);x.fill();
+ }
+ // A stream of drifting bubbles over the small ponds in the distance.
+ for(let i=0;i<18;i++){const px=1650+(i*19)%95,py=735+((i*31+frame*.42)%45);x.strokeStyle='rgba(222,251,255,.48)';x.lineWidth=1;x.beginPath();x.arc(px,py,2+(i%3),0,Math.PI*2);x.stroke();}
+ x.restore();
+}
+
+function drawCloudGuide(){
+ let target=null,label='';
+ if(interior){target=collectibles.cloudflower?{x:910,y:575}:{x:920,y:408};label=collectibles.cloudflower?'SALIR DE LA CASA':'LU · TU HERMANA';}
+ else if(zone===0&&cloudQuestStage===0){target=routeAim(CLOUD_HOUSE_ROUTE,CLOUD_HOUSE_DOOR,110);label='CASA DE LU';}
+ else if(zone===0&&cloudQuestStage>=2){target=routeAim(CLOUD_EXIT_ROUTE,CLOUD_EXIT_VILLAGE,125);label='SALIDA A LAS PRADERAS';}
+ else if(zone===1&&cloudMeadowStage===0){const cel=nearbyNPCById('celeste');if(cel&&!collectibles.cloudfeather){target=cel;label='HABLÁ CON CELESTE';}else{target=routeAim(CLOUD_MEADOW_ROUTE,CLOUD_MEADOW_TARGET,125);label='MARCA DE LAS NUBES';}}
+ else if(zone===1&&cloudMeadowStage===1&&enemies.length){const e=enemies.reduce((a,b)=>Math.hypot(a.x-mimi.x,a.y-mimi.y)<Math.hypot(b.x-mimi.x,b.y-mimi.y)?a:b);target=e;label=`NUBES OSCURAS ${cloudMeadowKills}/5`;}
+ else if(zone===1&&cloudMeadowStage===2){target=routeAim(CLOUD_MEADOW_ROUTE,CLOUD_MEADOW_GATE,125);label='PUERTA DEL VIENTO';}
+ else if(zone===2&&cloudBossStage===0){target=routeAim(CLOUD_ARENA_ROUTE,CLOUD_STORM_CENTER,125);label='CENTRO DEL CÍRCULO';}
+ else if(zone===2&&cloudBossStage===1&&enemies.length){const e=enemies.reduce((a,b)=>Math.hypot(a.x-mimi.x,a.y-mimi.y)<Math.hypot(b.x-mimi.x,b.y-mimi.y)?a:b);target=e;label=`GUARDIANES ${cloudBossKills}/3`;}
+ else if(zone===2&&cloudBossStage===2){target=routeAim(CLOUD_ARENA_EXIT_ROUTE,CLOUD_STORM_GATE,125);label='PUERTA DEL ARCOÍRIS';}
+ if(target)drawGuideArrowAbovePlayer(target,label,'cloud');
+}
+function drawCloudGate(cx,cy,label,open=false){
+ x.save();x.translate(cx,cy);x.fillStyle='rgba(57,79,119,.22)';x.beginPath();x.ellipse(0,30,66,17,0,0,Math.PI*2);x.fill();
+ x.fillStyle='#829ab8';x.fillRect(-48,-40,16,74);x.fillRect(32,-40,16,74);cloudBlob(0,-42,55,28,'#f4fbf7');
+ x.strokeStyle=open?'#fff2ba':'#96b9d6';x.lineWidth=6;x.beginPath();x.arc(0,-13,39,Math.PI,Math.PI*2);x.stroke();
+ x.fillStyle=open?'rgba(255,235,172,.62)':'rgba(105,139,178,.48)';x.beginPath();x.ellipse(0,0,28,35,0,0,Math.PI*2);x.fill();
+ text(label,-label.length*2.6,56,'#fff8e7',8);x.restore();
+}
+function spawnCloudMeadowWave(){
+ enemies=[];enemyShots=[];shots=[];boss=null;door=false;encounterActive=true;cloudMeadowStage=1;cloudMeadowKills=0;
+ const roster=[
+  {x:890,y:480,type:'cloudmite',hp:4,speed:.43},{x:1130,y:900,type:'stormwisp',hp:4,speed:.56},
+  {x:1460,y:450,type:'bat',hp:4,speed:.82},{x:1710,y:930,type:'cloudmite',hp:4,speed:.48},
+  {x:2020,y:600,type:'stormwisp',hp:4,speed:.58}
+ ];
+ roster.forEach((e,i)=>{const g=Math.floor(i/2),wakeAt=frame+g*60;enemies.push({...e,max:4,cool:0,attackGroup:g,wakeAt,lastShot:wakeAt+170});});
+ startDialog('Mantequilla',['¡Mimi, mirá esas nubes grises! No parecen peligrosas, pero están llenas de electricidad.','Son cinco y todas resisten cuatro impactos. Mantené distancia y seguí moviéndote.','Cuando el prado quede tranquilo, podremos llegar al gran círculo de tormenta.']);
+}
+function spawnCloudMiniBosses(){
+ enemies=[];enemyShots=[];shots=[];boss=null;cloudBossStage=1;cloudBossKills=0;cloudBossIntroUntil=frame+95;encounterActive=true;
+ const bosses=[
+  {x:1300,y:700,type:'cloudswift',hp:4,max:4,size:1.55,speed:1.06,lastShot:frame+110,wakeAt:frame+88},
+  {x:1450,y:590,type:'stormbrute',hp:4,max:4,size:1.62,speed:.24,lastShot:frame+130,wakeAt:frame+88},
+  {x:1600,y:700,type:'cloudseer',hp:4,max:4,size:1.48,speed:.17,lastShot:frame+145,wakeAt:frame+88}
+ ];
+ enemies.push(...bosses);
+ startDialog('Narrador',['Mimi pisa el centro del círculo. El cielo se oscurece y un rayo golpea cada sello.','¡Tres guardianes de las nubes aparecen al mismo tiempo!','El veloz embiste y lanza rayos en línea; el pesado dispara tres bolas dispersas; el vigía lanza una esfera que persigue suavemente a quien se queda quieta.','Los tres resisten cuatro impactos. ¡Esquivá y atacá con cuidado!']);
+}
+function handleCloudEnemyDefeats(killed){
+ if(killed<=0||level!==2)return;
+ if(zone===1&&cloudMeadowStage===1){cloudMeadowKills+=killed;if(cloudMeadowKills>=5&&enemies.length===0){cloudMeadowStage=2;encounterActive=false;door=true;sfx('win');startDialog('Mantequilla',['¡Las cinco nubes grises se disiparon!','El sendero hacia la puerta del viento está libre.']);saveGame();updateHUD();}}
+ if(zone===2&&cloudBossStage===1){cloudBossKills+=killed;if(cloudBossKills>=3&&enemies.length===0){cloudBossStage=2;encounterActive=false;door=true;sfx('win');startDialog('Mantequilla',['¡Los tres guardianes cayeron! ¡Mirá cómo vuelve a brillar el cielo!','La puerta del arcoíris nos lleva al siguiente mundo. ¡Vamos, Mimi!']);saveGame();updateHUD();}}
+}
+function nearbyNPCById(id){return npcs.find(n=>n.id===id&&(n.zone===undefined||n.zone===zone))||null;}
 
 function decor(){
  if(level===0){
@@ -1348,8 +1640,11 @@ function initNeighbors(){
    {id:'nora',x:1252,y:1172,name:'Nora, la exploradora atrapada',variant:2,zone:1,healingGift:true,lines:['¡Ay, gracias por encontrarme! Una roca cayó y me dejó atrapada aquí debajo.','Tengo unas bayas minerales que guardé para emergencias. Tomá algunas; te ayudarán a recuperar fuerzas.']}
   ],
   2:[
-   {id:'lu',giftId:'cloudflower',x:900,y:300,name:'Lu',spriteType:'lu',zone:2,variant:0,lines:['¡¡¡JIMEEEE!!! ¡Qué alegría verte!','Jime, seguí adelante. Sos fuerte y no estás sola. ¡Mantequilla y yo creemos en vos!','Guardé esta flor de nube para vos. ¡Así llevás un pedacito de este cielo!']},
-   {id:'celeste',giftId:'cloudfeather',x:1450,y:590,name:'Celeste',variant:2,zone:1,lines:['Cuido los caminos entre las islas flotantes.','Esta pluma cayó de un ave del cielo. Es muy ligera y quiero regalártela.']}
+   {id:'lu',giftId:'cloudflower',x:920,y:408,name:'Lu',spriteType:'lu',zone:0,variant:0,lines:['¡¡¡Jime!!! ¡No puedo creer que viniste hasta aquí!','¡Mimi! Te extrañé muchísimo. Sabía que ibas a seguir adelante, aunque el camino fuera difícil.','No estás sola, Jime. Mantequilla y yo estamos con vos. Sos más fuerte de lo que imaginás.','Guardé esta flor de nube para vos. Quiero que la llevés como recuerdo de nuestra casa y de este abrazo.'],giftLine:'Esta flor de nube es para vos, Jime. Cuando la veás, acordate de que siempre voy a estar alentándote.'},
+   {id:'celeste',giftId:'cloudfeather',x:620,y:690,name:'Celeste',variant:2,zone:1,lines:['Cuido los caminos entre las islas flotantes.','Esta pluma cayó de un ave del cielo. Es muy ligera y quiero regalártela.']},
+   {id:'nube',x:930,y:1040,name:'Nube, la cuidadora',variant:4,zone:1,healingGift:true,lines:['¡Hola, Mimi! En este prado cuidamos las flores que crecen entre las nubes.','Tomá esta esencia de rocío: recupera dos corazones. ¡La vas a necesitar si se acerca una tormenta!']},
+   {id:'eolo',x:1690,y:1045,name:'Eolo, el caminante',variant:3,zone:1,lines:['Armé este campamento para observar cómo cambian las corrientes del cielo.','Los tres guardianes aparecen cuando alguien pisa el centro del círculo de tormenta. No te quedés quieta cuando empiecen a lanzar sus rayos.']},
+   {id:'brisa',x:1830,y:285,name:'Brisa, la mensajera',variant:1,zone:0,lines:['Las islas se mueven lentamente con el viento.','La casa de Lu está al otro lado del sendero de nubes. ¡Es una sorpresa que te espera con mucha ilusión!']}
   ],
   3:[
    {id:'tic',giftId:'dreamclock',x:860,y:365,name:'Don Tic, el relojero',variant:3,zone:1,lines:['En este sueño los caminos se doblan y el tiempo se confunde.','Llevá este reloj. Sus manecillas siempre buscan el momento de despertar.']},
@@ -1363,7 +1658,7 @@ function initNeighbors(){
  };
  npcs=level===0?forest:(rosters[level]||[]);
 }
-function nearbyNPC(){let best=null,bestDist=Infinity;for(const n of npcs){if(n.zone!==undefined&&n.zone!==zone)continue;if(n.id==='abuelito'&&!interior)continue;if(interior&&n.id!=='abuelito')continue;const d=Math.hypot(mimi.x-n.x,mimi.y-n.y),reach=n.id==='abuelito'?95:62;if(d<reach&&d<bestDist){best=n;bestDist=d}}return best;}
+function nearbyNPC(){let best=null,bestDist=Infinity;for(const n of npcs){if(n.zone!==undefined&&n.zone!==zone)continue;if((n.id==='abuelito'||n.id==='lu')&&!interior)continue;if(interior&&n.id!==(level===1?'abuelito':'lu'))continue;const d=Math.hypot(mimi.x-n.x,mimi.y-n.y),reach=(n.id==='abuelito'||n.id==='lu')?98:62;if(d<reach&&d<bestDist){best=n;bestDist=d}}return best;}
 function nearbyCavePickup(){return level===1&&!interior?nearbyCaveHealingItem():null;}
 function solids(){
  if(level===1){
@@ -1399,7 +1694,7 @@ function solids(){
  }
  return rects;
 }
-function inWater(px,py){if(level===0)return px>1000&&px<1080&&py>345&&py<860&&!(px>990&&px<1098&&py>548&&py<610);if(level===1)return (zone===1&&px>1180&&px<1450&&py>1110&&py<1215)||(zone===2&&px>1000&&px<1780&&py>745&&py<900);return (px>358&&px<602&&py>1088&&py<1235)||(px>1518&&px<1762&&py>1088&&py<1235);}
+function inWater(px,py){if(level===0)return px>1000&&px<1080&&py>345&&py<860&&!(px>990&&px<1098&&py>548&&py<610);if(level===1){const ellipse=(cx,cy,rx,ry)=>((px-cx)*(px-cx))/(rx*rx)+((py-cy)*(py-cy))/(ry*ry)<=1;return (zone===1&&(ellipse(1700,760,46,16)||ellipse(2160,900,46,16)))||(zone===2&&ellipse(1700,760,46,16));}return false;}
 function drawWaterEffects(){
  if(!inWater(mimi.x,mimi.y))return;
  const pulse=(frame%28)/28,px=mimi.x,py=mimi.y+10;
@@ -1410,7 +1705,30 @@ function drawWaterEffects(){
 }
 function blocked(px,py){
  const r=9;
- if(interior){if(px<605||px>1195||py<62||py>558)return true;const furniture=[{x:748,y:240,w:262,h:168},{x:635,y:225,w:86,h:120},{x:1058,y:333,w:96,h:68},{x:1088,y:80,w:90,h:146},{x:628,y:390,w:81,h:75},{x:1034,y:414,w:92,h:58},{x:782,y:80,w:55,h:58}];for(const b of furniture)if(px+r>b.x&&px-r<b.x+b.w&&py+r>b.y&&py-r<b.y+b.h)return true;if(Math.hypot(px-1070,py-286)<18)return true;return false;}
+ if(interior){
+  if(level===1){if(px<605||px>1195||py<62||py>558)return true;const furniture=[{x:748,y:240,w:262,h:168},{x:635,y:225,w:86,h:120},{x:1058,y:333,w:96,h:68},{x:1088,y:80,w:90,h:146},{x:628,y:390,w:81,h:75},{x:1034,y:414,w:92,h:58},{x:782,y:80,w:55,h:58}];for(const b of furniture)if(px+r>b.x&&px-r<b.x+b.w&&py+r>b.y&&py-r<b.y+b.h)return true;if(Math.hypot(px-1070,py-286)<18)return true;return false;}
+  if(level===2){if(px<680||px>1140||py<300||py>590)return true;const furniture=[{x:705,y:342,w:110,h:50},{x:1000,y:340,w:100,h:96},{x:840,y:340,w:78,h:42},{x:1000,y:465,w:100,h:58},{x:706,y:528,w:26,h:24},{x:1087,y:528,w:26,h:24}];for(const b of furniture)if(px+r>b.x&&px-r<b.x+b.w&&py+r>b.y&&py-r<b.y+b.h)return true;return false;}
+ }
+ if(level===2){
+  const bounds=[{x:0,y:0,w:WORLD_W,h:82},{x:0,y:1320,w:WORLD_W,h:80}];
+  (CLOUD_SOLIDS[zone]||[]).forEach(b=>bounds.push(b));
+  if(zone===0){
+   // Casa principal de Lu: paredes laterales y parte posterior, dejando libre la puerta frontal.
+   bounds.push({x:760,y:300,w:126,h:160},{x:934,y:300,w:130,h:160},{x:875,y:275,w:55,h:115});
+   // Casa secundaria del oeste: fachada y tejado sólidos; vano central libre para entrar visualmente.
+   bounds.push({x:290,y:145,w:200,h:125},{x:290,y:270,w:78,h:55},{x:412,y:270,w:78,h:55});
+   // Casa secundaria del este: se rodea por fuera y el sendero llega a su porche.
+   bounds.push({x:1400,y:690,w:210,h:100},{x:1400,y:790,w:78,h:60},{x:1532,y:790,w:78,h:60});
+   // Fuente, bancas y postes: elementos decorativos que Mimi debe rodear.
+   bounds.push({x:1694,y:972,w:92,h:54},{x:632,y:900,w:38,h:32},{x:697,y:910,w:38,h:32},{x:762,y:900,w:38,h:32},{x:557,y:548,w:12,h:28},{x:1257,y:528,w:12,h:28},{x:1717,y:598,w:12,h:28},{x:2017,y:808,w:12,h:28});
+   if(cloudQuestStage<2)bounds.push({x:2240,y:390,w:40,h:185});
+  }
+  if(zone===1){bounds.push({x:407,y:330,w:26,h:30},{x:877,y:970,w:26,h:30},{x:1847,y:310,w:26,h:30},{x:2087,y:990,w:26,h:30});}if(zone===1&&cloudMeadowStage<2)bounds.push({x:2240,y:600,w:40,h:190});
+  if(zone===2&&cloudBossStage<2)bounds.push({x:2240,y:600,w:40,h:190});
+  for(const b of bounds)if(px+r>b.x&&px-r<b.x+b.w&&py+r>b.y&&py-r<b.y+b.h)return true;
+  for(const n of npcs){if(n.zone===zone&&!(n.id==='lu'&&!interior)&&Math.hypot(px-n.x,py-n.y)<15)return true;}
+  return false;
+ }
  if(level===1){for(const b of solids()){if(px+r>b.x&&px-r<b.x+b.w&&py+r>b.y&&py-r<b.y+b.h)return true;}for(const n of npcs){if((n.zone===undefined||n.zone===zone)&&(!interior||n.id==='abuelito')&&Math.hypot(px-n.x,py-n.y)<15)return true;}return false;}
  for(const b of solids()){if(px+r>b.x&&px-r<b.x+b.w&&py+r>b.y&&py-r<b.y+b.h)return true;}
  const trees=level===0?FOREST_TREES.filter(v=>!(v[0]===1320&&v[1]===920)):TREE_POSITIONS;
@@ -1439,12 +1757,15 @@ function setupZone(){
  else if(level===1&&zone===0){mimi.x=95;mimi.y=356;dog.x=68;dog.y=372;}
  else if(level===1&&zone===1){mimi.x=105;mimi.y=392;dog.x=78;dog.y=407;}
  else if(level===1&&zone===2){mimi.x=130;mimi.y=690;dog.x=102;dog.y=705;}
+ else if(level===2&&zone===0){mimi.x=90;mimi.y=390;dog.x=62;dog.y=405;door=cloudQuestStage>=2;}
+ else if(level===2&&zone===1){mimi.x=90;mimi.y=700;dog.x=62;dog.y=715;door=cloudMeadowStage>=2;}
+ else if(level===2&&zone===2){mimi.x=90;mimi.y=700;dog.x=62;dog.y=715;door=cloudBossStage>=2;}
  else{mimi.x=70;mimi.y=300;dog.x=42;dog.y=315;}
  initNeighbors();
  if(level===1&&zone===0&&caveQuestStage===3)spawnCaveAmbush(true);
  if(level===1&&zone===1){if(caveTrialStage===0)spawnCaveGalleryWave();else if(caveTrialStage===4){door=true;enemies=[];encounterActive=false;}}
  if(level===1&&zone===2){bossName='REINA VAMPIRA';if(caveTrialStage<5){boss={x:1740,y:690,hp:24,max:24,cool:0,lastShot:frame+90};caveTrialStage=Math.max(caveTrialStage,4);}else{boss=null;door=true;}}
- if(level!==0&&level!==1){
+ if(level!==0&&level!==1&&level!==2){
   let count=(zone===1||zone===2)?(level===4?5:9):0;
   if(zone===1||zone===2){let types=level===4?['crab','mush','slime']:['slime','crab','mush','bat'];for(let i=0;i<count;i++)enemies.push({x:390+i*205,y:150+(i%3)*115,hp:3,max:3,type:types[(i+zone)%types.length],cool:0,wakeAt:frame+Math.floor(i/2)*40,attackGroup:Math.floor(i/2),lastShot:frame+140+i*20});}
   if(zone===3){boss={x:1450,y:300,hp:10,max:10,cool:0,lastShot:frame};}
@@ -1532,7 +1853,7 @@ function spawnForestWave(stage){
  startDialog('Mantequilla',stage===0?['¡Guau! ¡Mimi, mirá! ¡Hay bichitos en el claro!','No vienen todos de golpe. ¡Movete por el sendero y usá tus mariposas mágicas!']:['¡Muy bien, Mimi! ¡Los primeros bichitos ya no molestan!','El camino sigue por el puente y llega a otro claro. ¡Vamos con cuidado!']);
 }
 function spawnForestBoss(){boss={x:2080,y:270,hp:14,max:14,cool:0};bossSpawned=true;startDialog('Narrador',['Al final del sendero aparece la Bruja Coqueta.','¡Se encuentra al otro lado del claro! ¡Mimi, preparate para esquivar sus hechizos!']);}
-function updateHUD(){document.getElementById('world').textContent=worlds[level][0];document.getElementById('zone').textContent=level===1&&zone===0?(interior?'Nivel 2/5 · Casa de Abuelito':caveQuestStage===0?'Nivel 2/5 · Investigación':caveQuestStage===3?`Nivel 2/5 · Criaturas ${caveAmbushKills}/10`:'Nivel 2/5 · Entrada de cristal'):level===1&&zone===1?`Nivel 2/5 · ${caveTrialStage===1?`Criaturas ${caveTrialKills}/5`:caveTrialStage===2?'Camino a la arena':caveTrialStage===3?`Colosos ${caveHeavyKills}/3`: 'Galería despejada'}`:level===1?`Nivel 2/5 · ${['Entrada y casita','Mina Hundida','Santuario de la Reina','Salida de la cueva'][zone]}`:`Nivel ${level+1}/5 · Zona ${zone+1}/4`;document.getElementById('hearts').textContent='♥'.repeat(hp)+'♡'.repeat(5-hp);document.getElementById('inventory').textContent='🏺 '+pots;const b=document.getElementById('heal');if(b){b.disabled=pots<=0||hp>=5;b.innerHTML='✚<br>CURAR';b.title=pots<=0?'No tenés vasijas de curación':(hp>=5?'Ya tenés todos los corazones':`Usar una vasija (${pots} disponibles)`);}}
+function updateHUD(){document.getElementById('world').textContent=worlds[level][0];document.getElementById('zone').textContent=level===1&&zone===0?(interior?'Nivel 2/5 · Casa de Abuelito':caveQuestStage===0?'Nivel 2/5 · Investigación':caveQuestStage===3?`Nivel 2/5 · Criaturas ${caveAmbushKills}/10`:'Nivel 2/5 · Entrada de cristal'):level===1&&zone===1?`Nivel 2/5 · ${caveTrialStage===1?`Criaturas ${caveTrialKills}/5`:caveTrialStage===2?'Camino a la arena':caveTrialStage===3?`Colosos ${caveHeavyKills}/3`: 'Galería despejada'}`:level===1?`Nivel 2/5 · ${['Entrada y casita','Mina Hundida','Santuario de la Reina','Salida de la cueva'][zone]}`:level===2?`Nivel 3/5 · ${zone===0?(interior?'Casa de Lu':cloudQuestStage===0?'Pueblo de las Nubes':'Salida del pueblo'):zone===1?(cloudMeadowStage===1?`Nubes oscuras ${cloudMeadowKills}/5`:'Pradera celeste'):zone===2?(cloudBossStage===1?`Guardianes ${cloudBossKills}/3`:'Círculo de tormenta'):'Reino de las Nubes'}`:`Nivel ${level+1}/5 · Zona ${zone+1}/4`;document.getElementById('hearts').textContent='♥'.repeat(hp)+'♡'.repeat(5-hp);document.getElementById('inventory').textContent='🏺 '+pots;const b=document.getElementById('heal');if(b){b.disabled=pots<=0||hp>=5;b.innerHTML='✚<br>CURAR';b.title=pots<=0?'No tenés vasijas de curación':(hp>=5?'Ya tenés todos los corazones':`Usar una vasija (${pots} disponibles)`);}}
 function heal(){if(dialog||scene!=='game')return;if(hp>=5){startDialog('Mimi',['¡Estoy llena de energía! No necesito curarme todavía.']);return;}if(pots<=0){startDialog('Mimi',['No me quedan vasijas de curación. ¡Tengo que encontrar una!']);return;}pots--;const before=hp;hp=Math.min(5,hp+2);sfx('heal');updateHUD();saveGame();startDialog('Mimi',[`¡Una vasija mágica! Recuperé ${hp-before} corazón${hp-before===1?'':'es'}.`,`Me quedan ${pots} vasija${pots===1?'':'s'} de curación. ¡Vamos, Mantequilla!`]);}
 function butterflyBurst(px,py){for(let i=0;i<14;i++){let a=Math.PI*2*i/14+(Math.random()-.5)*.22,sp=1.1+Math.random()*2.1;impactBursts.push({x:px,y:py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:18+Math.random()*10,max:28,size:2+Math.random()*2.5,hue:i%3});}impactBursts.push({x:px,y:py,vx:0,vy:0,life:12,max:12,size:13,hue:3});}
 function advanceZone(){if(zone<3){zone++;pots++;hp=5;setupZone();updateHUD();startDialog('Mimi',['¡Encontré un jarrón mágico! ¡Tengo toda mi energía otra vez!'],null)}else if(level<4){level++;unlockedLevels=Math.max(unlockedLevels,level+1);zone=0;setupZone();updateHUD();if(level===1)startDialog('Narrador',['Mimi y Mantequilla llegan a la Cueva de los Secretos.','Al fondo de una galería hay una casita iluminada. Alguien conocido podría estar esperándola…']);else if(level===2)startDialog('Narrador',['Mimi y Mantequilla suben al Reino de las Nubes.','Entre las islas flotantes, una voz familiar llama a Mimi desde lejos…']);else if(level===3)startDialog('Narrador',['Mimi se queda dormida bajo un árbol. Mantequilla se acurruca a su lado…','El cielo se vuelve violeta. Un sueño extraño comienza.','¡Mimi, despertá! ¡Tenés que encontrar el camino!'],null);else startDialog('Mimi',['¡El castillo! ¡Ya casi llegamos, Mantequilla!'],null)}else finishGame();}
@@ -1540,7 +1861,7 @@ function finishGame(){ending=true;scene='ending';startDialog('Vos',['¡Mimi! ¡S
 function move(){
  if(dialog||scene!=='game')return;let dx=0,dy=0;if(keys.up)dy--;if(keys.down)dy++;if(keys.left)dx--;if(keys.right)dx++;
  if(dx||dy){let n=Math.hypot(dx,dy);dx/=n;dy/=n;
-  const wasWet=inWater(mimi.x,mimi.y),wouldBeWet=inWater(mimi.x+dx*2.45,mimi.y+dy*2.45),speed=(wasWet||wouldBeWet)?1.25:2.45;
+  const wasWet=inWater(mimi.x,mimi.y),wouldBeWet=inWater(mimi.x+dx*2.45,mimi.y+dy*2.45),speed=(wasWet||wouldBeWet)?1.0:2.45;
   dx*=speed;dy*=speed;const oldX=mimi.x,oldY=mimi.y;
   let nx=Math.max(16,Math.min(WORLD_W-16,mimi.x+dx)),ny=Math.max(25,Math.min(WORLD_H-16,mimi.y+dy));
   // Árboles, casas y objetos tienen colisión; el agua sí permite el paso.
@@ -1550,7 +1871,7 @@ function move(){
    if(Math.abs(dx)>Math.abs(dy))lastDir=dx>0?'right':'left';else lastDir=dy>0?'down':'up';mimi.face=lastDir;
    const wet=inWater(mimi.x,mimi.y);
    if(wet&&!wasWet){sfx('splash');waterEffectUntil=frame+28;}
-   if(frame-footstepFrame>(wet?17:22)){if(!(wet&&!wasWet))sfx(wet?'splash':'step');footstepFrame=frame;}
+   if(frame-footstepFrame>(wet?30:22)){if(!(wet&&!wasWet))sfx(wet?'waterStep':'step');footstepFrame=frame;}
   }
   dog.x+=(mimi.x-27-dog.x)*.035;dog.y+=(mimi.y+14-dog.y)*.035;
   wasInWater=inWater(mimi.x,mimi.y);
@@ -1580,16 +1901,22 @@ function update(){
  move();
  // Tras limpiar cinco criaturas, el combate de colosos solo comienza cuando Mimi entra en su arena.
  if(level===1&&zone===1&&caveTrialStage===2&&!dialog&&Math.hypot(mimi.x-CAVE_COLOSSUS_TARGET.x,mimi.y-CAVE_COLOSSUS_TARGET.y)<112){spawnCaveHeavyWave();saveGame();updateHUD();}
+ // Reino de las Nubes: primer tramo tranquilo, oleada al acercarse a la marca y tres guardianes al pisar el círculo.
+ if(level===2&&zone===1&&cloudMeadowStage===0&&!dialog&&Math.hypot(mimi.x-CLOUD_MEADOW_TARGET.x,mimi.y-CLOUD_MEADOW_TARGET.y)<105){spawnCloudMeadowWave();saveGame();updateHUD();}
+ if(level===2&&zone===2&&cloudBossStage===0&&!dialog&&Math.hypot(mimi.x-CLOUD_STORM_CENTER.x,mimi.y-CLOUD_STORM_CENTER.y)<92){spawnCloudMiniBosses();saveGame();updateHUD();}
  // First world: the golden dotted route leads to two encounters, then the boss.
  if(level===0&&scene==='game'&&!dialog){let target=getForestTarget(),dGoal=Math.hypot(mimi.x-target.x,mimi.y-target.y);
   if(questStage<2&&!encounterActive&&dGoal<68)spawnForestWave(questStage);
   else if(questStage===2&&!bossSpawned&&dGoal<72)spawnForestBoss();
  }
  // Enemigos con personalidades distintas y separación para que no formen una sola pelota.
- const enemySpeeds={slime:.38,crab:.52,mush:.31,bat:.88,ghost:.64,wolf:1.02,cavebat:1.12,cavespider:.76,rockling:.58,crystalgolem:.27,caveslug:.43,crystalmite:.98,caverat:.55,cavearmadillo:.30,crystalbrute:.30,obsidianbrute:.23,cavetroll:.34};
+ const enemySpeeds={slime:.38,crab:.52,mush:.31,bat:.88,ghost:.64,wolf:1.02,cavebat:1.12,cavespider:.76,rockling:.58,crystalgolem:.27,caveslug:.43,crystalmite:.98,caverat:.55,cavearmadillo:.30,crystalbrute:.30,obsidianbrute:.23,cavetroll:.34,cloudmite:.43,stormwisp:.56,cloudswift:1.06,stormbrute:.24,cloudseer:.17};
  for(let i=0;i<enemies.length;i++){
   let e=enemies[i];if(frame<(e.wakeAt||0))continue;let dx=mimi.x-e.x,dy=mimi.y-e.y,d=Math.hypot(dx,dy)||1;
   let speed=Number.isFinite(e.speed)?e.speed:(enemySpeeds[e.type]||.5);
+  if(level===2&&zone===2&&e.type==='cloudswift'&&d>145&&d<420&&frame>(e.lastDash||0)+210){e.dashUntil=frame+24;e.lastDash=frame;}
+  if(level===2&&zone===2&&e.type==='cloudswift'&&frame<(e.dashUntil||0))speed=2.35;
+  if(level===2&&zone===2&&e.type==='cloudseer'&&d<360)speed=.05;
   // Cada criatura intenta rodear a Mimi desde un ángulo ligeramente distinto.
   let orbit=(i%2===0?1:-1)*Math.min(.28,22/d);
   let vx=(dx/d)*speed-(dy/d)*speed*orbit,vy=(dy/d)*speed+(dx/d)*speed*orbit;
@@ -1608,8 +1935,20 @@ function update(){
   // llegan seguidas, pero dejan una ventana para esquivar.
   let phase=frame%100,group=Math.floor(phase/25);
   const isColossus=e.type==='crystalbrute'||e.type==='obsidianbrute'||e.type==='cavetroll';
-  if(!isColossus&&e.attackGroup===group&&d<310&&d>85&&frame-(e.lastShot||0)>165){
-   let sp=(e.type==='cavebat'?2.75:e.type==='cavespider'?1.9:e.type==='rockling'?2.0:e.type==='crystalgolem'?1.45:e.type==='caveslug'?1.55:e.type==='crystalmite'?2.45:e.type==='bat'?2.5:e.type==='wolf'?2.25:e.type==='ghost'?1.95:1.65);
+  if(level===2&&zone===2&&cloudBossStage===1&&d<760&&d>105){
+   if(e.type==='cloudswift'&&frame-(e.lastShot||0)>142){
+    const a=Math.atan2(dy,dx),sp=2.85,px=-Math.sin(a),py=Math.cos(a);
+    for(const off of [-11,0,11])enemyShots.push({x:e.x+px*off,y:e.y-8+py*off,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:210,kind:'cloudLine'});
+    e.lastShot=frame;sfx('attack');
+   }else if(e.type==='stormbrute'&&frame-(e.lastShot||0)>175){
+    const a=Math.atan2(dy,dx);for(const spread of [-.48,0,.48]){const aa=a+spread,sp=1.82;enemyShots.push({x:e.x,y:e.y-10,vx:Math.cos(aa)*sp,vy:Math.sin(aa)*sp,life:235,kind:'cloudSpread'});}
+    e.lastShot=frame;sfx('attack');
+   }else if(e.type==='cloudseer'&&frame-(e.lastShot||0)>205){
+    const a=Math.atan2(dy,dx),sp=1.45;enemyShots.push({x:e.x,y:e.y-12,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:270,speed:sp,kind:'cloudHoming',homing:true});
+    e.lastShot=frame;sfx('attack');
+   }
+  }else if(!isColossus&&e.attackGroup===group&&d<310&&d>85&&frame-(e.lastShot||0)>165){
+   let sp=(e.type==='cavebat'?2.75:e.type==='cavespider'?1.9:e.type==='rockling'?2.0:e.type==='crystalgolem'?1.45:e.type==='caveslug'?1.55:e.type==='crystalmite'?2.45:e.type==='bat'?2.5:e.type==='wolf'?2.25:e.type==='ghost'?1.95:e.type==='cloudmite'?1.7:e.type==='stormwisp'?2.05:1.65);
    enemyShots.push({x:e.x,y:e.y-5,vx:dx/d*sp,vy:dy/d*sp,life:190,kind:e.type});e.lastShot=frame;sfx('attack');
   }
  }
@@ -1633,17 +1972,17 @@ function update(){
   }
   if(d<31&&frame>hurtUntil&&frame%60===0)takeDamage();
  }
- for(let q of enemyShots){q.x+=q.vx;q.y+=q.vy;q.life--;if(Math.hypot(q.x-mimi.x,q.y-mimi.y)<13&&frame>hurtUntil){q.life=0;takeDamage();}}
+ for(let q of enemyShots){if(q.homing){const dir={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[lastDir]||[0,0],aimX=mimi.x+(mimi.moving?dir[0]*78:0),aimY=mimi.y+(mimi.moving?dir[1]*78:0),want=Math.atan2(aimY-q.y,aimX-q.x),now=Math.atan2(q.vy,q.vx);let turn=want-now;while(turn>Math.PI)turn-=Math.PI*2;while(turn< -Math.PI)turn+=Math.PI*2;const rate=mimi.moving?.008:.032,ang=now+Math.max(-rate,Math.min(rate,turn));q.vx=Math.cos(ang)*(q.speed||1.45);q.vy=Math.sin(ang)*(q.speed||1.45);}q.x+=q.vx;q.y+=q.vy;q.life--;if(Math.hypot(q.x-mimi.x,q.y-mimi.y)<13&&frame>hurtUntil){q.life=0;takeDamage();}}
  enemyShots=enemyShots.filter(q=>q.life>0&&q.x>0&&q.x<WORLD_W&&q.y>0&&q.y<WORLD_H);
  for(let s of shots){s.x+=s.vx;s.y+=s.vy;s.life--;for(let e of enemies){if(Math.hypot(s.x-e.x,s.y-e.y)<14*(e.size||1)&&s.life>0){e.hp--;s.life=0;butterflyBurst(s.x,s.y);sfx('hit')}}if(boss&&Math.hypot(s.x-boss.x,s.y-boss.y)<20&&s.life>0){boss.hp--;s.life=0;butterflyBurst(s.x,s.y);sfx('hit')}}
  shots=shots.filter(s=>s.life>0&&s.x>0&&s.x<WORLD_W&&s.y>0&&s.y<WORLD_H);
  for(let p of impactBursts){p.x+=p.vx;p.y+=p.vy;p.vx*=.91;p.vy=p.vy*.91+.015;p.life--;}impactBursts=impactBursts.filter(p=>p.life>0);
  const caveKillsThisFrame=enemies.reduce((n,e)=>n+(e.hp<=0?1:0),0);
  enemies=enemies.filter(e=>e.hp>0);
- if(caveKillsThisFrame)handleCaveEnemyDefeats(caveKillsThisFrame);
+ if(caveKillsThisFrame){handleCaveEnemyDefeats(caveKillsThisFrame);handleCloudEnemyDefeats(caveKillsThisFrame);}
  if(level===0&&encounterActive&&enemies.length===0){encounterActive=false;questStage++;saveGame();if(questStage===1)startDialog('Mantequilla',['¡Eso es, Mimi! ¡El primer grupo está vencido!','Seguí los puntitos brillantes. ¡Nos esperan más adelante!']);else if(questStage===2)startDialog('Mantequilla',['¡Lo lograste otra vez! ¡Sos increíble!','Ahora los puntitos nos llevan hasta la Bruja Coqueta.']);}
  if(level===0&&bossSpawned&&boss&&boss.hp<=0){boss=null;door=true;questStage=3;sfx('win');startDialog('Mimi',['¡La Bruja Coqueta está derrotada!','¡El primer mundo está a salvo! Vamos, Mantequilla.']);saveGame();}
- if(level===1&&zone===2&&boss&&boss.hp<=0){boss=null;door=true;caveTrialStage=5;sfx('win');startDialog('Mimi',['¡La Reina Vampira está derrotada!','¡La Cueva de los Secretos está a salvo! ¡Abuelito estará feliz de saberlo!']);saveGame();updateHUD();}else if(level!==0&&level!==1){if(zone===0&&mimi.x>WORLD_W-150)door=true;else if(zone===1||zone===2){if(enemies.length===0&&!door&&frame>60)door=true}else if(zone===3&&boss&&boss.hp<=0){boss=null;door=true;}}
+ if(level===1&&zone===2&&boss&&boss.hp<=0){boss=null;door=true;caveTrialStage=5;sfx('win');startDialog('Mimi',['¡La Reina Vampira está derrotada!','¡La Cueva de los Secretos está a salvo! ¡Abuelito estará feliz de saberlo!']);saveGame();updateHUD();}else if(level!==0&&level!==1&&level!==2){if(zone===0&&mimi.x>WORLD_W-150)door=true;else if(zone===1||zone===2){if(enemies.length===0&&!door&&frame>60)door=true}else if(zone===3&&boss&&boss.hp<=0){boss=null;door=true;}}
  updateHUD();
  if(frame-lastSaveFrame>300&&scene==='game'&&!dialog){saveGame();lastSaveFrame=frame;}
 }
@@ -1740,21 +2079,22 @@ function draw(){if(scene==='intro'||scene==='pause'){
   let haze=x.createLinearGradient(0,0,0,300);haze.addColorStop(0,'rgba(24,25,47,.05)');haze.addColorStop(1,'rgba(27,17,34,.42)');x.fillStyle=haze;x.fillRect(0,0,480,300);
   for(let i=0;i<11;i++){let px=(i*47+Math.sin(frame*.025+i)*9+480)%480,py=30+(i*31)%240+Math.sin(frame*.04+i)*5;x.fillStyle=`rgba(255,240,174,${.28+.42*(.5+.5*Math.sin(frame*.07+i))})`;x.fillRect(px,py,3,3)}
   return;
- }if(scene==='cutscene'){drawOpeningCinematic();return;}cameraX=Math.max(0,Math.min(WORLD_W-480,mimi.x-240));const caveHouseDistance=Math.hypot(mimi.x-900,mimi.y-398);const caveHouseFocus=(level===1&&zone===0&&!interior&&caveQuestStage===0)?Math.max(0,Math.min(1,(520-caveHouseDistance)/260)):0;const cameraFollowY=level===0?215:level===1&&zone===1&&caveTrialStage===3?240:level===1&&zone===1?Math.max(175,Math.min(270,mimi.y-170)):150+100*caveHouseFocus;cameraY=interior?Math.max(0,Math.min(WORLD_H-300,mimi.y-220)):Math.max(0,Math.min(WORLD_H-300,mimi.y-cameraFollowY));x.save();x.translate(-Math.round(cameraX),-Math.round(cameraY));let pal=palettes[level];if(level===0){drawForestGround();drawForestRiver();drawForestPath();drawForestBridge();decor();drawForestProps()}else if(level===1){drawCaveWorld();drawCaveDungeonDetails();drawCaveSetDressing();drawCaveExtraDecor();drawCaveInteractables();}else{box(0,0,WORLD_W,WORLD_H,pal[0]);for(let i=0;i<320;i++){let xx=(i*71+Math.floor(frame*.15))%WORLD_W, yy=(i*43)%WORLD_H;box(xx,yy,2,2,pal[1])}decor()} // capas de atrás hacia delante
+ }if(scene==='cutscene'){drawOpeningCinematic();return;}cameraX=Math.max(0,Math.min(WORLD_W-480,mimi.x-240));const caveHouseDistance=Math.hypot(mimi.x-900,mimi.y-398);const caveHouseFocus=(level===1&&zone===0&&!interior&&caveQuestStage===0)?Math.max(0,Math.min(1,(520-caveHouseDistance)/260)):0;const cameraFollowY=level===0?215:level===1&&zone===1&&caveTrialStage===3?240:level===1&&zone===1?Math.max(175,Math.min(270,mimi.y-170)):level===2?Math.max(155,Math.min(250,mimi.y-165)):150+100*caveHouseFocus;cameraY=interior?(level===2?Math.max(0,Math.min(WORLD_H-300,300)):Math.max(0,Math.min(WORLD_H-300,mimi.y-220))):Math.max(0,Math.min(WORLD_H-300,mimi.y-cameraFollowY));x.save();x.translate(-Math.round(cameraX),-Math.round(cameraY));let pal=palettes[level];if(level===0){drawForestGround();drawForestRiver();drawForestPath();drawForestBridge();decor();drawForestProps()}else if(level===1){drawCaveWorld();drawCaveDungeonDetails();drawCaveSetDressing();drawCaveExtraDecor();drawCaveInteractables();}else if(level===2){drawCloudWorld();drawCloudDecor();drawCloudMeadowDetails();drawCloudAnimals()}else{box(0,0,WORLD_W,WORLD_H,pal[0]);for(let i=0;i<320;i++){let xx=(i*71+Math.floor(frame*.15))%WORLD_W, yy=(i*43)%WORLD_H;box(xx,yy,2,2,pal[1])}decor()} // capas de atrás hacia delante
  if(level===2){for(let i=0;i<22;i++){box(i*78,45+(i%2)*35,48,20,'rgba(255,255,255,.18)')}}if(level===3){box(0,0,WORLD_W,WORLD_H,'rgba(28,13,49,.45)');for(let i=0;i<8;i++){text('✦',i*62+15,(i*41+frame)%280+10,'#e8c6ff',12)}}if(level===4){box(25,20,WORLD_W-50,WORLD_H-40,'rgba(42,22,48,.12)');for(let i=0;i<22;i++)box(50+i*72,20,5,WORLD_H-40,'rgba(255,210,160,.10)')}
  if(level===0){let target=getForestTarget();drawTrail(target);drawForestVillageDetails();drawForestPortal()}
  if(level===1&&zone===0){if(interior){drawGrandpaHouseInterior();drawCaveGuide();}else{drawGrandpaHouseExterior();drawCaveGuide();}}else if(level===1){drawCaveGuide();}
+ if(level===2&&zone===0){if(interior)drawCloudHouseInterior();else drawCloudHouseExterior();drawCloudGuide();}else if(level===2){drawCloudGuide();}
  if(level===4&&zone===2){sprite(1350,300,'boy',1.5);text('♥',1350,270,'#ff9cbd',16)}
- if(!interior)for(let e of enemies){const sz=e.size||1,isGiant=e.type==='crystalbrute'||e.type==='obsidianbrute'||e.type==='cavetroll';sprite(e.x,e.y,e.type,sz);const bw=(isGiant?58:14)*sz,hpY=e.y-(isGiant?52:20)*sz,hpw=bw*(e.hp/e.max);box(e.x-bw/2,hpY,bw,isGiant?5:3,'rgba(24,22,33,.92)');box(e.x-bw/2,hpY,hpw,isGiant?5:3,e.hp<=2?'#ffad8c':isGiant?'#e6b3e6':'#ffdb83');if(isGiant){const nm=e.type==='crystalbrute'?'ORCO GEODA':e.type==='obsidianbrute'?'ORCO OBSIDIANA':'TROLL CAVERNARIO';text(nm,e.x-nm.length*2.1,hpY-6,'#fff0cd',7);}}
+ if(!interior)for(let e of enemies){const sz=e.size||1,isGiant=e.type==='crystalbrute'||e.type==='obsidianbrute'||e.type==='cavetroll',isCloudBoss=level===2&&zone===2&&['cloudswift','stormbrute','cloudseer'].includes(e.type),large=isGiant||isCloudBoss;sprite(e.x,e.y,e.type,sz);const bw=(large?58:14)*sz,hpY=e.y-(large?52:20)*sz,hpw=bw*(e.hp/e.max);box(e.x-bw/2,hpY,bw,large?5:3,'rgba(24,22,33,.92)');box(e.x-bw/2,hpY,hpw,large?5:3,e.hp<=2?'#ffad8c':large?'#d6d4ff':'#ffdb83');if(large){const names={crystalbrute:'ORCO GEODA',obsidianbrute:'ORCO OBSIDIANA',cavetroll:'TROLL CAVERNARIO',cloudswift:'NIMBO VELOZ',stormbrute:'TRUENO PESADO',cloudseer:'VIGÍA DEL RAYO'};const nm=names[e.type]||'GUARDIÁN';text(nm,e.x-nm.length*2.1,hpY-6,'#fff8dc',7);}}
  if(boss&&!interior){sprite(boss.x,boss.y,level===1?'vampireBoss':'boss',level===1?2.0:1.5);box(250,18,205,6,'#39213d');box(250,18,205*boss.hp/boss.max,6,'#f28bb9');text(bossName,250,13,'#fff',8)}
  for(let s of shots){let angle=Math.atan2(s.vy,s.vx);x.save();x.translate(s.x,s.y);x.rotate(angle);x.fillStyle='#f9a9dc';x.beginPath();x.ellipse(-3,-3,4,6,-.55,0,Math.PI*2);x.ellipse(-3,3,4,6,.55,0,Math.PI*2);x.fill();x.fillStyle='#fff4c9';x.fillRect(-1,-4,3,8);x.fillStyle='#fff';x.fillRect(-4,-5,2,2);x.restore()}
  for(let p of impactBursts){let a=Math.max(0,p.life/p.max);if(p.hue===3){x.strokeStyle=`rgba(255,244,205,${a})`;x.lineWidth=2;x.beginPath();x.arc(p.x,p.y,p.size*(1-a*.45),0,Math.PI*2);x.stroke();}else{let colors=['#ffe9a8','#ff9ed2','#b8f1e1'];x.fillStyle=colors[p.hue];x.globalAlpha=a;x.fillRect(p.x,p.y,p.size,p.size);x.globalAlpha=1;}}
- for(let q of enemyShots){const orbColor=q.kind==='heavyVolley'?(q.source==='crystalbrute'?'#8ce9e8':q.source==='obsidianbrute'?'#c69bea':'#f4a66f'):q.kind==='magic'?'#ff76c7':q.kind==='cavebat'?'#8ce9df':q.kind==='cavespider'?'#d39ad1':q.kind==='crystalgolem'?'#80d8e8':q.kind==='vampire'?'#c28bea':'#a9e8ff';x.fillStyle=orbColor;x.beginPath();x.arc(q.x,q.y,q.kind==='heavyVolley'?6:q.kind==='magic'?6:4,0,Math.PI*2);x.fill();if(q.kind==='heavyVolley'){x.strokeStyle='rgba(255,255,255,.72)';x.lineWidth=1.2;x.beginPath();x.arc(q.x,q.y,8,0,Math.PI*2);x.stroke();x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(q.x-1.5,q.y-1.5,2,0,Math.PI*2);x.fill();}else{x.fillStyle='rgba(255,255,255,.75)';x.fillRect(q.x-1,q.y-1,2,2)}}
+ for(let q of enemyShots){const orbColor=q.kind==='cloudLine'?'#fff5a5':q.kind==='cloudSpread'?'#b9efff':q.kind==='cloudHoming'?'#f5d7ff':q.kind==='heavyVolley'?(q.source==='crystalbrute'?'#8ce9e8':q.source==='obsidianbrute'?'#c69bea':'#f4a66f'):q.kind==='magic'?'#ff76c7':q.kind==='cavebat'?'#8ce9df':q.kind==='cavespider'?'#d39ad1':q.kind==='crystalgolem'?'#80d8e8':q.kind==='vampire'?'#c28bea':'#a9e8ff';x.fillStyle=orbColor;x.beginPath();x.arc(q.x,q.y,(q.kind==='heavyVolley'||q.kind==='cloudLine'||q.kind==='cloudSpread'||q.kind==='cloudHoming')?6:q.kind==='magic'?6:4,0,Math.PI*2);x.fill();if(q.kind==='heavyVolley'){x.strokeStyle='rgba(255,255,255,.72)';x.lineWidth=1.2;x.beginPath();x.arc(q.x,q.y,8,0,Math.PI*2);x.stroke();x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(q.x-1.5,q.y-1.5,2,0,Math.PI*2);x.fill();}else{x.fillStyle='rgba(255,255,255,.75)';x.fillRect(q.x-1,q.y-1,2,2)}}
  drawWaterEffects();sprite(dog.x,dog.y,'dog');sprite(mimi.x,mimi.y,'mimi');if(level===0)drawForestPortalForeground();
- for(const n of npcs){if(n.zone!==undefined&&n.zone!==zone)continue;if(n.id==='abuelito'&&!interior)continue;if(interior&&n.id!=='abuelito')continue;sprite(n.x,n.y,n.spriteType||'neighbor',n.spriteType==='grandpa'?1.45:n.spriteType==='lu'?1.25:1.05,n.variant||0);text(n.name,n.x-24,n.y-25,'#fff6d7',7);if(n.giftId&&!collectibles[n.giftId]){let sparkle=10+Math.sin(frame*.12+n.x)*2;text('✦',n.x+11,n.y-35-sparkle*.18,'#ffe39a',10)}}
+ for(const n of npcs){if(n.zone!==undefined&&n.zone!==zone)continue;if((n.id==='abuelito'||n.id==='lu')&&!interior)continue;if(interior&&n.id!==(level===1?'abuelito':'lu'))continue;sprite(n.x,n.y,n.spriteType||'neighbor',n.spriteType==='grandpa'?1.45:n.spriteType==='lu'?.92:1.05,n.variant||0);text(n.name,n.x-24,n.y-25,'#fff6d7',7);if(n.giftId&&!collectibles[n.giftId]){let sparkle=10+Math.sin(frame*.12+n.x)*2;text('✦',n.x+11,n.y-35-sparkle*.18,'#ffe39a',10)}}
  if(level===1&&zone===1)drawCaveHiddenNPCOverlay();
- let near=nearbyNPC(),prop=level===0?nearbyForestProp():null,cavePickup=level===1?nearbyCavePickup():null,caveFeature=level===1&&!interior?nearbyCaveFeature():null,poolTableNear=interior&&Math.hypot(mimi.x-880,mimi.y-325)<125,houseDoor=level===1&&zone===0&&!interior&&Math.abs(mimi.x-CAVE_HOUSE_DOOR.x)<68&&mimi.y>=395&&mimi.y<=485,exitHouse=interior&&mimi.y>542&&Math.abs(mimi.x-900)<100,atCaveGate=level===1&&!interior&&door&&Math.hypot(mimi.x-CAVE_EXIT_TARGET.x,mimi.y-(CAVE_EXIT_TARGET.y+45))<115,prompt=houseDoor?'⌂ ENTRAR A LA CASITA':exitHouse?'↩ SALIR DE LA CASITA':atCaveGate?(zone===2?'↗ SALIR DE LA CUEVA':'↗ ENTRAR A LA SIGUIENTE GALERÍA'):(level===1&&zone===0&&!interior&&caveQuestStage===0)?'➜ INVESTIGÁ: SEGUÍ LAS FLECHAS HASTA LA CASITA':(level===1&&interior&&!collectibles.keychain)?(near?'♡ HABLAR CON ABUELITO':poolTableNear?'🎱 MESA DE BILLAR · INTERACTUAR':'ACERCATE A LA MESA DE BILLAR'):cavePickup?'✚ RECOGER CURACIÓN':caveFeature?caveFeature.prompt:prop?prop.prompt:(near?'♡ ACERCATE Y TOCA HABLAR':'');let el=document.getElementById('npcPrompt');el.textContent=prompt;el.style.display=(scene==='game'&&prompt&&!dialog)?'block':'none';
- if(level===1&&zone<=2){drawCaveGate(CAVE_EXIT_TARGET.x,CAVE_EXIT_TARGET.y,door?(zone===2?'SALIDA':'SIGUIENTE GALERÍA'):'SELLO CERRADO');}else if(door&&level!==0){box(WORLD_W-112,245,70,92,'#6b536f');box(WORLD_W-103,253,52,79,'#b68bc0');box(WORLD_W-95,261,36,71,'#332842');text('SALIDA',WORLD_W-104,350,'#fff',8)}
+ let near=nearbyNPC(),prop=level===0?nearbyForestProp():null,cavePickup=level===1?nearbyCavePickup():null,caveFeature=level===1&&!interior?nearbyCaveFeature():null,poolTableNear=interior&&level===1&&Math.hypot(mimi.x-880,mimi.y-325)<125,houseDoor=level===1&&zone===0&&!interior&&Math.abs(mimi.x-CAVE_HOUSE_DOOR.x)<68&&mimi.y>=395&&mimi.y<=485,exitHouse=interior&&level===1&&mimi.y>542&&Math.abs(mimi.x-900)<100,atCaveGate=level===1&&!interior&&door&&Math.hypot(mimi.x-CAVE_EXIT_TARGET.x,mimi.y-(CAVE_EXIT_TARGET.y+45))<115,cloudHouseDoor=level===2&&zone===0&&!interior&&Math.abs(mimi.x-CLOUD_HOUSE_DOOR.x)<82&&mimi.y>455&&mimi.y<555,cloudHomeExit=level===2&&zone===0&&interior&&mimi.y>565&&Math.abs(mimi.x-910)<115,cloudGateNear=level===2&&!interior&&door&&Math.hypot(mimi.x-(zone===0?CLOUD_EXIT_VILLAGE.x:zone===1?CLOUD_MEADOW_GATE.x:CLOUD_STORM_GATE.x),mimi.y-(zone===0?CLOUD_EXIT_VILLAGE.y:zone===1?CLOUD_MEADOW_GATE.y:CLOUD_STORM_GATE.y))<130,prompt=cloudHouseDoor?'⌂ ENTRAR A LA CASA DE LU':cloudHomeExit?'↩ SALIR DE LA CASA':cloudGateNear?(zone===0?'☁ ENTRAR A LA PRADERA CELESTE':zone===1?'⚡ ENTRAR AL CÍRCULO DE TORMENTA':'🌈 CONTINUAR AL SIGUIENTE MUNDO'):houseDoor?'⌂ ENTRAR A LA CASITA':exitHouse?'↩ SALIR DE LA CASITA':atCaveGate?(zone===2?'↗ SALIR DE LA CUEVA':'↗ ENTRAR A LA SIGUIENTE GALERÍA'):(level===1&&zone===0&&!interior&&caveQuestStage===0)?'➜ INVESTIGÁ: SEGUÍ LAS FLECHAS HASTA LA CASITA':(level===1&&interior&&!collectibles.keychain)?(near?'♡ HABLAR CON ABUELITO':poolTableNear?'🎱 MESA DE BILLAR · INTERACTUAR':'ACERCATE A LA MESA DE BILLAR'):cavePickup?'✚ RECOGER CURACIÓN':caveFeature?caveFeature.prompt:prop?prop.prompt:(near?'♡ ACERCATE Y TOCA HABLAR':'');let el=document.getElementById('npcPrompt');el.textContent=prompt;el.style.display=(scene==='game'&&prompt&&!dialog)?'block':'none';
+ if(level===1&&zone<=2){drawCaveGate(CAVE_EXIT_TARGET.x,CAVE_EXIT_TARGET.y,door?(zone===2?'SALIDA':'SIGUIENTE GALERÍA'):'SELLO CERRADO');}else if(level===2&&!interior){const gt=zone===0?CLOUD_EXIT_VILLAGE:zone===1?CLOUD_MEADOW_GATE:CLOUD_STORM_GATE;drawCloudGate(gt.x,gt.y,door?(zone===2?'ARCOÍRIS':'SIGUIENTE ISLA'):'SELLO DE NUBE',door);}else if(door&&level!==0){box(WORLD_W-112,245,70,92,'#6b536f');box(WORLD_W-103,253,52,79,'#b68bc0');box(WORLD_W-95,261,36,71,'#332842');text('SALIDA',WORLD_W-104,350,'#fff',8)}
  if(scene==='credits'){box(cameraX,cameraY,480,300,'#382444');text('FIN ♥',cameraX+210,cameraY+65,'#ffd8ed',25);sprite(cameraX+155,cameraY+155,'grandpa',1.5);sprite(cameraX+220,cameraY+155,'lu',1.5);sprite(cameraX+280,cameraY+155,'mimi',1.5);sprite(cameraX+320,cameraY+155,'boy',1.5);sprite(cameraX+365,cameraY+175,'dog',1.5);text('El amor siempre encuentra el camino.',cameraX+80,cameraY+245,'#fff0d8',12);}
 if(scene==='dead'){box(cameraX,cameraY,480,300,'rgba(24,16,34,.80)');text('MIMI SE QUEDÓ SIN CORAZONES',cameraX+78,cameraY+125,'#ffe0ef',12);text('Este mundo volverá a comenzar…',cameraX+111,cameraY+151,'#fff4d9',9);}
 x.restore();
@@ -1778,15 +2118,15 @@ function renderLevelMenu(){
  const list=document.getElementById('levelList');if(!list)return;
  const icons=['🌳','💎','☁️','🌙','🏰'];
  const descriptions=['La aldea y los senderos del bosque','Misterios bajo la montaña','Una aventura entre las nubes','El sueño extraño de Mimi','El último rescate en el castillo'];
- list.innerHTML=worlds.map((w,i)=>{const open=i<unlockedLevels,isCurrent=i===level;const state=!open?'🔒 BLOQUEADO':isCurrent?'▶ ACTUAL':'✓ DISPONIBLE';return `<button type="button" class="levelSelectBtn ${open?'available':''} ${isCurrent?'current':''}" data-level="${i}" ${open?'':'disabled'}><span class="levelIcon">${icons[i]}</span><span><span class="levelName">${i+1}. ${w[0]}</span><span class="levelDesc">${descriptions[i]}</span></span><span class="levelState">${state}</span></button>`}).join('');
+ list.innerHTML=worlds.map((w,i)=>{const open=TEST_ALL_LEVELS_UNLOCKED||i<unlockedLevels,isCurrent=i===level;const state=!open?'🔒 BLOQUEADO':isCurrent?'▶ ACTUAL':TEST_ALL_LEVELS_UNLOCKED?'🧪 PRUEBA':'✓ DISPONIBLE';return `<button type="button" class="levelSelectBtn ${open?'available':''} ${isCurrent?'current':''}" data-level="${i}" ${open?'':'disabled'}><span class="levelIcon">${icons[i]}</span><span><span class="levelName">${i+1}. ${w[0]}</span><span class="levelDesc">${descriptions[i]}</span></span><span class="levelState">${state}</span></button>`}).join('');
  list.querySelectorAll('[data-level]').forEach(btn=>btn.addEventListener('click',()=>selectLevel(Number(btn.dataset.level))));
 }
 function openLevels(){renderLevelMenu();document.getElementById('mainMenuPanel').style.display='none';document.getElementById('collectPanel').style.display='none';document.getElementById('levelsPanel').style.display='block';}
 function closeLevels(){document.getElementById('levelsPanel').style.display='none';document.getElementById('mainMenuPanel').style.display='block';}
 function selectLevel(index){
- if(index<0||index>=unlockedLevels||index>4)return;
+ if(index<0||index>4||(!TEST_ALL_LEVELS_UNLOCKED&&index>=unlockedLevels))return;
  if(index===0&&!hasSave()){startNewGame();return;}
- audioStart();level=index;zone=0;hp=5;questStage=0;if(index===1){caveQuestStage=0;caveAmbushKills=0;caveAmbushSpawned=0;caveTrialStage=0;caveTrialKills=0;caveHeavyKills=0;caveHeavyNextVolley=0;}encounterActive=false;bossSpawned=false;door=false;shots=[];enemyShots=[];enemies=[];boss=null;
+ audioStart();level=index;zone=0;hp=5;questStage=0;if(index===1){caveQuestStage=0;caveAmbushKills=0;caveAmbushSpawned=0;caveTrialStage=0;caveTrialKills=0;caveHeavyKills=0;caveHeavyNextVolley=0;}if(index===2){cloudQuestStage=0;cloudMeadowStage=0;cloudMeadowKills=0;cloudBossStage=0;cloudBossKills=0;cloudBossIntroUntil=0;}encounterActive=false;bossSpawned=false;door=false;shots=[];enemyShots=[];enemies=[];boss=null;
  setupZone();scene='game';dialog=null;document.getElementById('dialog').style.display='none';document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';updateHUD();saveGame();
  startDialog('Narrador',index===1?['La Cueva de los Secretos está llena de galerías y pistas escondidas.','Una flecha de cristales luminosos guiará a Mimi hasta una casita. Entrá e investigá quién la espera.']:[`Mimi regresa a ${worlds[index][0]}.`,`¡A explorar este mundo, Mimi y Mantequilla!`]);
 }
@@ -1794,12 +2134,12 @@ function openCollectibles(){renderCollectibles();document.getElementById('mainMe
 function closeCollectibles(){document.getElementById('collectPanel').style.display='none';document.getElementById('levelsPanel').style.display='none';document.getElementById('mainMenuPanel').style.display='block';}
 function saveGame(){
  if(scene!=='game'&&scene!=='cutscene')return;
- try{const data={mapVersion:21,collectibleLayout:2,level,zone,unlockedLevels,hp,pots,questStage,caveQuestStage,caveAmbushKills,caveAmbushSpawned,caveTrialStage,caveTrialKills,caveHeavyKills,caveHeavyNextVolley,encounterActive,bossSpawned,forestFlags,caveFlags,collectibles,interior,savedFrame:frame,mimi:{x:mimi.x,y:mimi.y},dog:{x:dog.x,y:dog.y},enemies,boss,door,scene:'game',savedAt:Date.now()};localStorage.setItem(SAVE_KEY,JSON.stringify(data));refreshMenu();}catch(e){}
+ try{const data={mapVersion:24,collectibleLayout:2,level,zone,unlockedLevels,hp,pots,questStage,caveQuestStage,caveAmbushKills,caveAmbushSpawned,caveTrialStage,caveTrialKills,caveHeavyKills,caveHeavyNextVolley,cloudQuestStage,cloudMeadowStage,cloudMeadowKills,cloudBossStage,cloudBossKills,cloudBossIntroUntil,encounterActive,bossSpawned,forestFlags,caveFlags,collectibles,interior,savedFrame:frame,mimi:{x:mimi.x,y:mimi.y},dog:{x:dog.x,y:dog.y},enemies,boss,door,scene:'game',savedAt:Date.now()};localStorage.setItem(SAVE_KEY,JSON.stringify(data));refreshMenu();}catch(e){}
 }
 function hasSave(){try{return !!localStorage.getItem(SAVE_KEY)}catch(e){return false}}
 function refreshMenu(){const b=document.getElementById('continueGame');if(b)b.disabled=!hasSave();renderLevelMenu();}
 function loadGame(){
- try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);level=Math.max(0,Math.min(4,d.level|0));unlockedLevels=Math.max(level+1,Math.max(1,Math.min(5,Number.isFinite(d.unlockedLevels)?d.unlockedLevels:1)));zone=Math.max(0,Math.min(level===1?2:3,d.zone|0));hp=Math.max(1,Math.min(5,d.hp|0));pots=d.pots|0;questStage=d.questStage|0;caveQuestStage=Number.isFinite(d.caveQuestStage)?Math.max(0,Math.min(4,d.caveQuestStage)):0;caveAmbushKills=Number.isFinite(d.caveAmbushKills)?Math.max(0,Math.min(10,d.caveAmbushKills)):0;caveAmbushSpawned=Number.isFinite(d.caveAmbushSpawned)?Math.max(0,Math.min(10,d.caveAmbushSpawned)):0;caveTrialStage=Number.isFinite(d.caveTrialStage)?Math.max(0,Math.min(5,d.caveTrialStage)):0;caveTrialKills=Number.isFinite(d.caveTrialKills)?Math.max(0,Math.min(5,d.caveTrialKills)):0;caveHeavyKills=Number.isFinite(d.caveHeavyKills)?Math.max(0,Math.min(3,d.caveHeavyKills)):0;caveHeavyNextVolley=frame+100;encounterActive=!!d.encounterActive;bossSpawned=!!d.bossSpawned;forestFlags=d.forestFlags&&typeof d.forestFlags==='object'?d.forestFlags:{};caveFlags=d.caveFlags&&typeof d.caveFlags==='object'?d.caveFlags:{};collectibles=d.collectibleLayout===2&&d.collectibles&&typeof d.collectibles==='object'?d.collectibles:{};renderCollectibles();
+ try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);level=Math.max(0,Math.min(4,d.level|0));unlockedLevels=TEST_ALL_LEVELS_UNLOCKED?5:Math.max(level+1,Math.max(1,Math.min(5,Number.isFinite(d.unlockedLevels)?d.unlockedLevels:1)));zone=Math.max(0,Math.min(level===1?2:3,d.zone|0));hp=Math.max(1,Math.min(5,d.hp|0));pots=d.pots|0;questStage=d.questStage|0;caveQuestStage=Number.isFinite(d.caveQuestStage)?Math.max(0,Math.min(4,d.caveQuestStage)):0;caveAmbushKills=Number.isFinite(d.caveAmbushKills)?Math.max(0,Math.min(10,d.caveAmbushKills)):0;caveAmbushSpawned=Number.isFinite(d.caveAmbushSpawned)?Math.max(0,Math.min(10,d.caveAmbushSpawned)):0;caveTrialStage=Number.isFinite(d.caveTrialStage)?Math.max(0,Math.min(5,d.caveTrialStage)):0;caveTrialKills=Number.isFinite(d.caveTrialKills)?Math.max(0,Math.min(5,d.caveTrialKills)):0;caveHeavyKills=Number.isFinite(d.caveHeavyKills)?Math.max(0,Math.min(3,d.caveHeavyKills)):0;caveHeavyNextVolley=frame+100;cloudQuestStage=Number.isFinite(d.cloudQuestStage)?Math.max(0,Math.min(2,d.cloudQuestStage)):0;cloudMeadowStage=Number.isFinite(d.cloudMeadowStage)?Math.max(0,Math.min(2,d.cloudMeadowStage)):0;cloudMeadowKills=Number.isFinite(d.cloudMeadowKills)?Math.max(0,Math.min(5,d.cloudMeadowKills)):0;cloudBossStage=Number.isFinite(d.cloudBossStage)?Math.max(0,Math.min(2,d.cloudBossStage)):0;cloudBossKills=Number.isFinite(d.cloudBossKills)?Math.max(0,Math.min(3,d.cloudBossKills)):0;cloudBossIntroUntil=frame+90;encounterActive=!!d.encounterActive;bossSpawned=!!d.bossSpawned;forestFlags=d.forestFlags&&typeof d.forestFlags==='object'?d.forestFlags:{};caveFlags=d.caveFlags&&typeof d.caveFlags==='object'?d.caveFlags:{};collectibles=d.collectibleLayout===2&&d.collectibles&&typeof d.collectibles==='object'?d.collectibles:{};renderCollectibles();
   // Migración del interior ampliado: conserva misión, regalos y enemigos; solo recoloca a Mimi si guardó dentro de la habitación antigua.
   if(level===1&&(d.mapVersion||0)<18&&d.interior){d.mimi={x:900,y:420};d.dog={x:870,y:434};}
   // Migración del nivel 2: las partidas antiguas sin el llavero reinician solo la investigación para mostrar la nueva guía corregida.
@@ -1812,15 +2152,38 @@ function loadGame(){
   const savedFrame=Number.isFinite(d.savedFrame)?d.savedFrame:0;enemies=Array.isArray(d.enemies)?d.enemies.map(e=>({...e,wakeAt:Math.max(0,(e.wakeAt||0)-savedFrame),lastShot:(e.lastShot||0)-savedFrame})):[];boss=d.boss?{...d.boss,lastShot:(d.boss.lastShot||0)-savedFrame}:null;door=!!d.door;
   // Migración de guardados anteriores: el antiguo stage 2 ya representaba la pelea de gigantes.
   if(level===1&&(d.mapVersion||0)<21){const giantTypes=['crystalbrute','obsidianbrute','cavetroll'];if(zone===1&&caveTrialStage===2&&enemies.some(e=>giantTypes.includes(e.type)))caveTrialStage=3;else if(zone===1&&caveTrialStage===3&&!enemies.length&&door)caveTrialStage=4;if(zone===2&&caveTrialStage===4&&!boss&&door)caveTrialStage=5;}
-  interior=!!d.interior&&level===1&&zone===0;bossName=level===1?'REINA VAMPIRA':'JEFA';shots=[];wasInWater=inWater(mimi.x,mimi.y);footstepFrame=frame;initNeighbors();scene='game';document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';dialog=null;updateHUD();refreshMenu();saveGame();return true;}catch(e){return false;}
+  if(level===2&&(d.mapVersion||0)<22){zone=0;cloudQuestStage=0;cloudMeadowStage=0;cloudMeadowKills=0;cloudBossStage=0;cloudBossKills=0;door=false;d.door=false;d.interior=false;d.enemies=[];d.boss=null;d.mimi={x:90,y:390};d.dog={x:62,y:405};}
+  if(level===2&&(d.mapVersion||0)<23&&zone===0&&!d.interior){const p=d.mimi||{};if((p.x>285&&p.x<500&&p.y>145&&p.y<335)||(p.x>1390&&p.x<1620&&p.y>680&&p.y<860)){d.mimi={x:90,y:390};d.dog={x:62,y:405};}}
+  interior=!!d.interior&&((level===1&&zone===0)||(level===2&&zone===0));bossName=level===1?'REINA VAMPIRA':'JEFA';shots=[];wasInWater=inWater(mimi.x,mimi.y);footstepFrame=frame;initNeighbors();scene='game';document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';dialog=null;updateHUD();refreshMenu();saveGame();return true;}catch(e){return false;}
 }
-function startNewGame(){audioStart();level=0;zone=0;unlockedLevels=1;hp=5;pots=0;questStage=0;caveQuestStage=0;caveAmbushKills=0;caveAmbushSpawned=0;caveTrialStage=0;caveTrialKills=0;caveHeavyKills=0;encounterActive=false;bossSpawned=false;forestFlags={};caveFlags={};collectibles={};renderCollectibles();scene='cutscene';cutTick=0;dialog=null;shots=[];enemies=[];wasInWater=false;footstepFrame=frame;mimi.x=205;mimi.y=300;boy.x=275;boy.y=207;dog.x=220;dog.y=225;setupZone();scene='cutscene';document.getElementById('app').classList.remove('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';updateHUD();saveGame();}
+function startNewGame(){audioStart();level=0;zone=0;unlockedLevels=TEST_ALL_LEVELS_UNLOCKED?5:1;hp=5;pots=0;questStage=0;caveQuestStage=0;caveAmbushKills=0;caveAmbushSpawned=0;caveTrialStage=0;caveTrialKills=0;caveHeavyKills=0;cloudQuestStage=0;cloudMeadowStage=0;cloudMeadowKills=0;cloudBossStage=0;cloudBossKills=0;encounterActive=false;bossSpawned=false;forestFlags={};caveFlags={};collectibles={};renderCollectibles();scene='cutscene';cutTick=0;dialog=null;shots=[];enemies=[];wasInWater=false;footstepFrame=frame;mimi.x=205;mimi.y=300;boy.x=275;boy.y=207;dog.x=220;dog.y=225;setupZone();scene='cutscene';document.getElementById('app').classList.remove('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';updateHUD();saveGame();}
 function openMenu(){if(scene==='game'){saveGame();scene='pause';document.getElementById('app').classList.remove('playing');}else if(scene==='cutscene'){return;}document.getElementById('titleMenu').style.display='flex';closeCollectibles();refreshMenu();}
 function closeMenuToGame(){if(loadGame())return;}
 function loop(){update();draw();requestAnimationFrame(loop)}
 c.addEventListener('pointerdown',e=>{if(scene==='cutscene'&&cutTick>45){e.preventDefault();finishOpeningCinematic();}});
 function interact(){
  if(dialog){nextDialog();return}if(scene==='credits'){location.reload();return}if(scene!=='game')return;
+ // Reino de las Nubes: casa de Lu, conversación familiar y progresión por las tres etapas.
+ if(level===2&&zone===0){
+  if(!interior&&cloudQuestStage===0&&Math.abs(mimi.x-CLOUD_HOUSE_DOOR.x)<78&&mimi.y>455&&mimi.y<555){
+   interior=true;cloudQuestStage=1;mimi.x=910;mimi.y=555;dog.x=880;dog.y=560;saveGame();updateHUD();
+   startDialog('Narrador',['Mimi llega a una casa construida con nubes suaves y entra con Mantequilla.','Al cruzar la puerta, el techo desaparece y aparece una habitación amplia, luminosa y llena de recuerdos.','Una niña de cabeza completamente rapada la espera al otro lado de la alfombra…']);return;
+  }
+  if(interior&&mimi.y>565&&Math.abs(mimi.x-910)<115){
+   if(!collectibles.cloudflower||cloudQuestStage<2){startDialog('Mantequilla',['¡Guau! Antes de salir, Mimi, hablá con Lu. ¡Vino hasta aquí para verte!']);return;}
+   interior=false;mimi.x=910;mimi.y=535;dog.x=880;dog.y=548;cloudQuestStage=2;door=true;saveGame();updateHUD();
+   startDialog('Mantequilla',['¡Qué lindo encuentro! Lu te dio su flor de nube.','Ahora podemos seguir el sendero hasta la puerta del viento.']);return;
+  }
+ }
+ if(level===2&&zone===0&&!interior&&cloudQuestStage>=2&&door&&Math.hypot(mimi.x-CLOUD_EXIT_VILLAGE.x,mimi.y-CLOUD_EXIT_VILLAGE.y)<125){
+  zone=1;setupZone();updateHUD();saveGame();startDialog('Narrador',['Mimi y Mantequilla cruzan un puente de nubes hacia la Pradera Celeste.','El primer tramo es tranquilo. Celeste cuida las rutas del viento y puede tener algo para Mimi.','Más adelante, unas nubes grises bloquean la marca del prado.']);return;
+ }
+ if(level===2&&zone===1&&cloudMeadowStage===2&&door&&Math.hypot(mimi.x-CLOUD_MEADOW_GATE.x,mimi.y-CLOUD_MEADOW_GATE.y)<125){
+  zone=2;setupZone();updateHUD();saveGame();startDialog('Narrador',['Tras despejar la pradera, Mimi llega a un círculo grabado en una isla de tormenta.','La guía la invita a colocarse justo en el centro. Algo antiguo duerme bajo esos símbolos…']);return;
+ }
+ if(level===2&&zone===2&&cloudBossStage===2&&door&&Math.hypot(mimi.x-CLOUD_STORM_GATE.x,mimi.y-CLOUD_STORM_GATE.y)<130){
+  level=3;unlockedLevels=Math.max(unlockedLevels,4);zone=0;hp=5;cloudQuestStage=0;cloudMeadowStage=0;cloudMeadowKills=0;cloudBossStage=0;cloudBossKills=0;setupZone();updateHUD();saveGame();startDialog('Narrador',['Los tres guardianes se disuelven y la tormenta se abre.','Mimi y Mantequilla avanzan hacia un lugar donde el cielo se vuelve violeta…','El Reino de las Nubes queda atrás, pero Lu le dio a Mimi fuerzas para continuar.']);return;
+ }
  if(level===1&&zone===0){
   if(!interior&&caveQuestStage===0&&Math.abs(mimi.x-CAVE_HOUSE_DOOR.x)<68&&mimi.y>=395&&mimi.y<=485){
    interior=true;caveQuestStage=1;mimi.x=900;mimi.y=420;dog.x=870;dog.y=434;saveGame();updateHUD();
@@ -1850,6 +2213,10 @@ function interact(){
   }
  }
  const n=nearbyNPC();if(n){
+  if(n.id==='lu'&&interior){
+   const already=!!collectibles.cloudflower;const lines=already?n.lines.concat(['La flor de nube sigue siendo tuya, Jime. Siempre voy a estar alentándote.']):n.lines;
+   startDialog('Lu',lines,()=>{if(!collectibles.cloudflower){collectibles.cloudflower=true;sfx('pickup');renderCollectibles();}startDialog('Mimi',['¡Lu! ¡Qué alegría verte! Te prometo que voy a seguir hasta encontrarlo.','Gracias por tu flor y por tus palabras. Te quiero muchísimo.'],()=>{cloudQuestStage=2;saveGame();updateHUD();});});return;
+  }
   if(n.id==='abuelito'&&interior){
    const gift=COLLECTIBLE_ITEMS.find(item=>item.id==='keychain');
    const lines=collectibles.keychain?n.lines.concat(['¡Qué alegría que todavía guardés el llavero de la bola número 4! Cada vez que lo veás, acordate de nuestras partidas.']):n.lines.concat([n.giftLine||`Quiero regalarte ${gift.name}.`]);
