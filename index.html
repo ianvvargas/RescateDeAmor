@@ -261,7 +261,7 @@ function sfx(kind){if(!audioCtx)return;
  if(kind==='respawn'){tone(523,.12,'sine',.025);setTimeout(()=>tone(659,.14,'sine',.025),90);setTimeout(()=>tone(784,.2,'sine',.022),180);return;}
  const map={talk:[660,.045],attack:[880,.07],hit:[220,.08],heal:[523,.12],win:[784,.18],pickup:[1046,.12]};const a=map[kind]||map.talk;tone(a[0],a[1],kind==='hit'?'triangle':'square',.04);if(kind==='talk')setTimeout(()=>tone(820,.035,'square',.022),45);
 }
-const WORLD_W=2400,WORLD_H=1400; let cameraX=0,cameraY=0;
+const WORLD_W=2400,WORLD_H=1400; let cameraX=0,cameraY=0,cameraInitialized=false;
 function box(a,b,w,h,col){x.fillStyle=col;x.fillRect(a,b,w,h)}function text(t,a,b,col='#fff',size=10){x.fillStyle=col;x.font=`${size}px monospace`;x.fillText(t,a,b)}
 function shadow(px,py,rx=11){x.fillStyle='rgba(25,22,38,.28)';x.beginPath();x.ellipse(px,py+13,rx,4,0,0,Math.PI*2);x.fill()}
 function sprite(px,py,type,scale=1){
@@ -309,8 +309,16 @@ function sprite(px,py,type,scale=1){
   }else{
    r(-11,-22,22,8,'#472b52');r(-9,-26,18,6,'#62375f');r(-12,-17,5,8,'#472b52');r(7,-18,5,8,'#472b52');r(-13,-26,5,5,'#e6a6d0');r(8,-26,5,5,'#e6a6d0');
   }
-  // small boots and clothing trim
+  // small boots and clothing trim, plus Mimi's new explorer details.
   r(-8,20,7,2,'#b88a70');r(2,20,7,2,'#b88a70');
+  if(type==='mimi'){
+   // Costuras claras, cinturón con hebilla y una pequeña bolsita de viaje.
+   r(-7,1,14,1,'#ffd7e8');r(-2,7,4,2,'#fff0c6');r(-1,7,2,3,'#c58c6a');
+   r(7,5,7,10,outline);r(8,6,5,7,'#a86f9f');r(9,7,3,3,'#f4d99b');r(10,11,2,1,'#fff1c9');
+   // Hebilla de la cinta y pequeños reflejos en el cabello.
+   r(-12,-24,4,2,'#f9e5ef');r(-8,-26,3,2,'#fff7f4');r(8,-19,2,5,'#87506e');r(-4,-22,3,2,'#f3b7d4');
+   r(-11,0,2,5,'#ffd8e8');r(9,0,2,5,'#ffd8e8');
+  }
  }else if(type==='dog'){
   r(-10,-5,20,16,outline);r(-9,-6,18,15,'#efc75f');r(-12,-9,7,12,'#80503a');r(5,-9,7,12,'#80503a');r(-7,-10,14,6,'#f6d77b');r(-5,-1,2,2,'#34223b');r(4,-1,2,2,'#34223b');r(-2,4,5,3,'#a76649');r(-7,9,5,5,'#e5b64e');r(3,9,5,5,'#e5b64e');r(9,7,5,4,'#efc75f');r(11,5,3,3,'#f6d77b');
  }else if(type==='cloudmite'){
@@ -1762,21 +1770,33 @@ function initNeighbors(){
    {id:'bruno',x:360,y:1030,name:'Bruno, el minero',variant:1,zone:1,potionGift:true,lines:['¡Ey, viajera! Esta galería es resbalosa y está llena de criaturas.','Yo conozco un remedio de los hongos azules. Tomá esta vasija para que sigás con fuerzas.']},
    {id:'mina',x:1770,y:240,name:'Mina, la exploradora',variant:2,zone:1,potionGift:true,lines:['¡Mimi! Encontré una pequeña bolsa detrás de esas piedras.','No la necesitás para pelear, pero recordá revisar los rincones de la cueva.']},
    {id:'tadeo',x:615,y:1128,name:'Tadeo, el campista',variant:3,zone:1,potionGift:true,lines:['¡Psst, Mimi! Armé un campamento para descansar mientras exploro los túneles.','Tengo una vasija extra. Llevátela; los colosos que viven más adelante no son nada pequeños.']},
-   {id:'nora',x:1252,y:1172,name:'Nora, la exploradora atrapada',variant:2,zone:1,healingGift:true,lines:['¡Ay, gracias por encontrarme! Una roca cayó y me dejó atrapada aquí debajo.','Tengo unas bayas minerales que guardé para emergencias. Tomá algunas; te ayudarán a recuperar fuerzas.']}
+   {id:'nora',x:1252,y:1172,name:'Nora, la exploradora atrapada',variant:2,zone:1,healingGift:true,lines:['¡Ay, gracias por encontrarme! Una roca cayó y me dejó atrapada aquí debajo.','Tengo unas bayas minerales que guardé para emergencias. Tomá algunas; te ayudarán a recuperar fuerzas.']},
+   {id:'dalia',x:420,y:750,name:'Dalia, la alquimista',variant:4,zone:2,healingGift:true,lines:['Este santuario está lleno de minerales que absorben la energía.','Preparé una mezcla para recuperar fuerzas antes de la batalla contra la Reina Vampira. Tomala, Mimi.']},
+   {id:'ruben',x:940,y:570,name:'Rubén, el centinela',variant:1,zone:2,lines:['La Reina Vampira no abandona su trono. El camino está custodiado por sombras.','Los pilares antiguos marcan el corredor seguro. No te acerqués demasiado a las zonas donde el suelo se vuelve negro.']},
+   {id:'selene',x:1370,y:800,name:'Selene, la talladora',variant:2,zone:2,potionGift:true,lines:['Tallé estos símbolos para mantener dormida a la Reina.','Pero la magia se está debilitando. Llevate esta vasija por si necesitás curarte durante el combate.']}
   ],
   2:[
    {id:'lu',giftId:'cloudflower',x:920,y:408,name:'Lu',spriteType:'lu',zone:0,variant:0,lines:['¡¡¡Jime!!! ¡No puedo creer que viniste hasta aquí!','¡Mimi! Te extrañé muchísimo. Sabía que ibas a seguir adelante, aunque el camino fuera difícil.','No estás sola, Jime. Mantequilla y yo estamos con vos. Sos más fuerte de lo que imaginás.','Guardé esta flor de nube para vos. Quiero que la llevés como recuerdo de nuestra casa y de este abrazo.'],giftLine:'Esta flor de nube es para vos, Jime. Cuando la veás, acordate de que siempre voy a estar alentándote.'},
    {id:'celeste',giftId:'cloudfeather',x:620,y:690,name:'Celeste',variant:2,zone:1,lines:['Cuido los caminos entre las islas flotantes.','Esta pluma cayó de un ave del cielo. Es muy ligera y quiero regalártela.']},
+   {id:'oren',x:350,y:655,name:'Oren, el molinero',variant:1,zone:1,lines:['El molino gira con la corriente que viene de las islas del este.','Desde que aparecieron las nubes grises, el viento cambia de dirección sin avisar. Seguí los faroles y hablá con Celeste.']},
+   {id:'luma',x:255,y:770,name:'Luma, la florista',variant:4,zone:1,healingGift:true,lines:['¡Hola, Mimi! Mis flores guardan pequeñas gotas de rocío.','Preparé una esencia para viajeros que atraviesan la pradera. Tomala antes de seguir hacia las nubes grises.']},
    {id:'nube',x:930,y:1040,name:'Nube, la cuidadora',variant:4,zone:1,healingGift:true,lines:['¡Hola, Mimi! En este prado cuidamos las flores que crecen entre las nubes.','Tomá esta esencia de rocío: recupera dos corazones. ¡La vas a necesitar si se acerca una tormenta!']},
    {id:'eolo',x:1690,y:1045,name:'Eolo, el caminante',variant:3,zone:1,lines:['Armé este campamento para observar cómo cambian las corrientes del cielo.','Los tres guardianes aparecen cuando alguien pisa el centro del círculo de tormenta. No te quedés quieta cuando empiecen a lanzar sus rayos.']},
    {id:'astra',x:500,y:930,name:'Astra, la astrónoma',variant:5,zone:1,lines:['De noche se pueden ver constelaciones debajo de estas islas.','Las nubes grises están absorbiendo la luz de las estrellas. Algo las está alimentando.']},
    {id:'vera',x:1450,y:1080,name:'Vera, la recolectora',variant:2,zone:1,healingGift:true,lines:['¡Qué bueno que llegaste! Encontré esencia de rocío entre estas flores.','Tomá esta esencia: te devolverá dos corazones cuando la necesités.']},
    {id:'nilo',x:2040,y:360,name:'Nilo, el guardián del puente',variant:1,zone:1,lines:['El puente se mueve con el viento, pero aguanta perfectamente.','Vi destellos salir del suelo más adelante. No son flores: parecen pequeñas descargas eléctricas.']},
    {id:'brisa',x:1785,y:585,name:'Brisa, la mensajera',variant:1,zone:0,lines:['Las islas se mueven lentamente con el viento.','La casa de Lu está al otro lado del sendero de nubes. ¡Es una sorpresa que te espera con mucha ilusión!']},
+   {id:'sol',x:300,y:440,name:'Sol, la campanera',variant:0,zone:0,lines:['¡Bienvenida al pueblo de las nubes, Mimi!','Esta campana avisa cuando cambia el viento. Hoy ha sonado sin parar desde que apareció la tormenta.','La casa de Lu está cerca; más adelante vas a encontrar gente que te puede orientar.']},
+   {id:'timo',x:420,y:455,name:'Timo, el panadero',variant:3,zone:0,lines:['¡Probá uno de mis panecillos de vainilla! Bueno… ya se me acabaron.','La gente del reino está preocupada por las nubes grises. Ojalá alguien logre devolverle el color al cielo.']},
    {id:'lirio',x:520,y:820,name:'Lirio, la jardinera',variant:4,zone:0,lines:['¡Mimi! Estas flores solo crecen donde las nubes rozan el sol.','Si escuchás con atención, algunas campanitas suenan cuando pasa un ave celeste.']},
    {id:'tadeoNube',x:1230,y:850,name:'Tadeo, el panadero',variant:3,zone:0,lines:['¡Acabo de sacar panecillos de vainilla de mi horno!','En esta aldea todos nos ayudamos. Lu estaba muy emocionada porque sabía que vendrías.']},
    {id:'mora',x:1935,y:900,name:'Mora, la pintora',variant:2,zone:0,lines:['Estoy pintando el cielo para recordar cómo se veía antes de la tormenta.','Ojalá pronto vuelvan los colores. ¡No dejés de avanzar, Mimi!']},
-   {id:'pipo',x:340,y:980,name:'Pipo, el cuidador de aves',variant:5,zone:0,lines:['¡Shhh! Ese pajarito está aprendiendo a volar.','Las aves del reino conocen atajos entre las islas, pero solo ayudan a quien las trata con cariño.']}
+   {id:'pipo',x:340,y:980,name:'Pipo, el cuidador de aves',variant:5,zone:0,lines:['¡Shhh! Ese pajarito está aprendiendo a volar.','Las aves del reino conocen atajos entre las islas, pero solo ayudan a quien las trata con cariño.']},
+   {id:'maia',x:380,y:750,name:'Maia, la vigía',variant:0,zone:2,lines:['¡Alto, viajera! Más adelante empieza el antiguo camino de los guardianes.','Tres gigantes protegen el círculo. Observá sus movimientos y nunca te quedés quieta.','Cuando el suelo se ilumine, apartate: los rayos nacen de las runas.']},
+   {id:'saira',x:235,y:670,name:'Saira, la guardiana',variant:2,zone:2,healingGift:true,lines:['Llegaste al santuario de la tormenta. Este lugar fue una escuela para guardianes.','Las runas del suelo pueden lanzar descargas. Antes de entrar al círculo, recuperá fuerzas con esta esencia.']},
+   {id:'elion',x:790,y:565,name:'Elion, el cartógrafo',variant:3,zone:2,lines:['Este observatorio fue construido antes de que las nubes se volvieran grises.','Las ruinas marcan el camino hasta la arena. La entrada está abierta, pero el círculo despertará a los colosos.','La Hechicera Celestial espera detrás de ellos. No confundás a los guardianes con la verdadera jefa.']},
+   {id:'nerea',x:1010,y:850,name:'Nerea, la curandera',variant:2,zone:2,healingGift:true,lines:['Llegaste justo a tiempo, Mimi. El aire está cargado de electricidad.','Preparé esencia de rocío y flores de nube para quienes se enfrentan a los guardianes.','Tomá esta curación y descansá un momento antes de entrar al círculo.']},
+   {id:'bront',x:1190,y:530,name:'Bront, el guardián retirado',variant:1,zone:2,potionGift:true,lines:['Yo también protegí este santuario, antes de que la hechicera lo corrompiera.','Los tres gigantes tienen fuerzas distintas: uno es veloz, otro golpea con fuerza y el tercero domina los rayos.','Llevate esta vasija extra. La vas a necesitar en la batalla.']}
   ],
   3:[
    {id:'tic',giftId:'dreamclock',x:860,y:365,name:'Don Tic, el relojero',variant:3,zone:1,lines:['En este sueño los caminos se doblan y el tiempo se confunde.','Llevá este reloj. Sus manecillas siempre buscan el momento de despertar.']},
@@ -1902,7 +1922,7 @@ function setupZone(){
   if(zone===1||zone===2){let types=level===4?['crab','mush','slime']:['slime','crab','mush','bat'];for(let i=0;i<count;i++)enemies.push({x:390+i*205,y:150+(i%3)*115,hp:3,max:3,type:types[(i+zone)%types.length],cool:0,wakeAt:frame+Math.floor(i/2)*40,attackGroup:Math.floor(i/2),lastShot:frame+140+i*20});}
   if(zone===3){boss={x:1450,y:300,hp:10,max:10,cool:0,lastShot:frame};}
  }
- cameraX=0;cameraY=0;
+ cameraX=0;cameraY=0;cameraInitialized=false;
 }
 
 function spawnCaveGalleryWave(){
@@ -2221,6 +2241,146 @@ function drawOpeningCinematic(){
  else cineCaption('Narrador','Y así comienza el rescate de amor.');
  if(t>454){let a=clamp((t-454)/16);box(0,24,480,262,`rgba(20,13,29,${a*.8})`)}
 }
+// ── Capas de ambientación de alta definición para los tres primeros mundos ──
+// Elementos dibujados por piezas pequeñas para conservar la lectura de RPG pixel-art.
+function pixelBloom(px,py,palette=0,scale=1){
+ const sets=[['#f6c7d9','#fff0ad','#b86e93'],['#c9c7f3','#fff1c7','#8d7fc1'],['#b8e8d5','#fff5bd','#6aa58c'],['#f2d6a2','#f9f0d6','#bb8754']];const p=sets[palette%sets.length];
+ x.fillStyle='rgba(39,49,47,.18)';x.fillRect(px-4*scale,py+5*scale,9*scale,2*scale);
+ x.fillStyle='#4c9869';x.fillRect(px-1*scale,py-2*scale,2*scale,8*scale);x.fillRect(px-5*scale,py+1*scale,4*scale,2*scale);x.fillRect(px+1*scale,py+2*scale,4*scale,2*scale);
+ x.fillStyle=p[0];x.fillRect(px-4*scale,py-6*scale,3*scale,3*scale);x.fillRect(px+1*scale,py-6*scale,3*scale,3*scale);x.fillRect(px-6*scale,py-3*scale,3*scale,3*scale);x.fillRect(px+3*scale,py-3*scale,3*scale,3*scale);x.fillStyle=p[1];x.fillRect(px-1*scale,py-3*scale,3*scale,3*scale);x.fillStyle=p[2];x.fillRect(px,py-2*scale,1*scale,1*scale);
+}
+function pixelShrub(px,py,variant=0,scale=1){
+ const palettes=[['#28583e','#3d8050','#6ba765','#9ac477'],['#315a50','#4d8a71','#79b78c','#b2d5a2'],['#42566c','#667e8e','#92a9a8','#cad7bd']];const p=palettes[variant%3];
+ x.fillStyle='rgba(27,35,40,.22)';x.beginPath();x.ellipse(px,py+5*scale,17*scale,5*scale,0,0,Math.PI*2);x.fill();
+ x.fillStyle=p[0];x.fillRect(px-15*scale,py-4*scale,30*scale,9*scale);x.fillRect(px-10*scale,py-9*scale,20*scale,8*scale);x.fillRect(px-5*scale,py-13*scale,11*scale,7*scale);
+ x.fillStyle=p[1];x.fillRect(px-12*scale,py-7*scale,9*scale,6*scale);x.fillRect(px+1*scale,py-10*scale,10*scale,7*scale);x.fillRect(px-4*scale,py-13*scale,6*scale,4*scale);
+ x.fillStyle=p[2];x.fillRect(px-8*scale,py-9*scale,4*scale,3*scale);x.fillRect(px+4*scale,py-12*scale,3*scale,3*scale);x.fillStyle=p[3];x.fillRect(px-2*scale,py-12*scale,3*scale,2*scale);
+}
+function pixelCrystal(px,py,scale=1,palette=0){
+ const colors=[['#3b8fa0','#72d1d3','#d0fff1'],['#7258a2','#b69be7','#f0e3ff'],['#5c7eae','#a7d8f1','#f1fbff'],['#9b7a47','#e1c17c','#fff0bd']][palette%4];
+ x.fillStyle='rgba(20,30,48,.27)';x.beginPath();x.ellipse(px,py+12*scale,18*scale,5*scale,0,0,Math.PI*2);x.fill();
+ x.fillStyle=colors[0];x.beginPath();x.moveTo(px-11*scale,py+9*scale);x.lineTo(px-7*scale,py-11*scale);x.lineTo(px-1*scale,py-26*scale);x.lineTo(px+5*scale,py-8*scale);x.lineTo(px+12*scale,py+9*scale);x.closePath();x.fill();
+ x.fillStyle=colors[1];x.beginPath();x.moveTo(px-7*scale,py-11*scale);x.lineTo(px-1*scale,py-26*scale);x.lineTo(px+5*scale,py-8*scale);x.lineTo(px+2*scale,py+7*scale);x.closePath();x.fill();
+ x.fillStyle=colors[2];x.beginPath();x.moveTo(px-1*scale,py-23*scale);x.lineTo(px+2*scale,py-8*scale);x.lineTo(px,py+1*scale);x.closePath();x.fill();
+ x.fillStyle='rgba(255,255,255,.55)';x.fillRect(px-6*scale,py-9*scale,2*scale,7*scale);
+}
+function pixelLantern(px,py,theme='forest'){
+ const post=theme==='storm'?'#566584':theme==='cave'?'#554b4c':'#76543c',glow=theme==='storm'?'#c7e6ff':theme==='cave'?'#8fe8df':'#ffe4a1';
+ x.fillStyle='rgba(25,28,38,.22)';x.beginPath();x.ellipse(px,py+3,9,3,0,0,Math.PI*2);x.fill();x.fillStyle=post;x.fillRect(px-2,py-28,4,30);x.fillRect(px-6,py-30,12,3);x.fillStyle='#2c3442';x.fillRect(px-6,py-27,12,16);x.fillStyle=glow;x.fillRect(px-3,py-24,6,9);x.fillStyle='rgba(255,238,180,.18)';x.beginPath();x.arc(px,py-20,16,0,Math.PI*2);x.fill();x.fillStyle=theme==='cave'?'#b0e9de':'#d8bf91';x.fillRect(px-8,py-29,16,2);
+}
+function drawForestEnhancements(){
+ // Matorrales, raíces y flores en pequeños grupos, distribuidos entre los caminos existentes.
+ const shrubs=[[75,300,0],[275,165,1],[620,160,0],[770,265,2],[1035,300,0],[1185,850,1],[1450,265,0],[1715,365,1],[1960,690,0],[2215,930,2],[180,970,1],[620,1190,0],[1020,1190,2],[1850,1190,1],[2280,1160,0],[1400,960,1],[80,760,0],[2280,260,2]];
+ shrubs.forEach(([px,py,v],i)=>pixelShrub(px,py,v,.82+(i%3)*.1));
+ const flowers=[[115,350],[310,290],[585,350],[730,390],[980,450],[1160,570],[1390,570],[1680,550],[1900,400],[2140,530],[1770,940],[2040,1030],[1150,1080],[570,1040],[350,920],[930,1220],[2250,780],[1450,1250]];
+ flowers.forEach(([px,py],i)=>pixelBloom(px,py,i%4,.8));
+ // Troncos caídos con anillos de corteza en claros laterales.
+ for(const [px,py,ang] of [[1180,255,-.2],[1785,930,.16],[690,1040,-.12],[2190,260,.22]]){x.save();x.translate(px,py);x.rotate(ang);x.fillStyle='#49382f';x.fillRect(-25,-5,50,11);x.fillStyle='#8e6243';x.fillRect(-22,-4,43,7);x.fillStyle='#bd8b60';x.fillRect(-20,-3,34,2);x.fillStyle='#d9b07d';x.beginPath();x.arc(24,0,5,0,Math.PI*2);x.fill();x.strokeStyle='#80553c';x.lineWidth=1;x.beginPath();x.arc(24,0,3,0,Math.PI*2);x.stroke();x.restore();}
+ // Rocas musgosas con pequeñas vetas de luz.
+ for(const [px,py,v] of [[90,540,0],[690,570,1],[1125,740,0],[1510,470,1],[1980,990,0],[2250,650,1],[310,1080,0]]){x.fillStyle='rgba(30,42,37,.18)';x.beginPath();x.ellipse(px,py+8,17,5,0,0,Math.PI*2);x.fill();x.fillStyle=v?'#788b70':'#687968';x.fillRect(px-12,py-3,24,10);x.fillRect(px-8,py-8,15,8);x.fillStyle='#b2bd88';x.fillRect(px-7,py-7,7,2);x.fillStyle='#d9ca91';x.fillRect(px+5,py-2,3,2);}
+ // Pequeñas balizas de madera que hacen legibles las intersecciones.
+ for(const [px,py,label] of [[700,765,'ARROYO'],[1240,690,'CLARO'],[1880,510,'BOSQUE']]){x.fillStyle='#553b32';x.fillRect(px-2,py-24,4,28);x.fillStyle='#9a7049';x.fillRect(px-12,py-23,25,10);x.fillStyle='#e7c58e';x.fillRect(px-10,py-21,21,6);text(label,px-12,py-15,'#514038',5);}
+ // Más iluminación cálida en la ruta que conduce al primer claro.
+ for(const [px,py] of [[610,478],[1010,565],[1470,675],[1800,585],[2100,435]])pixelLantern(px,py,'forest');
+}
+function drawCaveEnhancements(){
+ const crystals=zone===0?[[180,270,1,0],[560,970,.9,2],[1340,210,1.1,0],[1990,900,.9,1],[2240,300,.8,0],[760,1190,.8,2]]:zone===1?[[220,570,1.1,0],[680,250,1.2,2],[1120,1040,1.1,1],[1580,260,1.2,0],[1980,880,1.25,2],[2260,520,.9,1],[840,1130,.8,0],[1460,970,1,2]]:[[260,245,1.25,1],[680,1050,1.1,0],[1080,240,1.3,2],[1840,1080,1.15,1],[2190,260,1.2,0],[2230,1010,1.1,2]];
+ crystals.forEach(([px,py,sc,p])=>pixelCrystal(px,py,sc,p));
+ // Grietas minerales y pequeñas vetas de cuarzo incrustadas en el piso.
+ for(let i=0;i<42;i++){const px=(i*151+67)%WORLD_W,py=(i*97+113)%WORLD_H;x.strokeStyle=i%2?'rgba(121,197,195,.25)':'rgba(177,151,207,.23)';x.lineWidth=1;x.beginPath();x.moveTo(px,py);x.lineTo(px+5+(i%4)*3,py-3-(i%3)*2);x.lineTo(px+9+(i%5)*3,py+2);x.stroke();if(i%4===0){x.fillStyle='rgba(169,234,223,.48)';x.fillRect(px+2,py-4,2,2);}}
+ // Vigas, lámparas de aceite y herramientas de minero.
+ if(zone===1){
+  for(const [px,py] of [[500,310],[1510,330],[2040,730],[600,1030]]){x.fillStyle='#342f35';x.fillRect(px-5,py-34,10,39);x.fillStyle='#76543c';x.fillRect(px-28,py-30,56,6);x.fillStyle='#b08359';x.fillRect(px-26,py-28,52,2);pixelLantern(px,py+2,'cave');}
+  // Carretilla de mineral y cajones de herramientas en una plataforma lateral.
+  x.fillStyle='rgba(12,19,27,.3)';x.beginPath();x.ellipse(1810,1140,72,12,0,0,Math.PI*2);x.fill();x.fillStyle='#74533f';x.fillRect(1755,1090,98,38);x.fillStyle='#af8154';x.fillRect(1762,1080,84,22);x.fillStyle='#53616a';x.fillRect(1770,1086,69,15);for(let i=0;i<6;i++){x.fillStyle=i%2?'#67b9bd':'#9de1d4';x.fillRect(1774+i*10,1087-(i%2)*4,6,9);}for(const px of [1770,1842]){x.fillStyle='#242a34';x.beginPath();x.arc(px,1134,8,0,Math.PI*2);x.fill();x.fillStyle='#a7a39b';x.beginPath();x.arc(px,1134,3,0,Math.PI*2);x.fill();}
+  // Estantería de muestras junto al campamento de Tadeo.
+  x.fillStyle='#5a463b';x.fillRect(290,1080,90,8);x.fillRect(296,1040,6,44);x.fillRect(368,1040,6,44);x.fillRect(296,1058,78,5);for(let i=0;i<5;i++){x.fillStyle=['#79c5c3','#9f88c6','#d6b77d'][i%3];x.fillRect(304+i*13,1047,8,10);x.fillRect(304+i*13,1065,8,14);}
+ }else if(zone===2){
+  // Primer tramo del santuario: aquí empieza el recorrido hacia la Reina, así que no queda como una sala vacía.
+  pixelCrystal(285,570,.95,0);pixelCrystal(430,805,.8,2);pixelCrystal(85,820,.75,1);
+  // Altar de entrada, bancos de piedra y mosaico agrietado.
+  x.fillStyle='rgba(8,14,24,.28)';x.beginPath();x.ellipse(300,690,116,39,0,0,Math.PI*2);x.fill();
+  x.fillStyle='#424754';x.fillRect(210,636,180,54);x.fillStyle='#777078';x.fillRect(220,626,160,16);x.fillStyle='#9e8b81';x.fillRect(236,631,128,5);x.fillStyle='#273341';x.fillRect(250,652,100,31);x.fillStyle='#6c9da0';x.fillRect(262,658,76,18);x.strokeStyle='#b7d9cc';x.lineWidth=2;x.strokeRect(268,661,64,12);
+  for(let i=0;i<7;i++){x.fillStyle=i%2?'#56505b':'#74646a';x.fillRect(220+i*22,698+(i%2)*4,17,8);}
+  // Columnas partidas, faroles verdes y sarcófagos tallados junto al sendero.
+  for(const [px,py,h] of [[150,590,66],[455,835,82],[710,560,74],[990,840,86],[1270,565,70]]){x.fillStyle='#202b39';x.fillRect(px-18,py-h+8,36,h);x.fillStyle='#59636b';x.fillRect(px-14,py-h,28,h);x.fillStyle='#92938b';x.fillRect(px-20,py-h,40,9);x.fillStyle='#36424d';x.fillRect(px-22,py+1,44,9);x.fillStyle='#a6dfcf';x.fillRect(px-3,py-h+18,6,22);x.fillStyle='rgba(143,225,208,.16)';x.beginPath();x.arc(px,py-h+28,23,0,Math.PI*2);x.fill();}
+  for(const [px,py] of [[570,790],[1130,630],[1450,830]]){x.fillStyle='#353744';x.fillRect(px-33,py-12,66,24);x.fillStyle='#7d7777';x.fillRect(px-29,py-18,58,8);x.fillStyle='#a38d80';x.fillRect(px-24,py-14,48,4);x.fillStyle='#252d38';x.fillRect(px-10,py-8,20,11);}
+  // Campamento de una expedición perdida: tienda, mapa, cofres y brasero.
+  x.fillStyle='rgba(9,17,28,.24)';x.beginPath();x.ellipse(825,740,95,21,0,0,Math.PI*2);x.fill();x.fillStyle='#4b4352';x.beginPath();x.moveTo(748,746);x.lineTo(810,664);x.lineTo(890,746);x.closePath();x.fill();x.fillStyle='#a88ba7';x.beginPath();x.moveTo(763,741);x.lineTo(811,680);x.lineTo(875,741);x.closePath();x.fill();x.fillStyle='#282f40';x.fillRect(800,713,25,34);x.fillStyle='#846047';x.fillRect(910,727,40,27);x.fillStyle='#c39c6b';x.fillRect(914,720,32,9);pixelLantern(950,775,'cave');
+  // Santuario previo a la Reina: estandartes, pebeteros, mosaicos y dos estatuas guardianas.
+  for(const [px,py,flip] of [[570,300,1],[1880,300,-1],[620,1080,1],[1830,1080,-1]]){x.fillStyle='#332e3d';x.fillRect(px-4,py-78,8,80);x.fillStyle='#70516e';x.fillRect(px-17,py-72,34,42);x.fillStyle='#a37d9e';x.fillRect(px-13,py-68,26,33);x.fillStyle='#e8c5b0';x.fillRect(px-3,py-62,6,6);x.fillStyle='#29293a';x.fillRect(px-11,py-22,22,18);x.fillStyle='#92705a';x.fillRect(px-15,py-4,30,7);pixelLantern(px+flip*23,py-2,'cave');}
+  for(const [px,py] of [[900,500],[1980,500],[900,950],[1980,950]]){x.fillStyle='#393644';x.fillRect(px-13,py-28,26,31);x.fillStyle='#8b6556';x.fillRect(px-8,py-38,16,12);x.fillStyle='#f1b77c';x.beginPath();x.moveTo(px,py-60);x.lineTo(px-9,py-39);x.lineTo(px+9,py-39);x.closePath();x.fill();x.fillStyle='rgba(246,168,112,.19)';x.beginPath();x.arc(px,py-45,24,0,Math.PI*2);x.fill();}
+ }
+ // Formaciones de estalactitas con capas y brillo, sin invadir las rutas.
+ for(let i=0;i<28;i++){const px=(i*173+41)%WORLD_W,top=i%2===0,py=top?92+(i%4)*8:1300-(i%4)*7,h=13+(i%5)*7;x.fillStyle=i%3?'#52616a':'#6e7780';x.beginPath();if(top){x.moveTo(px-7,py);x.lineTo(px+7,py);x.lineTo(px,py+h); }else{x.moveTo(px-8,py);x.lineTo(px+8,py);x.lineTo(px,py-h);}x.closePath();x.fill();x.fillStyle='rgba(210,231,222,.26)';x.fillRect(px-2,top?py+4:py-h,2,Math.max(4,h-6));}
+}
+function drawCloudEnhancements(){
+ if(zone===0){
+  // Plaza de bienvenida visible desde el primer paso: toldo de pan, fuente y campanario pequeño.
+  drawCloudHouse(185,250,.52,'#d7b1e6');
+  cloudBlob(315,510,58,22,'#fbffff');x.fillStyle='#8e9fbb';x.fillRect(275,496,80,22);x.fillStyle='#d9e7ee';x.fillRect(281,500,68,14);x.fillStyle='#b58dc4';x.fillRect(293,486,44,13);for(let k=0;k<4;k++){x.fillStyle=['#efbdd7','#f3dca2','#b6e1dc','#cbb5e8'][k];x.fillRect(283+k*17,514,11,7);}
+  x.fillStyle='rgba(75,105,137,.18)';x.beginPath();x.ellipse(115,500,47,15,0,0,Math.PI*2);x.fill();x.fillStyle='#829dbb';x.beginPath();x.ellipse(115,492,38,14,0,0,Math.PI*2);x.fill();x.fillStyle='#9fe0e7';x.beginPath();x.ellipse(115,489,27,8,0,0,Math.PI*2);x.fill();for(let k=0;k<5;k++)pixelBloom(91+k*12,475,k%3,.55);
+  x.fillStyle='#8198b6';x.fillRect(400,275,7,55);cloudBlob(403,270,20,10,'#f7ffff');x.fillStyle='#efc78e';x.beginPath();x.arc(403,267,5,0,Math.PI*2);x.fill();
+  for(const [px,py] of [[70,520],[185,520],[385,520]]){pixelLantern(px,py,'storm');}
+  // Casas y pequeñas plazas laterales para que la aldea tenga una silueta reconocible.
+  for(const [px,py,sc,accent] of [[270,840,.68,'#d7b1e6'],[2120,610,.72,'#b3d7e9'],[1390,1090,.62,'#edc4d9']]){drawCloudHouse(px,py,sc,accent);}
+  // Pabellón de música con columnas, tejado curvo y campanas.
+  cloudBlob(1080,1020,98,30,'#f7ffff');x.fillStyle='#829bb8';x.fillRect(1015,1002,130,12);for(const px of [1030,1130]){x.fillStyle='#a8b8ce';x.fillRect(px-5,965,10,43);cloudBlob(px,965,15,9,'#f3fbf8');}x.fillStyle='#c6a9d7';x.beginPath();x.moveTo(1005,970);x.quadraticCurveTo(1080,910,1155,970);x.lineTo(1140,980);x.quadraticCurveTo(1080,940,1020,980);x.closePath();x.fill();for(let i=0;i<5;i++){x.fillStyle='#f5dca7';x.beginPath();x.arc(1040+i*20,985,3,0,Math.PI*2);x.fill();}
+  // Jardines elevados, bancos acolchados y señalización con flechas.
+  for(const [px,py] of [[345,720],[1280,760],[1940,1140],[2240,330]]){cloudBlob(px,py,48,22,'#f9ffff');for(let k=0;k<5;k++)pixelBloom(px-25+k*12,py-7,k%3,.55);}
+  for(const [px,py] of [[740,620],[1640,850],[2030,710]]){x.fillStyle='#8a7c9f';x.fillRect(px-19,py-3,38,6);x.fillStyle='#d9cbe2';x.fillRect(px-16,py-8,32,5);x.fillStyle='#8197b2';x.fillRect(px-16,py+3,4,9);x.fillRect(px+12,py+3,4,9);}
+ }
+ if(zone===1){
+  // Primer claro de la pradera: un mirador, jardín de campanas y pequeña estación de viento.
+  cloudBlob(165,810,65,25,'#f9ffff');x.fillStyle='#8ea4bd';x.fillRect(120,791,90,20);x.fillStyle='#dce9ed';x.fillRect(127,796,76,10);for(let k=0;k<5;k++)pixelBloom(132+k*15,783,k%3,.62);
+  x.fillStyle='rgba(67,89,128,.19)';x.beginPath();x.ellipse(360,600,53,15,0,0,Math.PI*2);x.fill();x.fillStyle='#849bb8';x.fillRect(352,555,16,54);x.fillStyle='#e7f1f1';x.fillRect(356,565,8,35);x.save();x.translate(360,554);x.rotate(frame*.014);for(let k=0;k<4;k++){x.rotate(Math.PI/2);x.fillStyle=k%2?'#d8c9ec':'#f7f4e8';x.beginPath();x.moveTo(-4,0);x.lineTo(-7,-37);x.lineTo(7,-37);x.lineTo(4,0);x.closePath();x.fill();}x.fillStyle='#f2d69e';x.beginPath();x.arc(0,0,6,0,Math.PI*2);x.fill();x.restore();
+  cloudBlob(260,845,43,18,'#f8ffff');x.fillStyle='#829db9';x.fillRect(224,827,72,12);x.fillStyle='#b4d8dc';x.fillRect(232,817,56,13);for(let k=0;k<4;k++)pixelBloom(240+k*14,809,k%3,.58);
+  // Casas de observadores y torres de viento alrededor de la pradera.
+  for(const [px,py,sc,a] of [[230,300,.62,'#c9b4e4'],[1720,900,.72,'#b5d8e8'],[2200,270,.58,'#e9c1d8']])drawCloudHouse(px,py,sc,a);
+  // Molino de cuatro aspas y base de piedra, con hélice animada.
+  x.fillStyle='rgba(64,82,117,.18)';x.beginPath();x.ellipse(700,420,44,12,0,0,Math.PI*2);x.fill();x.fillStyle='#899eb9';x.fillRect(692,370,16,52);x.fillStyle='#e6eef0';x.fillRect(696,379,8,35);x.save();x.translate(700,370);x.rotate(frame*.012);for(let k=0;k<4;k++){x.rotate(Math.PI/2);x.fillStyle=k%2?'#cbb8e1':'#f7f2e8';x.beginPath();x.moveTo(-4,-3);x.lineTo(-8,-43);x.lineTo(8,-43);x.lineTo(4,-3);x.closePath();x.fill();x.strokeStyle='#8498b5';x.lineWidth=1;x.stroke();}x.fillStyle='#f3d99d';x.beginPath();x.arc(0,0,7,0,Math.PI*2);x.fill();x.restore();
+  // Mini mercado de tres puestos, con toldos y mercancía dibujada en píxeles.
+  for(let n=0;n<3;n++){const px=330+n*105,py=1110;x.fillStyle='rgba(55,73,110,.18)';x.beginPath();x.ellipse(px,py+12,42,9,0,0,Math.PI*2);x.fill();x.fillStyle='#7e8eaf';x.fillRect(px-34,py-30,68,35);x.fillStyle=['#e9b9d4','#e9d8a9','#b8dfdb'][n];x.fillRect(px-37,py-37,74,12);for(let k=0;k<4;k++){x.fillStyle=k%2?'rgba(255,255,255,.28)':'rgba(85,73,113,.18)';x.fillRect(px-34+k*18,py-36,18,10);}x.fillStyle='#705a82';x.fillRect(px-25,py-18,50,18);for(let k=0;k<4;k++){x.fillStyle=['#f0d08d','#e3a9c8','#9fd8d3','#b7b0eb'][k];x.fillRect(px-19+k*12,py-15,8,9);}}
+  // Jardineras de estrellas, puentes colgantes y faroles de guía.
+  for(const [px,py] of [[1050,350],[1880,1080],[2280,800],[520,1000]]){x.fillStyle='#889bb8';x.fillRect(px-24,py,48,5);x.fillStyle='#b7d5d1';x.fillRect(px-19,py-12,38,12);for(let k=0;k<5;k++)pixelBloom(px-15+k*8,py-14,k%3,.55);}
+  for(const [px,py] of [[760,620],[1010,790],[1900,680],[2210,900]])pixelLantern(px,py,'storm');
+ }
+ if(zone===2){
+  // Umbral visible al entrar en el santuario: ruinas cercanas, columnas y un pequeño refugio.
+  x.fillStyle='rgba(37,48,76,.22)';x.beginPath();x.ellipse(300,590,105,22,0,0,Math.PI*2);x.fill();
+  x.fillStyle='#657b9e';x.fillRect(238,545,15,65);x.fillRect(345,565,15,48);x.fillStyle='#a9bad0';x.fillRect(226,540,39,9);x.fillRect(334,558,38,9);x.strokeStyle='#d7c8e9';x.lineWidth=5;x.beginPath();x.arc(300,570,48,Math.PI,Math.PI*2);x.stroke();x.fillStyle='#e9d7aa';x.fillRect(289,567,22,8);x.fillStyle='#9fe6ed';x.fillRect(294,577,12,15);
+  // Un pequeño puesto de guardia, con mapa, banco y farol, queda al lado del sendero.
+  x.fillStyle='#596f91';x.fillRect(60,805,100,10);x.fillRect(70,780,8,28);x.fillRect(142,780,8,28);x.fillStyle='#a8b9d0';x.fillRect(65,766,90,15);x.fillStyle='#d7cce5';x.fillRect(73,771,74,6);x.fillStyle='#d8b980';x.fillRect(178,782,27,21);x.fillStyle='#87694e';x.fillRect(180,776,23,8);pixelLantern(218,820,'storm');
+  for(const [px,py,p] of [[80,620,2],[420,600,1],[390,835,0],[260,850,2]])pixelCrystal(px,py,.85,p);
+  // Islas laterales, pequeñas flores y fragmentos suspendidos en el cielo tormentoso.
+  for(const [px,py] of [[50,560],[450,560],[55,860],[450,860]]){cloudBlob(px,py,43,19,'#b3c2d8','rgba(58,73,106,.4)');x.fillStyle='#7186a7';x.fillRect(px-12,py+13,24,8);}
+  // Camino ceremonial hacia la arena: losas partidas, marcas de luz y barreras antiguas.
+  const route=[[0,700],[300,680],[560,720],[820,680],[1070,720],[1260,700],[1450,700]];
+  for(let seg=0;seg<route.length-1;seg++){const a=route[seg],b=route[seg+1],len=Math.hypot(b[0]-a[0],b[1]-a[1]),steps=Math.floor(len/34);for(let j=1;j<steps;j++){const t=j/steps,px=a[0]+(b[0]-a[0])*t,py=a[1]+(b[1]-a[1])*t+(j%2?5:-5);x.fillStyle=j%2?'rgba(230,241,255,.17)':'rgba(83,101,139,.18)';x.beginPath();x.roundRect(px-7,py-3,14,7,2);x.fill();x.strokeStyle='rgba(244,235,205,.22)';x.lineWidth=1;x.stroke();}}
+  // Puestos de guardia abandonados en los bordes del paso.
+  for(const [px,py,flip] of [[360,500,1],[760,930,-1],[1080,485,1]]){x.fillStyle='rgba(31,42,69,.24)';x.beginPath();x.ellipse(px,py+9,47,12,0,0,Math.PI*2);x.fill();x.fillStyle='#657b9e';x.fillRect(px-30,py-28,60,33);x.fillStyle='#aabbd1';x.fillRect(px-25,py-34,50,9);x.fillStyle='#536987';x.fillRect(px-19,py-18,38,18);x.fillStyle='#e7d9af';x.fillRect(px-3,py-24,6,8);x.fillStyle='#8fa3bf';x.fillRect(px-36,py-43,7,48);x.fillRect(px+29,py-43,7,48);x.fillStyle=flip>0?'#e7b9dc':'#b7e8f1';x.beginPath();x.moveTo(px+flip*33,py-42);x.lineTo(px+flip*65,py-34);x.lineTo(px+flip*33,py-24);x.closePath();x.fill();}
+  // Ruinas de un antiguo observatorio: arcos, columnas rotas y un mapa estelar.
+  for(const [px,py,h] of [[560,390,56],[900,1040,70],[1190,360,62],[2020,1030,78]]){x.fillStyle='rgba(44,56,86,.22)';x.beginPath();x.ellipse(px,py+8,45,12,0,0,Math.PI*2);x.fill();x.fillStyle='#788eae';x.fillRect(px-31,py-h,12,h);x.fillRect(px+19,py-h+11,12,h-11);x.fillStyle='#adbed1';x.fillRect(px-36,py-h-5,72,10);x.fillStyle='#e0d5ec';x.fillRect(px-27,py-h+10,4,h-18);x.fillRect(px+23,py-h+18,4,h-25);if(h%2===0){x.fillStyle='#b9c9df';x.beginPath();x.arc(px,py-h+3,31,Math.PI,Math.PI*2);x.strokeStyle='#b9c9df';x.lineWidth=7;x.stroke();}for(let k=0;k<3;k++){x.fillStyle=['#b5e8f0','#dfc1ed','#f2dea9'][k];x.fillRect(px-8+k*8,py-14,5,5);}}
+  // Obeliscos con runas y cristales de energía en ambos lados del corredor.
+  for(const [px,py,p] of [[220,850,0],[650,480,1],[960,880,2],[1280,490,1],[1880,490,0],[2140,900,2]]){pixelCrystal(px,py,.95,p);x.strokeStyle='rgba(224,236,255,.42)';x.lineWidth=1;x.beginPath();x.moveTo(px-15,py+15);x.lineTo(px-22,py+25);x.lineTo(px+17,py+25);x.stroke();}
+  // Restos de campamento: tienda, cofres, mapa y brasero antes de la zona de jefes.
+  x.fillStyle='rgba(34,46,72,.22)';x.beginPath();x.ellipse(990,1035,88,18,0,0,Math.PI*2);x.fill();x.fillStyle='#697e9e';x.beginPath();x.moveTo(925,1030);x.lineTo(978,955);x.lineTo(1050,1030);x.closePath();x.fill();x.fillStyle='#d5e4ee';x.beginPath();x.moveTo(939,1026);x.lineTo(979,970);x.lineTo(1036,1026);x.closePath();x.fill();x.fillStyle='#4b5d7c';x.fillRect(968,1000,22,31);x.fillStyle='#a67a65';x.fillRect(1065,1012,34,23);x.fillStyle='#dfbd8d';x.fillRect(1069,1006,26,8);pixelLantern(1085,1080,'storm');
+  // Cuatro tótems con fragmentos de nube, brazaletes y ojos de luz.
+  for(const [px,py] of [[480,290],[840,1170],[1160,260],[2110,1160]]){x.fillStyle='#4e6181';x.fillRect(px-11,py-49,22,57);x.fillStyle='#879bb8';x.fillRect(px-16,py-44,32,11);x.fillRect(px-14,py-20,28,9);x.fillStyle='#f0dda5';x.fillRect(px-6,py-35,4,5);x.fillRect(px+3,py-35,4,5);x.fillStyle='#b7e8f2';x.fillRect(px-4,py-7,8,7);x.fillStyle='rgba(179,223,255,.15)';x.beginPath();x.arc(px,py-26,27,0,Math.PI*2);x.fill();}
+  // Antorchas de viento y pequeñas banderas marcan la aproximación al círculo.
+  for(const [px,py] of [[170,665],[690,650],[1010,680],[1235,700]]){pixelLantern(px,py,'storm');x.strokeStyle='#7d91b1';x.lineWidth=2;x.beginPath();x.moveTo(px+13,py-23);x.lineTo(px+13,py-58);x.stroke();x.fillStyle='#e3c5e8';x.beginPath();x.moveTo(px+13,py-57);x.lineTo(px+31,py-51);x.lineTo(px+13,py-44);x.closePath();x.fill();}
+  // Halo de tormenta en el suelo, runas pequeñas y fragmentos flotantes.
+  for(let i=0;i<36;i++){const px=1450+Math.cos(i*Math.PI*2/36)*(325+(i%3)*16),py=700+Math.sin(i*Math.PI*2/36)*(218+(i%3)*8);x.fillStyle=i%2?'rgba(185,220,255,.32)':'rgba(248,225,175,.35)';x.fillRect(px,py,3+(i%2),3);}
+ }
+}
+function drawWorldEnhancements(){
+ x.save();
+ if(level===0)drawForestEnhancements();
+ else if(level===1)drawCaveEnhancements();
+ else if(level===2)drawCloudEnhancements();
+ x.restore();
+}
+
 function draw(){if(scene==='intro'||scene==='pause'){
   // Menú con un recorte vivo de la Aldea del Roble, en vez de un fondo plano.
   box(0,0,480,300,'#7db9cf');x.save();x.scale(.42,.42);x.translate(0,-150);drawForestGround();drawForestRiver();drawForestPath();drawForestBridge();decor();drawForestVillageDetails();drawForestProps();x.restore();
@@ -2228,19 +2388,25 @@ function draw(){if(scene==='intro'||scene==='pause'){
   let haze=x.createLinearGradient(0,0,0,300);haze.addColorStop(0,'rgba(24,25,47,.05)');haze.addColorStop(1,'rgba(27,17,34,.42)');x.fillStyle=haze;x.fillRect(0,0,480,300);
   for(let i=0;i<11;i++){let px=(i*47+Math.sin(frame*.025+i)*9+480)%480,py=30+(i*31)%240+Math.sin(frame*.04+i)*5;x.fillStyle=`rgba(255,240,174,${.28+.42*(.5+.5*Math.sin(frame*.07+i))})`;x.fillRect(px,py,3,3)}
   return;
- }if(scene==='cutscene'){drawOpeningCinematic();return;}cameraX=Math.max(0,Math.min(WORLD_W-480,mimi.x-240));const caveHouseDistance=Math.hypot(mimi.x-900,mimi.y-398);const caveHouseFocus=(level===1&&zone===0&&!interior&&caveQuestStage===0)?Math.max(0,Math.min(1,(520-caveHouseDistance)/260)):0;const cameraFollowY=level===0?215:level===1&&zone===1&&caveTrialStage===3?240:level===1&&zone===1?Math.max(175,Math.min(270,mimi.y-170)):level===2?Math.max(155,Math.min(250,mimi.y-165)):150+100*caveHouseFocus;cameraY=interior?(level===2?Math.max(0,Math.min(WORLD_H-300,300)):Math.max(0,Math.min(WORLD_H-300,mimi.y-220))):Math.max(0,Math.min(WORLD_H-300,mimi.y-cameraFollowY));x.save();x.translate(-Math.round(cameraX),-Math.round(cameraY));let pal=palettes[level];if(level===0){drawForestGround();drawForestRiver();drawForestPath();drawForestBridge();decor();drawForestProps()}else if(level===1){drawCaveWorld();drawCaveDungeonDetails();drawCaveSetDressing();drawCaveExtraDecor();drawCaveInteractables();}else if(level===2){drawCloudWorld();drawCloudDecor();drawCloudMeadowDetails();drawCloudPolish();drawCloudAnimals()}else{box(0,0,WORLD_W,WORLD_H,pal[0]);for(let i=0;i<320;i++){let xx=(i*71+Math.floor(frame*.15))%WORLD_W, yy=(i*43)%WORLD_H;box(xx,yy,2,2,pal[1])}decor()} // capas de atrás hacia delante
+ }if(scene==='cutscene'){drawOpeningCinematic();return;}const cameraTargetX=Math.max(0,Math.min(WORLD_W-480,mimi.x-240));
+ // En exteriores Mimi se mantiene centrada; la cámara se desliza suavemente y solo se detiene en los bordes reales del mapa.
+ const cameraTargetY=interior?(level===2?Math.max(0,Math.min(WORLD_H-300,300)):Math.max(0,Math.min(WORLD_H-300,mimi.y-220))):Math.max(0,Math.min(WORLD_H-300,mimi.y-150));
+ if(!cameraInitialized){cameraX=cameraTargetX;cameraY=cameraTargetY;cameraInitialized=true;}
+ else{cameraX+=(cameraTargetX-cameraX)*.24;cameraY+=(cameraTargetY-cameraY)*.24;}
+ x.save();x.translate(-Math.round(cameraX),-Math.round(cameraY));let pal=palettes[level];if(level===0){drawForestGround();drawForestRiver();drawForestPath();drawForestBridge();decor();drawForestProps()}else if(level===1){drawCaveWorld();drawCaveDungeonDetails();drawCaveSetDressing();drawCaveExtraDecor();drawCaveInteractables();}else if(level===2){drawCloudWorld();drawCloudDecor();drawCloudMeadowDetails();drawCloudPolish();drawCloudAnimals()}else{box(0,0,WORLD_W,WORLD_H,pal[0]);for(let i=0;i<320;i++){let xx=(i*71+Math.floor(frame*.15))%WORLD_W, yy=(i*43)%WORLD_H;box(xx,yy,2,2,pal[1])}decor()} // capas de atrás hacia delante
  if(level===2){for(let i=0;i<22;i++){box(i*78,45+(i%2)*35,48,20,'rgba(255,255,255,.18)')}}if(level===3){box(0,0,WORLD_W,WORLD_H,'rgba(28,13,49,.45)');for(let i=0;i<8;i++){text('✦',i*62+15,(i*41+frame)%280+10,'#e8c6ff',12)}}if(level===4){box(25,20,WORLD_W-50,WORLD_H-40,'rgba(42,22,48,.12)');for(let i=0;i<22;i++)box(50+i*72,20,5,WORLD_H-40,'rgba(255,210,160,.10)')}
  if(level===0){let target=getForestTarget();drawTrail(target);drawForestVillageDetails();drawForestPortal()}
  if(level===1&&zone===0){if(interior){drawGrandpaHouseInterior();drawCaveGuide();}else{drawGrandpaHouseExterior();drawCaveGuide();}}else if(level===1){drawCaveGuide();}
  if(level===2&&zone===0){if(interior)drawCloudHouseInterior();else drawCloudHouseExterior();drawCloudGuide();}else if(level===2){drawCloudGuide();}
  if(level===4&&zone===2){sprite(1350,300,'boy',1.5);text('♥',1350,270,'#ff9cbd',16)}
+ drawWorldEnhancements();
  if(!interior)for(let e of enemies){const sz=e.size||1,isGiant=e.type==='crystalbrute'||e.type==='obsidianbrute'||e.type==='cavetroll',isCloudBoss=level===2&&zone===2&&['cloudswift','stormbrute','cloudseer'].includes(e.type),large=isGiant||isCloudBoss;sprite(e.x,e.y,e.type,sz);const bw=(large?58:14)*sz,hpY=e.y-(large?55:20)*sz,hpw=bw*(e.hp/e.max);box(e.x-bw/2,hpY,bw,large?6:3,'rgba(24,22,33,.92)');box(e.x-bw/2,hpY,hpw,large?6:3,e.hp<=2?'#ffad8c':large?'#d6d4ff':'#ffdb83');if(large){const names={crystalbrute:'ORCO GEODA',obsidianbrute:'ORCO OBSIDIANA',cavetroll:'TROLL CAVERNARIO',cloudswift:'NIMBO VELOZ',stormbrute:'TRUENO PESADO',cloudseer:'VIGÍA DEL RAYO'};const nm=names[e.type]||'GUARDIÁN';text(nm,e.x-nm.length*2.1,hpY-7,'#fff8dc',8);}}
  if(boss&&!interior){if(level===2&&zone===2&&cloudBossStage===2){sprite(boss.x,boss.y,'cloudwitch',1.9);const bx=cameraX+105,bw=270;box(bx,15,bw,9,'rgba(35,22,57,.92)');box(bx,15,bw*boss.hp/boss.max,9,'#bd8ff0');box(bx,15,bw*boss.hp/boss.max,3,'#fff0c6');text('HECHICERA CELESTIAL',bx+74,11,'#fff4d7',9);}else{sprite(boss.x,boss.y,level===1?'vampireBoss':'boss',level===1?2.0:1.5);box(cameraX+145,18,205,6,'#39213d');box(cameraX+145,18,205*boss.hp/boss.max,6,'#f28bb9');text(bossName,cameraX+145,13,'#fff',8)}}
  for(let s of shots){const angle=Math.atan2(s.vy,s.vx),flutter=Math.sin(frame*.55+(s.wing||0))*.22;x.save();x.translate(s.x,s.y);x.rotate(angle);x.shadowColor='rgba(255,211,241,.9)';x.shadowBlur=9;x.fillStyle='#f7a4dc';x.beginPath();x.ellipse(-2,-5,5,7,-.55+flutter,0,Math.PI*2);x.ellipse(-2,5,5,7,.55-flutter,0,Math.PI*2);x.fill();x.fillStyle='#c99af2';x.beginPath();x.ellipse(3,-3,3,4,-.5,0,Math.PI*2);x.ellipse(3,3,3,4,.5,0,Math.PI*2);x.fill();x.fillStyle='#fff5cb';x.fillRect(-1,-4,3,8);x.fillStyle='#fff';x.fillRect(-4,-7,2,2);x.fillRect(-4,5,2,2);x.restore()}
  for(let p of impactBursts){let a=Math.max(0,p.life/p.max);if(p.hue===3){x.strokeStyle=`rgba(255,244,205,${a})`;x.lineWidth=2;x.beginPath();x.arc(p.x,p.y,p.size*(1-a*.45),0,Math.PI*2);x.stroke();}else{let colors=['#ffe9a8','#ff9ed2','#b8f1e1'];x.fillStyle=colors[p.hue];x.globalAlpha=a;x.fillRect(p.x,p.y,p.size,p.size);x.globalAlpha=1;}}
  for(let q of enemyShots){const orbColor=q.kind==='cloudLine'?'#fff2a3':q.kind==='cloudSpread'?'#9eeeff':q.kind==='cloudHoming'?'#d7b2ff':q.kind==='heavyVolley'?(q.source==='crystalbrute'?'#8ce9e8':q.source==='obsidianbrute'?'#c69bea':'#f4a66f'):q.kind==='magic'?'#ff76c7':q.kind==='cavebat'?'#8ce9df':q.kind==='cavespider'?'#d39ad1':q.kind==='crystalgolem'?'#80d8e8':q.kind==='vampire'?'#c28bea':'#a9e8ff';const ang=Math.atan2(q.vy,q.vx);x.save();x.translate(q.x,q.y);x.rotate(ang);if(q.kind==='cloudLine'){x.fillStyle='rgba(255,236,154,.22)';x.fillRect(-17,-7,34,14);x.fillStyle='#fff2a3';x.fillRect(-13,-3,26,6);x.fillStyle='#fff';x.fillRect(-9,-1,18,2);}else if(q.kind==='cloudSpread'){x.fillStyle='rgba(126,231,255,.22)';x.beginPath();x.ellipse(0,0,12,8,0,0,Math.PI*2);x.fill();x.fillStyle=orbColor;x.beginPath();x.arc(0,0,5,0,Math.PI*2);x.fill();x.fillStyle='#fff';x.fillRect(-2,-2,3,3);}else if(q.kind==='cloudHoming'){x.fillStyle='rgba(206,160,255,.24)';x.beginPath();x.arc(0,0,11,0,Math.PI*2);x.fill();x.strokeStyle='#efdcff';x.lineWidth=2;x.beginPath();x.arc(0,0,8,0,Math.PI*2);x.stroke();x.fillStyle=orbColor;x.beginPath();x.arc(0,0,5,0,Math.PI*2);x.fill();x.fillStyle='#fff';x.fillRect(-2,-2,3,3);}else{x.fillStyle=orbColor;x.beginPath();x.arc(0,0,(q.kind==='heavyVolley'||q.kind==='magic')?6:4,0,Math.PI*2);x.fill();x.fillStyle='rgba(255,255,255,.8)';x.fillRect(-1,-1,2,2);}x.restore();}
  drawWaterEffects();sprite(dog.x,dog.y,'dog');sprite(mimi.x,mimi.y,'mimi');if(level===0)drawForestPortalForeground();
- for(const n of npcs){if(n.zone!==undefined&&n.zone!==zone)continue;if((n.id==='abuelito'||n.id==='lu')&&!interior)continue;if(interior&&n.id!==(level===1?'abuelito':'lu'))continue;sprite(n.x,n.y,n.spriteType||'neighbor',n.spriteType==='grandpa'?1.45:n.spriteType==='lu'?.92:1.05,n.variant||0);text(n.name,n.x-24,n.y-25,'#fff6d7',7);if(n.giftId&&!collectibles[n.giftId]){let sparkle=10+Math.sin(frame*.12+n.x)*2;text('✦',n.x+11,n.y-35-sparkle*.18,'#ffe39a',10)}}
+ for(const n of npcs){if(n.zone!==undefined&&n.zone!==zone)continue;if((n.id==='abuelito'||n.id==='lu')&&!interior)continue;if(interior&&n.id!==(level===1?'abuelito':'lu'))continue;sprite(n.x,n.y,n.spriteType||'neighbor',n.spriteType==='grandpa'?1.45:n.spriteType==='lu'?.92:1.05,n.variant||0);x.save();x.font='7px monospace';x.lineWidth=2.5;x.lineJoin='round';x.strokeStyle='rgba(35,27,45,.86)';x.strokeText(n.name,n.x-24,n.y-25);x.restore();text(n.name,n.x-24,n.y-25,'#fff6d7',7);if(n.giftId&&!collectibles[n.giftId]){let sparkle=10+Math.sin(frame*.12+n.x)*2;text('✦',n.x+11,n.y-35-sparkle*.18,'#ffe39a',10)}}
  if(level===1&&zone===1)drawCaveHiddenNPCOverlay();
  let near=nearbyNPC(),prop=level===0?nearbyForestProp():null,cavePickup=level===1?nearbyCavePickup():null,caveFeature=level===1&&!interior?nearbyCaveFeature():null,poolTableNear=interior&&level===1&&Math.hypot(mimi.x-880,mimi.y-325)<125,houseDoor=level===1&&zone===0&&!interior&&Math.abs(mimi.x-CAVE_HOUSE_DOOR.x)<68&&mimi.y>=395&&mimi.y<=485,exitHouse=interior&&level===1&&mimi.y>542&&Math.abs(mimi.x-900)<100,atCaveGate=level===1&&!interior&&door&&Math.hypot(mimi.x-CAVE_EXIT_TARGET.x,mimi.y-(CAVE_EXIT_TARGET.y+45))<115,cloudHouseDoor=level===2&&zone===0&&!interior&&Math.abs(mimi.x-CLOUD_HOUSE_DOOR.x)<82&&mimi.y>455&&mimi.y<555,cloudHomeExit=level===2&&zone===0&&interior&&mimi.y>565&&Math.abs(mimi.x-910)<115,cloudGateNear=level===2&&!interior&&door&&Math.hypot(mimi.x-(zone===0?CLOUD_EXIT_VILLAGE.x:zone===1?CLOUD_MEADOW_GATE.x:CLOUD_STORM_GATE.x),mimi.y-(zone===0?CLOUD_EXIT_VILLAGE.y:zone===1?CLOUD_MEADOW_GATE.y:CLOUD_STORM_GATE.y))<130,prompt=cloudHouseDoor?'⌂ ENTRAR A LA CASA DE LU':cloudHomeExit?'↩ SALIR DE LA CASA':cloudGateNear?(zone===0?'☁ ENTRAR A LA PRADERA CELESTE':zone===1?'⚡ ENTRAR AL CÍRCULO DE TORMENTA':'🌈 CONTINUAR AL SIGUIENTE MUNDO'):houseDoor?'⌂ ENTRAR A LA CASITA':exitHouse?'↩ SALIR DE LA CASITA':atCaveGate?(zone===2?'↗ SALIR DE LA CUEVA':'↗ ENTRAR A LA SIGUIENTE GALERÍA'):(level===1&&zone===0&&!interior&&caveQuestStage===0)?'➜ INVESTIGÁ: SEGUÍ LAS FLECHAS HASTA LA CASITA':(level===1&&interior&&!collectibles.keychain)?(near?'♡ HABLAR CON ABUELITO':poolTableNear?'🎱 MESA DE BILLAR · INTERACTUAR':'ACERCATE A LA MESA DE BILLAR'):cavePickup?'✚ RECOGER CURACIÓN':caveFeature?caveFeature.prompt:prop?prop.prompt:(near?'♡ ACERCATE Y TOCA HABLAR':'');let el=document.getElementById('npcPrompt');el.textContent=prompt;el.style.display=(scene==='game'&&prompt&&!dialog)?'block':'none';
  if(level===1&&zone<=2){drawCaveGate(CAVE_EXIT_TARGET.x,CAVE_EXIT_TARGET.y,door?(zone===2?'SALIDA':'SIGUIENTE GALERÍA'):'SELLO CERRADO');}else if(level===2&&!interior){const gt=zone===0?CLOUD_EXIT_VILLAGE:zone===1?CLOUD_MEADOW_GATE:CLOUD_STORM_GATE;drawCloudGate(gt.x,gt.y,door?(zone===2?'ARCOÍRIS':zone===1?'PORTAL DEL VIENTO':'PORTAL DE LAS NUBES'):'SELLO DE NUBE',door);}else if(door&&level!==0){box(WORLD_W-112,245,70,92,'#6b536f');box(WORLD_W-103,253,52,79,'#b68bc0');box(WORLD_W-95,261,36,71,'#332842');text('SALIDA',WORLD_W-104,350,'#fff',8)}
@@ -2332,7 +2498,7 @@ function interact(){
   zone=1;setupZone();updateHUD();saveGame();startDialog('Narrador',['Mimi y Mantequilla cruzan un puente de nubes hacia la Pradera Celeste.','El primer tramo es tranquilo. Celeste cuida las rutas del viento y puede tener algo para Mimi.','Más adelante, unas nubes grises bloquean la marca del prado.']);return;
  }
  if(level===2&&zone===1&&cloudMeadowStage===2&&door&&Math.hypot(mimi.x-CLOUD_MEADOW_GATE.x,mimi.y-CLOUD_MEADOW_GATE.y)<125){
-  zone=2;setupZone();updateHUD();saveGame();startDialog('Narrador',['Tras despejar la pradera, Mimi llega a un círculo grabado en una isla de tormenta.','La guía la invita a colocarse justo en el centro. Algo antiguo duerme bajo esos símbolos…']);return;
+  zone=2;setupZone();updateHUD();saveGame();startDialog('Narrador',['Tras despejar la pradera, Mimi llega a las ruinas del antiguo Observatorio Celeste.','El camino está lleno de puestos de guardia abandonados, cristales de tormenta y campamentos de exploradores.','Maia y Elion conocen la historia de los tres guardianes; Nerea todavía puede ayudarte a recuperar fuerzas.','Más adelante, el círculo grabado despertará a los gigantes. Y detrás de ellos espera la Hechicera Celestial…']);return;
  }
  if(level===2&&zone===2&&cloudBossStage===3&&door&&Math.hypot(mimi.x-CLOUD_STORM_GATE.x,mimi.y-CLOUD_STORM_GATE.y)<130){
   level=3;unlockedLevels=Math.max(unlockedLevels,4);zone=0;hp=5;cloudQuestStage=0;cloudMeadowStage=0;cloudMeadowKills=0;cloudBossStage=0;cloudBossKills=0;setupZone();updateHUD();saveGame();startDialog('Narrador',['La Hechicera Celestial se convierte en una lluvia de estrellas y la tormenta se disipa.','Los tres sellos del círculo se iluminan y la fortaleza abre el arcoíris.','Mimi y Mantequilla avanzan hacia un lugar donde el cielo se vuelve violeta…']);return;
