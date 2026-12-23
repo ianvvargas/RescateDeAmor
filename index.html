@@ -82,11 +82,145 @@
 }
 .rotateNotice{display:none;position:fixed;inset:0;z-index:20;background:#171323;align-items:center;justify-content:center;text-align:center;padding:28px;color:#ffe0ef;font-size:16px;line-height:1.6}
 .rotateNotice span{display:block;font-size:34px;margin-bottom:12px}
-</style></head><body><div class="rotateNotice"><div><span>↻ 📱</span>Girā tu teléfono de lado para jugar a <b>Rescate de Amor</b> en horizontal.</div></div><main id="app"><header><div><h1>RESCATE DE AMOR</h1><span>Una aventura para Mimi ♡</span></div><button id="start">☰ MENÚ</button></header><div id="screen"><canvas id="game" width="480" height="300"></canvas><div id="titleMenu"><div class="menuPanel" id="mainMenuPanel"><div class="menuTitle">RESCATE DE AMOR</div><div class="menuSub">Una aventura para Mimi ♡</div><button class="menuBtn" id="newGame">▶ INICIAR JUEGO</button><button class="menuBtn secondary" id="continueGame">CONTINUAR</button><button class="menuBtn secondary" id="openLevels">🗺 NIVELES</button><button class="menuBtn secondary" id="openCollectibles">🎁 COLECCIONABLES <span id="collectCount">0/12</span></button><button class="menuBtn secondary" id="musicToggle">♫ Música: ACTIVADA</button><div class="menuHint">Explora la aldea, conoce a sus vecinos y recibe pequeños recuerdos. El progreso se guarda automáticamente en este dispositivo.</div></div><div class="menuPanel" id="levelsPanel" style="display:none"><div class="menuTitle">SELECCIÓN DE NIVELES</div><div class="levelIntro">MODO DE PRUEBA: los cinco mundos están disponibles para revisarlos sin completar los anteriores.</div><div class="levelList" id="levelList"></div><button class="menuBtn secondary" id="backLevels">← VOLVER AL MENÚ</button></div><div class="menuPanel" id="collectPanel" style="display:none"><div class="menuTitle">RECUERDOS DE MIMI</div><div class="collectIntro">Hay 12 recuerdos escondidos entre los cinco mundos. Hablá con los personajes para descubrir quién guarda cada regalo.</div><div class="collectProgress" id="collectProgress">0 de 12 recuerdos encontrados</div><div class="collectGrid" id="collectGrid"></div><button class="menuBtn secondary" id="backMenu">← VOLVER AL MENÚ</button></div></div><div class="npcPrompt" id="npcPrompt">♡ Acercate y toca HABLAR</div><div id="hud"><div><div id="world">Bosque de los Recuerdos</div><div class="hearts" id="hearts">♥♥♥♥♥</div></div><div class="hudright"><div id="zone">Zona 1 de 4</div><div id="inventory">🏺 0</div></div></div><div id="dialog"><div id="speaker"></div><div id="line"></div><div id="hint">Toca INTERACTUAR para continuar</div></div></div><div class="controls"><div class="joystick" id="joystick" aria-label="Joystick de movimiento"><div class="stick" id="stick"></div></div><div class="actions"><button class="ctl attack" id="attack">🦋<br>ATACAR</button><button class="ctl interact" id="interact">♡<br>HABLAR</button><button class="ctl heal" id="heal" title="Usar una vasija para recuperar corazones">✚<br>CURAR</button><button class="ctl ultimate" id="ultimate" title="Se carga cada cinco criaturas derrotadas" disabled>⚡<br>0/5</button></div></div></div><div id="footer"><span>Muévete · dispara mariposas · explora</span><span>♫ Música retro y efectos · Hecho con cariño ♡</span></div></main>
+</style>
+<style id="pixelArtVisualRedesign">
+:root{
+  color-scheme:dark;
+  --pa-ink:#211720;--pa-plum:#382333;--pa-plum2:#503044;
+  --pa-wood:#74402f;--pa-wood-hi:#a75d3b;--pa-wood-shadow:#43232c;
+  --pa-gold:#f0bf75;--pa-cream:#ffe8c2;--pa-rose:#e58ba2;
+  --pa-moss:#536f4b;--pa-mint:#94c39a;
+}
+*{box-sizing:border-box}
+body{
+  background:radial-gradient(ellipse at 50% 15%,#493044 0%,#2b1d2d 48%,#19131d 100%);
+  color:var(--pa-cream);font-family:"Courier New",monospace;
+}
+#app{max-width:1180px;padding:8px 10px;gap:7px}
+header{color:#f8d9c3;text-shadow:2px 2px #2b1726;font-size:12px;letter-spacing:.3px}
+header h1{
+  color:#ffd48a;font-family:Georgia,"Courier New",serif;font-size:clamp(15px,2.2vw,21px);
+  font-weight:900;letter-spacing:1.6px;text-shadow:2px 2px #8b4650,4px 4px #21141f;
+}
+header span{color:#f5c9d0;font-size:10px}
+#start{
+  border:3px solid #f2c47f!important;border-radius:0!important;
+  background:linear-gradient(#a85c3d,#713a32)!important;color:#fff0ce!important;
+  box-shadow:0 4px #38202a, inset 0 0 0 2px rgba(255,226,176,.12);
+  font:900 11px "Courier New",monospace!important;letter-spacing:.5px;
+}
+#screen{
+  border:5px solid #57313a;border-radius:0;background:#30283b;
+  box-shadow:0 0 0 3px #d69b60,0 0 0 6px #291a26,0 10px 25px rgba(0,0,0,.5);
+}
+#game,canvas{
+  image-rendering:pixelated!important;image-rendering:crisp-edges!important;
+  -ms-interpolation-mode:nearest-neighbor;
+}
+#hud{font-family:"Courier New",monospace;font-weight:900;gap:8px;top:8px;left:8px;right:8px}
+#hud>div{
+  padding:5px 8px;background:rgba(42,27,37,.88);border:2px solid #d39a63;
+  box-shadow:3px 3px 0 rgba(31,18,28,.8),inset 0 0 0 1px rgba(255,228,184,.13);
+}
+#world{color:#ffe2a4;font-size:10px;letter-spacing:.4px}
+.hearts{color:#f58a9c;font-size:17px;text-shadow:1px 1px #572c3b}
+.hudright{color:#ffe6c8;font-size:10px}
+#dialog{
+  left:3%;right:3%;bottom:3%;min-height:78px;padding:10px 13px;
+  background:rgba(47,31,45,.97);border:4px solid #e8b775;border-radius:0;
+  box-shadow:0 0 0 3px #52303b,0 5px 0 #1b111a,inset 0 0 0 2px rgba(255,231,190,.12);
+}
+#speaker{color:#ffce87;font-family:Georgia,"Courier New",serif;font-size:13px;text-shadow:1px 1px #6b3940}
+#line{color:#fff0dc;font-size:12px;line-height:1.5}
+#hint{color:#e5adab;font-size:9px}
+#titleMenu{background:linear-gradient(90deg,rgba(27,16,26,.10),rgba(31,17,29,.34));padding:12px}
+.menuPanel{
+  position:relative;width:min(350px,88%);padding:17px 19px 14px;text-align:center;
+  border:4px solid #efbd75;border-radius:0;
+  background:linear-gradient(180deg,rgba(100,57,52,.97),rgba(57,35,47,.98));
+  box-shadow:0 0 0 3px #3a202b,0 7px 0 #1b121b, inset 0 0 0 3px rgba(255,228,181,.13);
+}
+.menuPanel:before,.menuPanel:after{content:"";position:absolute;width:13px;height:13px;background:#f2c37c;box-shadow:0 0 0 2px #63363b;pointer-events:none}
+.menuPanel:before{top:5px;left:5px}.menuPanel:after{right:5px;bottom:5px}
+.menuTitle{
+  color:#ffd68b;font-family:Georgia,"Courier New",serif;font-size:clamp(20px,4vw,29px);
+  font-weight:1000;letter-spacing:1px;line-height:1.12;text-shadow:2px 2px #9a4c51,4px 4px #261722;margin:1px 0 6px;
+}
+.menuSub{font-size:10px;color:#ffd9d3;margin-bottom:13px}
+.menuBtn{
+  position:relative;display:block;width:100%;padding:10px 12px;margin:8px 0;
+  border:3px solid #f3c47a;border-radius:0;
+  background:linear-gradient(180deg,#c57b4a 0%,#9b5038 100%);
+  color:#fff0d0;font:bold 12px "Courier New",monospace;letter-spacing:.3px;
+  text-shadow:1px 1px #65373a;box-shadow:0 4px #4c2930,inset 0 0 0 2px rgba(255,224,178,.12);
+  touch-action:manipulation;
+}
+.menuBtn:active{transform:translateY(3px);box-shadow:0 1px #4c2930}
+.menuBtn.secondary{
+  background:linear-gradient(180deg,#7d5a63 0%,#553948 100%);
+  border-color:#dba76d;color:#ffebd1;box-shadow:0 4px #34202b,inset 0 0 0 2px rgba(255,225,187,.08);
+}
+.menuBtn:disabled{opacity:.42;filter:grayscale(.65);box-shadow:none}
+.menuHint{color:#e9c7ba;font-size:9px;line-height:1.55;margin-top:10px}
+#collectPanel,#levelsPanel{background:linear-gradient(180deg,rgba(81,52,57,.98),rgba(45,31,43,.99))}
+#collectPanel .menuTitle,#levelsPanel .menuTitle{color:#ffd68b}
+.collectIntro{color:#efd6ca}
+.collectTile{
+  border:2px solid #92624c;border-radius:0;background:linear-gradient(180deg,#60414a,#3b2b3b);
+  box-shadow:inset 0 0 0 1px rgba(255,218,169,.08);
+}
+.collectTile.owned{border-color:#e6b66f;background:linear-gradient(180deg,#76564c,#493440);box-shadow:inset 0 0 0 2px rgba(255,220,151,.15)}
+.collectName{color:#fff0d7}.collectState{color:#d7b9b3}.collectProgress{color:#ffd990}
+.collectWorld{border:2px solid rgba(214,165,112,.35);border-radius:0;background:rgba(35,23,33,.5)}
+.collectWorldHead{color:#ffdfaa}.collectWorldHead b{color:#e1c6c1}
+.levelSelectBtn{
+  border:2px solid #9a6c59;border-radius:0;background:linear-gradient(90deg,#5c4147,#3c2d3b);
+  color:#fff0d8;box-shadow:0 2px #2c1c28;
+}
+.levelSelectBtn.available{border-color:#ddb276;background:linear-gradient(90deg,#80554a,#513743)}
+.levelSelectBtn.current{border-color:#f0b5a2;box-shadow:inset 0 0 0 2px rgba(255,221,191,.18),0 2px #2c1c28}
+.levelIcon{border-radius:0;background:#76504a;border:1px solid #d3a46e}
+.levelDesc{color:#dfc7c0}.levelState{color:#ffda97}
+.npcPrompt{
+  padding:5px 9px;background:rgba(54,34,44,.94);border:2px solid #e8b776;border-radius:0;
+  color:#ffe6b2;font-size:9px;box-shadow:2px 2px #2b1924;
+}
+.controls{padding:0 12px 12px;gap:10px}
+.joystick{
+  border:3px solid #e9b77a;border-radius:0;
+  background:linear-gradient(135deg,rgba(116,77,76,.9),rgba(49,34,48,.94));
+  box-shadow:0 4px #39222b,inset 0 0 0 2px rgba(255,226,177,.12);
+}
+.stick{border:3px solid #f1c886;border-radius:0;background:linear-gradient(135deg,#d78e64,#824957);box-shadow:0 3px #412833}
+.ctl,.actions .ctl,.actions .heal{
+  border:3px solid #eac17e;border-radius:0;background:linear-gradient(180deg,#76505a,#493342);
+  color:#fff0d9;font:900 9px "Courier New",monospace;text-shadow:1px 1px #32202b;
+  box-shadow:0 4px #2b1a25,inset 0 0 0 2px rgba(255,226,180,.1);
+}
+.ctl:active,.ctl.down{transform:translateY(3px);box-shadow:0 1px #2b1a25;background:#986b62}
+.actions .attack{background:linear-gradient(180deg,#c86e72,#8a414f);border-color:#f1b3a0}
+.actions .interact{background:linear-gradient(180deg,#729b70,#41634e);border-color:#b9d49b}
+.actions .heal{background:linear-gradient(180deg,#c09457,#785032);border-color:#f1cf8a}
+.actions .ultimate{background:linear-gradient(180deg,#a17bb5,#63466f);border-color:#e5c5ed}
+.small{color:#e0c7bb}
+#footer{color:#e1c2b4;text-shadow:1px 1px #261923;font-size:9px}
+.rotateNotice{background:#241823;color:#ffe4c3}
+@media (orientation:landscape){
+  #app{padding:7px 12px;gap:6px}
+  #screen{border-width:5px}
+  .controls{padding:0 10px 10px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .menuPanel{padding:9px 13px 8px}
+  .menuTitle{font-size:20px}
+  .menuBtn{padding:7px 10px;margin:5px 0;font-size:10px}
+}
+</style>
+</head><body><div class="rotateNotice"><div><span>↻ 📱</span>Girā tu teléfono de lado para jugar a <b>Rescate de Amor</b> en horizontal.</div></div><main id="app"><header><div><h1>RESCATE DE AMOR</h1><span>Una aventura para Mimi ♡</span></div><button id="start">☰ MENÚ</button></header><div id="screen"><canvas id="game" width="480" height="300"></canvas><div id="titleMenu"><div class="menuPanel" id="mainMenuPanel"><div class="menuTitle">RESCATE DE AMOR</div><div class="menuSub">Una aventura para Mimi ♡</div><button class="menuBtn" id="newGame">▶ INICIAR JUEGO</button><button class="menuBtn secondary" id="continueGame">CONTINUAR</button><button class="menuBtn secondary" id="openLevels">🗺 NIVELES</button><button class="menuBtn secondary" id="openCollectibles">🎁 COLECCIONABLES <span id="collectCount">0/12</span></button><button class="menuBtn secondary" id="musicToggle">♫ Música: ACTIVADA</button><div class="menuHint">Explora la aldea, conoce a sus vecinos y recibe pequeños recuerdos. El progreso se guarda automáticamente en este dispositivo.</div></div><div class="menuPanel" id="levelsPanel" style="display:none"><div class="menuTitle">SELECCIÓN DE NIVELES</div><div class="levelIntro">MODO DE PRUEBA: los cinco mundos están disponibles para revisarlos sin completar los anteriores.</div><div class="levelList" id="levelList"></div><button class="menuBtn secondary" id="backLevels">← VOLVER AL MENÚ</button></div><div class="menuPanel" id="collectPanel" style="display:none"><div class="menuTitle">RECUERDOS DE MIMI</div><div class="collectIntro">Hay 12 recuerdos escondidos entre los cinco mundos. Hablá con los personajes para descubrir quién guarda cada regalo.</div><div class="collectProgress" id="collectProgress">0 de 12 recuerdos encontrados</div><div class="collectGrid" id="collectGrid"></div><button class="menuBtn secondary" id="backMenu">← VOLVER AL MENÚ</button></div></div><div class="npcPrompt" id="npcPrompt">♡ Acercate y toca HABLAR</div><div id="hud"><div><div id="world">Bosque de los Recuerdos</div><div class="hearts" id="hearts">♥♥♥♥♥</div></div><div class="hudright"><div id="zone">Zona 1 de 4</div><div id="inventory">🏺 0</div></div></div><div id="dialog"><div id="speaker"></div><div id="line"></div><div id="hint">Toca INTERACTUAR para continuar</div></div></div><div class="controls"><div class="joystick" id="joystick" aria-label="Joystick de movimiento"><div class="stick" id="stick"></div></div><div class="actions"><button class="ctl attack" id="attack">🦋<br>ATACAR</button><button class="ctl interact" id="interact">♡<br>HABLAR</button><button class="ctl heal" id="heal" title="Usar una vasija para recuperar corazones">✚<br>CURAR</button><button class="ctl ultimate" id="ultimate" title="Se carga cada cinco criaturas derrotadas" disabled>⚡<br>0/5</button></div></div></div><div id="footer"><span>Muévete · dispara mariposas · explora</span><span>♫ Música retro y efectos · Hecho con cariño ♡</span></div></main>
 <script>
 (()=>{
 document.addEventListener('selectstart',e=>e.preventDefault());
-const c=document.getElementById('game');c.width=960;c.height=600;const x=c.getContext('2d');x.scale(2,2);x.imageSmoothingEnabled=true;
+const c=document.getElementById('game');c.width=480;c.height=300;const x=c.getContext('2d',{alpha:false});x.imageSmoothingEnabled=false;
 const worlds=[['Bosque de los Recuerdos',['Sendero de las flores','Claro de los bichitos','Jardín escondido','Guarida de la Bruja Coqueta']],['Cueva de los Secretos',['Entrada y casita','Galería de los colosos','Santuario de la Reina','Salida de la cueva']],['Reino de las Nubes',['Casa de Lu','Pradera Celeste','Círculo de Tormenta','Puerta del Arcoíris']],['La Pesadilla de Mimi',['Bosque de los relojes','Laberinto de sombras','Camino al despertar','Torre del sueño']],['Castillo del Amor',['Jardín de guardianes','Pasillos del castillo','Prisión del corazón','Salón de la Reina']]];
 const TEST_ALL_LEVELS_UNLOCKED=true;
 let level=0,zone=0,unlockedLevels=TEST_ALL_LEVELS_UNLOCKED?5:1,hp=5,pots=0,dialog=null,dialogIndex=0,scene='intro',enemies=[],shots=[],enemyShots=[],impactBursts=[],frame=0,keys={},lastDir='down',boss=null,worldTick=0,door=false,ending=false;
