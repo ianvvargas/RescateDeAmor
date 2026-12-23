@@ -93,7 +93,7 @@ let level=0,zone=0,unlockedLevels=TEST_ALL_LEVELS_UNLOCKED?5:1,hp=5,pots=0,dialo
 let lastAttackFrame=-999, hurtUntil=0;
 let questStage=0,encounterActive=false,bossSpawned=false,npcs=[],lastSaveFrame=0,forestFlags={},collectibles={},interior=false;
 let caveQuestStage=0,bossName='BRUJA COQUETA',caveFlags={};
-let caveAmbushKills=0,caveAmbushSpawned=0,caveTrialStage=0,caveTrialKills=0,caveHeavyKills=0,caveHeavyNextVolley=0;
+let caveAmbushKills=0,caveAmbushSpawned=0,caveTrialStage=0,caveTrialKills=0,caveHeavyKills=0,caveHeavyNextVolley=0,caveQueenAwakened=false;
 let cloudQuestStage=0,cloudMeadowStage=0,cloudMeadowKills=0,cloudBossStage=0,cloudBossIntroUntil=0,cloudBossKills=0;
 const SAVE_KEY='rescateAmorSave_v2';
 let mimi={x:240,y:190,face:'down',moving:false},dog={x:215,y:204},boy={x:275,y:190},villains=[{x:365,y:145},{x:405,y:175}],cutTick=0;
@@ -998,42 +998,82 @@ function drawCaveWorld(){
   x.fillStyle='rgba(191,205,205,.15)';x.fillRect(xx+4,76+(i%3)*6,18,2);
   x.fillStyle=i%2?'#35424e':'#414d57';x.fillRect((xx+61)%WORLD_W,1291,28+(i%3)*6,26);
  }
- // Sendero natural de grava que conecta la entrada, la casita y las galerías.
- function cavePath(points,width){
-  x.lineCap='round';x.lineJoin='round';
-  x.beginPath();x.moveTo(points[0][0],points[0][1]);
-  for(let i=1;i<points.length;i++)x.quadraticCurveTo(points[i][0],points[i][1],points[i+1]?.[0]??points[i][0],points[i+1]?.[1]??points[i][1]);
-  const warm=zone===0;
-  x.strokeStyle=warm?'#252d37':'#172633';x.lineWidth=width+16;x.stroke();
-  x.strokeStyle=warm?'#89715f':'#5d5b5d';x.lineWidth=width;x.stroke();
-  x.strokeStyle=warm?'rgba(235,204,158,.34)':'rgba(180,196,190,.22)';x.lineWidth=2.5;x.stroke();
+ // Red de senderos unificada: un camino principal y ramales que nacen de él.
+ // Todos comparten el mismo material y los mismos bordes para que parezcan una sola red,
+ // no caminos distintos colocados uno encima del otro.
+ const caveRoads = zone===1 ? [
+  {p:[[0,390],[250,370],[500,450],[760,630],[980,710],[1260,670],[1540,730],[1800,640],[2060,590],[2185,480],[2390,405]],w:19,s:1.4},
+  {p:[[500,450],[540,340],[700,270],[930,270],[1100,285],[1260,225]],w:12,s:2.2},
+  {p:[[760,630],[805,790],[845,925],[880,1040]],w:11,s:3.1},
+  {p:[[1400,700],[1480,850],[1630,970],[1860,1030],[2160,1040]],w:12,s:4.3},
+  {p:[[1800,640],[1910,770],[1990,875],[2070,955]],w:10,s:5.4},
+  {p:[[2060,590],[2200,655],[2300,770],[2350,900]],w:9,s:6.2}
+ ] : zone===0 ? [
+  {p:[[0,360],[210,340],[390,388],[560,420],[690,478],[900,468],[1110,520],[1340,485],[1560,545],[1810,500],[2035,455],[2295,392]],w:18,s:1.2},
+  {p:[[390,388],[470,275],[675,230],[810,255],[900,330]],w:11,s:2.1},
+  {p:[[1120,520],[1190,650],[1300,720],[1410,760],[1580,710]],w:10,s:3.2},
+  {p:[[1560,545],[1640,690],[1840,765],[2040,730]],w:10,s:4.4},
+  {p:[[560,420],[525,545],[490,660],[455,785]],w:9,s:5.3},
+  {p:[[2035,455],[2100,560],[2140,690],[2145,825]],w:9,s:6.1}
+ ] : [
+  // El sendero nace junto a la entrada, rodea el altar bajo y pasa por Elara y Selene.
+  // Después se curva hacia el anillo exterior del trono para que la llegada a la Reina sea natural.
+  {p:[[0,760],[150,760],[230,760],[410,760],[480,730],[520,690],[720,695],[900,710],[980,740],[1120,760],[1250,785],[1370,800],[1460,760],[1570,730],[1680,690],[1740,690]],w:18,s:1.3},
+  // Ramal norte de Elara hacia los cristales y los símbolos del santuario.
+  {p:[[520,690],[545,610],[660,565],[800,565],[920,610]],w:10,s:2.3},
+  // Vereda del mirador inferior, conectada al camino principal sin formar un segundo sendero paralelo.
+  {p:[[900,710],[880,825],[960,910],[1080,940],[1190,925]],w:9,s:3.4},
+  // Camino lateral que rodea el anillo por el sur y vuelve a la entrada de la arena.
+  {p:[[1370,800],[1380,900],[1500,955],[1640,960],[1740,920],[1740,850]],w:10,s:4.5},
+  // Ramal elevado hacia las vidrieras del norte del santuario.
+  {p:[[1460,760],[1480,650],[1600,610],[1740,585],[1900,600]],w:9,s:5.5},
+  // Acceso secundario al altar oriental, sin cruzar sus columnas.
+  {p:[[1740,690],[1870,685],[1980,735],[2090,820]],w:9,s:6.3}
+ ];
+ const caveSamples=caveRoads.map(r=>({...r,samples:roadSamples(r.p,14)}));
+ const cavePalette=zone===0?{
+  edge:'#242c31',shadow:'#51433f',base:'#786456',inner:'#927866',glint:'rgba(226,194,156,.22)',
+  specks:['rgba(43,36,36,.34)','rgba(207,170,130,.42)','rgba(225,196,159,.25)','rgba(106,76,64,.34)']
+ } : zone===1 ? {
+  edge:'#131f2a',shadow:'#36434d',base:'#626f77',inner:'#77858a',glint:'rgba(194,220,218,.22)',
+  specks:['rgba(17,31,42,.38)','rgba(174,195,196,.38)','rgba(202,212,204,.24)','rgba(77,99,108,.42)']
+ } : {
+  edge:'#171824',shadow:'#342f43',base:'#5c5268',inner:'#71647b',glint:'rgba(202,183,222,.22)',
+  specks:['rgba(22,20,34,.42)','rgba(190,169,213,.35)','rgba(216,198,225,.22)','rgba(92,76,115,.4)']
+ };
+ const caveFill=(expand,color)=>{
+  x.save();
+  for(const r of caveSamples){roadPolygon(r.samples,r.w,r.s,expand);x.fillStyle=color;x.fill();}
+  x.restore();
+ };
+ // Igual que los senderos orgánicos del primer nivel: bordes irregulares, tierra compactada
+ // y un centro ligeramente más claro. Las ramas se dibujan con el mismo material.
+ caveFill(7,cavePalette.edge);
+ caveFill(3,cavePalette.shadow);
+ caveFill(0,cavePalette.base);
+ caveFill(-3,cavePalette.inner);
+ caveFill(-6,cavePalette.glint);
+ // Granos, pequeñas lajas y marcas siguen la curva real de cada ramal, no una franja recta.
+ for(let r=0;r<caveSamples.length;r++){
+  const road=caveSamples[r],pts=road.samples,w=road.w;
+  for(let i=3;i<pts.length-2;i+=3){
+   const pt=pts[i],prev=pts[i-1],next=pts[i+1],dx=next[0]-prev[0],dy=next[1]-prev[1],len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+   const seed=i*13+r*37,side=Math.sin(seed*.73)*w*.66,along=Math.cos(seed*.41)*3;
+   const px=pt[0]+nx*side+dx/len*along,py=pt[1]+ny*side+dy/len*along;
+   x.fillStyle=cavePalette.specks[(i+r)%cavePalette.specks.length];
+   x.beginPath();x.ellipse(px,py,1.3+(i%3)*.7,.8+(i%2)*.45,Math.atan2(dy,dx),0,Math.PI*2);x.fill();
+   if(i%6===0){x.strokeStyle=cavePalette.glint;x.lineWidth=1;x.beginPath();x.moveTo(px-2,py+1);x.lineTo(px+2,py-1);x.stroke();}
+  }
  }
- if(zone===1){
-  // Segunda galería: una red de rutas mineras que serpentea entre simas y andamios.
-  cavePath([[0,390],[250,370],[500,450],[760,630],[980,710],[1260,670],[1540,730],[1800,640],[2060,590],[2185,480],[2390,405]],112);
-  cavePath([[410,455],[540,305],[800,260],[1080,285],[1260,225]],78);
-  cavePath([[760,630],[820,850],[860,1040]],76);
-  cavePath([[1400,700],[1510,885],[1710,1015],[1950,1060],[2160,1040]],82);
-  cavePath([[1840,635],[1980,790],[2070,955]],72);
- }else if(zone===0){
-  // Primera cámara: sendero cálido de losas antiguas que rodea la casita y sus refugios.
-  cavePath([[0,360],[210,340],[390,388],[560,420],[690,478],[900,468],[1110,520],[1340,485],[1560,545],[1810,500],[2035,455],[2295,392]],86);
-  cavePath([[390,388],[470,275],[675,230],[810,255],[900,330]],58);
-  cavePath([[1120,520],[1190,700],[1410,760],[1580,710]],54);
-  cavePath([[1560,545],[1640,690],[1840,765],[2040,730]],52);
-  // Losas cálidas en el umbral de la vivienda, distintas de los rieles de la mina.
-  for(let i=0;i<20;i++){let px=515+i*19,py=410+Math.sin(i*.25)*18;x.fillStyle=i%2?'rgba(235,202,157,.36)':'rgba(44,38,44,.24)';x.fillRect(px,py,12,5);}
- }else{
-  // Santuario final: camino oscuro de basalto con grietas violetas hacia el altar.
-  cavePath([[0,360],[280,335],[550,390],[790,350],[1040,370],[1320,340],[1600,392],[1900,350],[2390,380]],94);
-  cavePath([[430,365],[545,390],[620,415],[650,462],[760,468],[840,468],[900,468]],66);
-  cavePath([[1270,360],[1370,505],[1540,535],[1670,485]],58);
- }
- // Grava y pequeñas losas incrustadas siguiendo el sendero principal.
- for(let i=0;i<190;i++){
-  const xx=(i*67+26)%WORLD_W, yy=332+Math.sin(xx*.004)*19+((i*29)%74)-37;
-  x.fillStyle=i%3===0?'rgba(203,188,158,.30)':i%2?'rgba(42,49,55,.35)':'rgba(229,216,186,.15)';
-  x.fillRect(xx,yy,3+(i%4),2+(i%2));
+ // Piedras pequeñas en las orillas: ayudan a leer el borde sin crear otra franja de camino.
+ for(let r=0;r<caveSamples.length;r++){
+  const road=caveSamples[r],pts=road.samples,w=road.w;
+  for(let i=9;i<pts.length-7;i+=13){
+   const pt=pts[i],prev=pts[i-1],next=pts[i+1],dx=next[0]-prev[0],dy=next[1]-prev[1],len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+   const side=(w+9+(i%3)*2)*(i%2?1:-1),px=pt[0]+nx*side,py=pt[1]+ny*side;
+   x.fillStyle=zone===0?'rgba(133,109,91,.55)':zone===1?'rgba(103,128,135,.46)':'rgba(119,101,143,.48)';
+   x.beginPath();x.ellipse(px,py,2.8+(i%3),1.8+(i%2),Math.atan2(dy,dx),0,Math.PI*2);x.fill();
+  }
  }
  // En la segunda galería, el suelo revela vetas minerales, placas de basalto y huellas de vagonetas.
  if(zone===1){
@@ -1099,6 +1139,8 @@ function drawCaveWorld(){
   x.fillStyle='rgba(30,108,139,.42)';x.beginPath();x.moveTo(980,720);x.quadraticCurveTo(1220,650,1390,755);x.quadraticCurveTo(1560,850,1790,760);x.lineTo(1790,910);x.quadraticCurveTo(1540,1000,1370,875);x.quadraticCurveTo(1190,790,980,870);x.closePath();x.fill();
   x.strokeStyle='rgba(164,235,238,.5)';x.lineWidth=3;x.beginPath();x.moveTo(1020,780);x.quadraticCurveTo(1260,720,1430,810);x.quadraticCurveTo(1600,890,1760,820);x.stroke();
   for(let i=0;i<16;i++){let px=1050+i*68,py=215+(i%4)*245;x.fillStyle=i%2?'#a77bb0':'#ce8bab';x.beginPath();x.ellipse(px,py,8,5,0,0,Math.PI*2);x.fill();x.fillStyle='#f4d5e8';x.fillRect(px-2,py-4,4,3);x.fillStyle='#6b8a74';x.fillRect(px-2,py+4,4,9)}
+  // El sendero de piedra continúa por encima del cauce: es un paso antiguo, ancho y firme.
+  caveFill(7,cavePalette.edge);caveFill(3,cavePalette.shadow);caveFill(0,cavePalette.base);caveFill(-3,cavePalette.inner);caveFill(-6,cavePalette.glint);
  }else if(zone===3){
   const cx=1740,cy=690;
   x.fillStyle='rgba(103,57,116,.16)';x.beginPath();x.arc(cx,cy,190,0,Math.PI*2);x.fill();
@@ -1370,9 +1412,18 @@ function cloudBlob(px,py,rx,ry,color,outline='rgba(80,133,164,.22)'){
  x.fillStyle='rgba(255,255,255,.38)';x.beginPath();x.ellipse(px-rx*.2,py-ry*.37,rx*.28,ry*.14,-.18,0,Math.PI*2);x.fill();
 }
 function cloudPath(points,width=76){
+ // Senderos orgánicos de una sola pieza: bordes suaves y centro mineral,
+ // como raíces/ramas que se conectan sin que una vereda quede montada sobre otra.
  x.save();x.lineCap='round';x.lineJoin='round';
- const stroke=(color,w)=>{x.strokeStyle=color;x.lineWidth=w;x.beginPath();x.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++){const p=points[i-1],q=points[i],mid=(p[0]+q[0])/2;x.quadraticCurveTo(p[0]+(q[0]-p[0])*.62,p[1]+(q[1]-p[1])*.62,q[0],q[1]);}x.stroke();};
- stroke('rgba(80,111,150,.35)',width+20);stroke('#b4d7e7',width);stroke('#e9f5f4',width-18);stroke('rgba(255,255,255,.24)',3);
+ const trace=()=>{x.beginPath();x.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],dx=b[0]-a[0],dy=b[1]-a[1];x.quadraticCurveTo(a[0]+dx*.58,a[1]+dy*.58,b[0],b[1]);}};
+ trace();x.strokeStyle='rgba(57,73,105,.48)';x.lineWidth=width+9;x.stroke();
+ trace();x.strokeStyle='#8498b5';x.lineWidth=width;x.stroke();
+ trace();x.strokeStyle='#aebbd0';x.lineWidth=width-13;x.stroke();
+ trace();x.strokeStyle='rgba(235,244,248,.26)';x.lineWidth=2.5;x.stroke();
+ // pequeñas vetas longitudinales integradas en el mismo sendero, no otra ruta encima.
+ x.globalAlpha=.30;x.strokeStyle='#e5edf1';x.lineWidth=1.5;
+ for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+  for(let k=1;k<=3;k++){const t=k/4,px=a[0]+dx*t,py=a[1]+dy*t,side=(k%2?1:-1)*(width*.22);x.beginPath();x.moveTo(px+nx*side,py+ny*side);x.lineTo(px+nx*(side+4),py+ny*(side+2));x.stroke();}}
  x.restore();
 }
 function drawCloudHouse(px,py,scale=1,accent='#c8a8ec',main=false){
@@ -1556,16 +1607,7 @@ function drawCloudDecor(){
 function drawCloudPolish(){
  if(level!==2)return;
  x.save();
- // Pulido de los senderos: pequeñas losas incrustadas sobre la única ruta principal.
- const P=zone===0?[[0,390],[235,390],[390,412],[555,430],[710,458],[850,475],[1080,485],[1320,500],[1570,500],[1810,490],[2050,485],[2290,480]]:zone===1?[[0,700],[320,690],[560,715],[800,690],[1040,710],[1280,700],[1530,710],[1780,690],[2030,710],[2290,700]]:[[0,700],[300,680],[560,720],[820,680],[1070,720],[1260,700],[1450,700],[1670,680],[1880,720],[2100,690],[2290,700]];
- x.lineCap='round';x.lineJoin='round';
- for(let i=0;i<P.length-1;i++){
-  const a=P[i],b=P[i+1],len=Math.hypot(b[0]-a[0],b[1]-a[1]),steps=Math.max(1,Math.floor(len/54));
-  for(let j=1;j<steps;j++){
-   const t=j/steps,px=a[0]+(b[0]-a[0])*t,py=a[1]+(b[1]-a[1])*t,ang=Math.atan2(b[1]-a[1],b[0]-a[0]);
-   x.save();x.translate(px,py);x.rotate(ang);x.fillStyle=j%2?'rgba(255,255,255,.22)':'rgba(111,150,181,.16)';x.beginPath();x.roundRect(-9,-3,18,5,2);x.fill();x.restore();
-  }
- }
+ // Los caminos ya tienen textura integrada en cloudPath: no se dibuja una segunda capa de losas.
  // Torres de viento, obeliscos de cristal y puentes con arcos decorativos por bioma.
  if(zone===0){
   for(const [px,py,sc] of [[620,235,.8],[1220,875,1],[2020,850,.85]]){
@@ -1773,7 +1815,8 @@ function initNeighbors(){
    {id:'nora',x:1252,y:1172,name:'Nora, la exploradora atrapada',variant:2,zone:1,healingGift:true,lines:['¡Ay, gracias por encontrarme! Una roca cayó y me dejó atrapada aquí debajo.','Tengo unas bayas minerales que guardé para emergencias. Tomá algunas; te ayudarán a recuperar fuerzas.']},
    {id:'dalia',x:420,y:750,name:'Dalia, la alquimista',variant:4,zone:2,healingGift:true,lines:['Este santuario está lleno de minerales que absorben la energía.','Preparé una mezcla para recuperar fuerzas antes de la batalla contra la Reina Vampira. Tomala, Mimi.']},
    {id:'ruben',x:940,y:570,name:'Rubén, el centinela',variant:1,zone:2,lines:['La Reina Vampira no abandona su trono. El camino está custodiado por sombras.','Los pilares antiguos marcan el corredor seguro. No te acerqués demasiado a las zonas donde el suelo se vuelve negro.']},
-   {id:'selene',x:1370,y:800,name:'Selene, la talladora',variant:2,zone:2,potionGift:true,lines:['Tallé estos símbolos para mantener dormida a la Reina.','Pero la magia se está debilitando. Llevate esta vasija por si necesitás curarte durante el combate.']}
+   {id:'selene',x:1370,y:800,name:'Selene, la talladora',variant:2,zone:2,potionGift:true,lines:['Tallé estos símbolos para mantener dormida a la Reina.','Pero la magia se está debilitando. Llevate esta vasija por si necesitás curarte durante el combate.']},
+   {id:'guardiaUmbral',x:520,y:690,name:'Guardia Elara',variant:3,zone:2,bossIntro:true,lines:['¡Mimi, detenete un momento! Soy Elara, la última guardiana del umbral.','La Reina Vampira está al otro lado de esta sala. Hasta ahora te ha sentido, pero todavía no puede alcanzarte desde su trono.','Cuando estés lista, hablá conmigo otra vez. Voy a retirar el sello y anunciar tu llegada. No te preocupés: la Reina no podrá atacarte mientras explorás.']}
   ],
   2:[
    {id:'lu',giftId:'cloudflower',x:920,y:408,name:'Lu',spriteType:'lu',zone:0,variant:0,lines:['¡¡¡Jime!!! ¡No puedo creer que viniste hasta aquí!','¡Mimi! Te extrañé muchísimo. Sabía que ibas a seguir adelante, aunque el camino fuera difícil.','No estás sola, Jime. Mantequilla y yo estamos con vos. Sos más fuerte de lo que imaginás.','Guardé esta flor de nube para vos. Quiero que la llevés como recuerdo de nuestra casa y de este abrazo.'],giftLine:'Esta flor de nube es para vos, Jime. Cuando la veás, acordate de que siempre voy a estar alentándote.'},
@@ -1916,7 +1959,7 @@ function setupZone(){
  initNeighbors();
  if(level===1&&zone===0&&caveQuestStage===3)spawnCaveAmbush(true);
  if(level===1&&zone===1){if(caveTrialStage===0)spawnCaveGalleryWave();else if(caveTrialStage===4){door=true;enemies=[];encounterActive=false;}}
- if(level===1&&zone===2){bossName='REINA VAMPIRA';if(caveTrialStage<5){boss={x:1740,y:690,hp:24,max:24,cool:0,lastShot:frame+90};caveTrialStage=Math.max(caveTrialStage,4);}else{boss=null;door=true;}}
+ if(level===1&&zone===2){bossName='REINA VAMPIRA';boss=null;caveQueenAwakened=false;if(caveTrialStage<5){caveTrialStage=Math.max(caveTrialStage,4);enemyShots=[];enemies=[];encounterActive=false;}else{door=true;enemyShots=[];enemies=[];}}
  if(level!==0&&level!==1&&level!==2){
   let count=(zone===1||zone===2)?(level===4?5:9):0;
   if(zone===1||zone===2){let types=level===4?['crab','mush','slime']:['slime','crab','mush','bat'];for(let i=0;i<count;i++)enemies.push({x:390+i*205,y:150+(i%3)*115,hp:3,max:3,type:types[(i+zone)%types.length],cool:0,wakeAt:frame+Math.floor(i/2)*40,attackGroup:Math.floor(i/2),lastShot:frame+140+i*20});}
@@ -2151,7 +2194,7 @@ function update(){
  if(level===0&&encounterActive&&enemies.length===0){encounterActive=false;questStage++;saveGame();if(questStage===1)startDialog('Mantequilla',['¡Eso es, Mimi! ¡El primer grupo está vencido!','Seguí los puntitos brillantes. ¡Nos esperan más adelante!']);else if(questStage===2)startDialog('Mantequilla',['¡Lo lograste otra vez! ¡Sos increíble!','Ahora los puntitos nos llevan hasta la Bruja Coqueta.']);}
  if(level===0&&bossSpawned&&boss&&boss.hp<=0){boss=null;door=true;questStage=3;sfx('win');startDialog('Mimi',['¡La Bruja Coqueta está derrotada!','¡El primer mundo está a salvo! Vamos, Mantequilla.']);saveGame();}
  if(level===2&&zone===2&&cloudBossStage===2&&boss&&boss.hp<=0){boss=null;cloudBossStage=3;encounterActive=false;door=true;enemyShots=[];sfx('win');startDialog('Mimi',['¡La Hechicera Celestial ha caído! ¡Lo logramos!','Los gigantes ya no pueden volver a oscurecer el Reino de las Nubes.','¡Mantequilla, mirá! ¡El arcoíris volvió a abrirse!']);saveGame();updateHUD();}
- if(level===1&&zone===2&&boss&&boss.hp<=0){boss=null;door=true;caveTrialStage=5;sfx('win');startDialog('Mimi',['¡La Reina Vampira está derrotada!','¡La Cueva de los Secretos está a salvo! ¡Abuelito estará feliz de saberlo!']);saveGame();updateHUD();}else if(level!==0&&level!==1&&level!==2){if(zone===0&&mimi.x>WORLD_W-150)door=true;else if(zone===1||zone===2){if(enemies.length===0&&!door&&frame>60)door=true}else if(zone===3&&boss&&boss.hp<=0){boss=null;door=true;}}
+ if(level===1&&zone===2&&boss&&boss.hp<=0){boss=null;caveQueenAwakened=false;enemyShots=[];door=true;caveTrialStage=5;sfx('win');startDialog('Mimi',['¡La Reina Vampira está derrotada!','¡La Cueva de los Secretos está a salvo! ¡Abuelito estará feliz de saberlo!']);saveGame();updateHUD();}else if(level!==0&&level!==1&&level!==2){if(zone===0&&mimi.x>WORLD_W-150)door=true;else if(zone===1||zone===2){if(enemies.length===0&&!door&&frame>60)door=true}else if(zone===3&&boss&&boss.hp<=0){boss=null;door=true;}}
  updateHUD();
  if(frame-lastSaveFrame>300&&scene==='game'&&!dialog){saveGame();lastSaveFrame=frame;}
 }
@@ -2449,12 +2492,12 @@ function openCollectibles(){renderCollectibles();document.getElementById('mainMe
 function closeCollectibles(){document.getElementById('collectPanel').style.display='none';document.getElementById('levelsPanel').style.display='none';document.getElementById('mainMenuPanel').style.display='block';}
 function saveGame(){
  if(scene!=='game'&&scene!=='cutscene')return;
- try{const data={mapVersion:26,collectibleLayout:2,level,zone,unlockedLevels,hp,pots,questStage,caveQuestStage,caveAmbushKills,caveAmbushSpawned,caveTrialStage,caveTrialKills,caveHeavyKills,caveHeavyNextVolley,cloudQuestStage,cloudMeadowStage,cloudMeadowKills,cloudBossStage,cloudBossKills,cloudBossIntroUntil,encounterActive,bossSpawned,forestFlags,caveFlags,collectibles,interior,savedFrame:frame,mimi:{x:mimi.x,y:mimi.y},dog:{x:dog.x,y:dog.y},enemies,boss,door,scene:'game',savedAt:Date.now()};localStorage.setItem(SAVE_KEY,JSON.stringify(data));refreshMenu();}catch(e){}
+ try{const data={mapVersion:27,collectibleLayout:2,level,zone,unlockedLevels,hp,pots,questStage,caveQuestStage,caveAmbushKills,caveAmbushSpawned,caveTrialStage,caveTrialKills,caveHeavyKills,caveHeavyNextVolley,caveQueenAwakened,cloudQuestStage,cloudMeadowStage,cloudMeadowKills,cloudBossStage,cloudBossKills,cloudBossIntroUntil,encounterActive,bossSpawned,forestFlags,caveFlags,collectibles,interior,savedFrame:frame,mimi:{x:mimi.x,y:mimi.y},dog:{x:dog.x,y:dog.y},enemies,boss,door,scene:'game',savedAt:Date.now()};localStorage.setItem(SAVE_KEY,JSON.stringify(data));refreshMenu();}catch(e){}
 }
 function hasSave(){try{return !!localStorage.getItem(SAVE_KEY)}catch(e){return false}}
 function refreshMenu(){const b=document.getElementById('continueGame');if(b)b.disabled=!hasSave();renderLevelMenu();}
 function loadGame(){
- try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);level=Math.max(0,Math.min(4,d.level|0));unlockedLevels=TEST_ALL_LEVELS_UNLOCKED?5:Math.max(level+1,Math.max(1,Math.min(5,Number.isFinite(d.unlockedLevels)?d.unlockedLevels:1)));zone=Math.max(0,Math.min(level===1?2:3,d.zone|0));hp=Math.max(1,Math.min(5,d.hp|0));pots=d.pots|0;questStage=d.questStage|0;caveQuestStage=Number.isFinite(d.caveQuestStage)?Math.max(0,Math.min(4,d.caveQuestStage)):0;caveAmbushKills=Number.isFinite(d.caveAmbushKills)?Math.max(0,Math.min(10,d.caveAmbushKills)):0;caveAmbushSpawned=Number.isFinite(d.caveAmbushSpawned)?Math.max(0,Math.min(10,d.caveAmbushSpawned)):0;caveTrialStage=Number.isFinite(d.caveTrialStage)?Math.max(0,Math.min(5,d.caveTrialStage)):0;caveTrialKills=Number.isFinite(d.caveTrialKills)?Math.max(0,Math.min(5,d.caveTrialKills)):0;caveHeavyKills=Number.isFinite(d.caveHeavyKills)?Math.max(0,Math.min(3,d.caveHeavyKills)):0;caveHeavyNextVolley=frame+100;cloudQuestStage=Number.isFinite(d.cloudQuestStage)?Math.max(0,Math.min(2,d.cloudQuestStage)):0;cloudMeadowStage=Number.isFinite(d.cloudMeadowStage)?Math.max(0,Math.min(2,d.cloudMeadowStage)):0;cloudMeadowKills=Number.isFinite(d.cloudMeadowKills)?Math.max(0,Math.min(5,d.cloudMeadowKills)):0;cloudBossStage=Number.isFinite(d.cloudBossStage)?Math.max(0,Math.min(3,d.cloudBossStage)):0;cloudBossKills=Number.isFinite(d.cloudBossKills)?Math.max(0,Math.min(3,d.cloudBossKills)):0;cloudBossIntroUntil=frame+90;encounterActive=!!d.encounterActive;bossSpawned=!!d.bossSpawned;forestFlags=d.forestFlags&&typeof d.forestFlags==='object'?d.forestFlags:{};caveFlags=d.caveFlags&&typeof d.caveFlags==='object'?d.caveFlags:{};collectibles=d.collectibleLayout===2&&d.collectibles&&typeof d.collectibles==='object'?d.collectibles:{};renderCollectibles();
+ try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);level=Math.max(0,Math.min(4,d.level|0));unlockedLevels=TEST_ALL_LEVELS_UNLOCKED?5:Math.max(level+1,Math.max(1,Math.min(5,Number.isFinite(d.unlockedLevels)?d.unlockedLevels:1)));zone=Math.max(0,Math.min(level===1?2:3,d.zone|0));hp=Math.max(1,Math.min(5,d.hp|0));pots=d.pots|0;questStage=d.questStage|0;caveQuestStage=Number.isFinite(d.caveQuestStage)?Math.max(0,Math.min(4,d.caveQuestStage)):0;caveAmbushKills=Number.isFinite(d.caveAmbushKills)?Math.max(0,Math.min(10,d.caveAmbushKills)):0;caveAmbushSpawned=Number.isFinite(d.caveAmbushSpawned)?Math.max(0,Math.min(10,d.caveAmbushSpawned)):0;caveTrialStage=Number.isFinite(d.caveTrialStage)?Math.max(0,Math.min(5,d.caveTrialStage)):0;caveTrialKills=Number.isFinite(d.caveTrialKills)?Math.max(0,Math.min(5,d.caveTrialKills)):0;caveHeavyKills=Number.isFinite(d.caveHeavyKills)?Math.max(0,Math.min(3,d.caveHeavyKills)):0;caveHeavyNextVolley=frame+100;caveQueenAwakened=!!d.caveQueenAwakened;cloudQuestStage=Number.isFinite(d.cloudQuestStage)?Math.max(0,Math.min(2,d.cloudQuestStage)):0;cloudMeadowStage=Number.isFinite(d.cloudMeadowStage)?Math.max(0,Math.min(2,d.cloudMeadowStage)):0;cloudMeadowKills=Number.isFinite(d.cloudMeadowKills)?Math.max(0,Math.min(5,d.cloudMeadowKills)):0;cloudBossStage=Number.isFinite(d.cloudBossStage)?Math.max(0,Math.min(3,d.cloudBossStage)):0;cloudBossKills=Number.isFinite(d.cloudBossKills)?Math.max(0,Math.min(3,d.cloudBossKills)):0;cloudBossIntroUntil=frame+90;encounterActive=!!d.encounterActive;bossSpawned=!!d.bossSpawned;forestFlags=d.forestFlags&&typeof d.forestFlags==='object'?d.forestFlags:{};caveFlags=d.caveFlags&&typeof d.caveFlags==='object'?d.caveFlags:{};collectibles=d.collectibleLayout===2&&d.collectibles&&typeof d.collectibles==='object'?d.collectibles:{};renderCollectibles();
   // Migración del interior ampliado: conserva misión, regalos y enemigos; solo recoloca a Mimi si guardó dentro de la habitación antigua.
   if(level===1&&(d.mapVersion||0)<18&&d.interior){d.mimi={x:900,y:420};d.dog={x:870,y:434};}
   // Migración del nivel 2: las partidas antiguas sin el llavero reinician solo la investigación para mostrar la nueva guía corregida.
@@ -2473,9 +2516,16 @@ function loadGame(){
   if(level===2&&(d.mapVersion||0)<25&&zone===2&&cloudBossStage===2&&!boss&&door){cloudBossStage=3;}
   // Si la partida guardó el inicio del combate final, reconstruye a la hechicera al cargar.
   if(level===2&&zone===2&&cloudBossStage===2&&!boss){bossName='HECHICERA CELESTIAL';boss={x:1450,y:635,hp:48,max:48,lastShot:frame+90,attackIndex:0};door=false;}
+  // Las partidas antiguas podían guardar a la Reina despierta antes del diálogo con Elara.
+  // En la cámara del santuario, una partida migrada vuelve al estado seguro de exploración.
+  if(level===1&&zone===2){
+   if(caveTrialStage>=5){caveQueenAwakened=false;boss=null;enemyShots=[];enemies=[];door=true;}
+   else if((d.mapVersion||0)<27||!caveQueenAwakened){caveQueenAwakened=false;boss=null;enemyShots=[];enemies=[];encounterActive=false;door=false;caveTrialStage=Math.max(4,caveTrialStage);}
+   else if(!boss){caveQueenAwakened=false;enemyShots=[];enemies=[];encounterActive=false;}
+  }
   interior=!!d.interior&&((level===1&&zone===0)||(level===2&&zone===0));bossName=level===1?'REINA VAMPIRA':level===2&&zone===2&&cloudBossStage===2?'HECHICERA CELESTIAL':'JEFA';shots=[];wasInWater=inWater(mimi.x,mimi.y);footstepFrame=frame;initNeighbors();scene='game';document.getElementById('app').classList.add('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';dialog=null;updateHUD();refreshMenu();saveGame();return true;}catch(e){return false;}
 }
-function startNewGame(){audioStart();level=0;zone=0;unlockedLevels=TEST_ALL_LEVELS_UNLOCKED?5:1;hp=5;pots=0;questStage=0;caveQuestStage=0;caveAmbushKills=0;caveAmbushSpawned=0;caveTrialStage=0;caveTrialKills=0;caveHeavyKills=0;cloudQuestStage=0;cloudMeadowStage=0;cloudMeadowKills=0;cloudBossStage=0;cloudBossKills=0;encounterActive=false;bossSpawned=false;forestFlags={};caveFlags={};collectibles={};renderCollectibles();scene='cutscene';cutTick=0;dialog=null;shots=[];enemies=[];wasInWater=false;footstepFrame=frame;mimi.x=205;mimi.y=300;boy.x=275;boy.y=207;dog.x=220;dog.y=225;setupZone();scene='cutscene';document.getElementById('app').classList.remove('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';updateHUD();saveGame();}
+function startNewGame(){audioStart();level=0;zone=0;unlockedLevels=TEST_ALL_LEVELS_UNLOCKED?5:1;hp=5;pots=0;questStage=0;caveQuestStage=0;caveAmbushKills=0;caveAmbushSpawned=0;caveTrialStage=0;caveTrialKills=0;caveHeavyKills=0;caveQueenAwakened=false;cloudQuestStage=0;cloudMeadowStage=0;cloudMeadowKills=0;cloudBossStage=0;cloudBossKills=0;encounterActive=false;bossSpawned=false;forestFlags={};caveFlags={};collectibles={};renderCollectibles();scene='cutscene';cutTick=0;dialog=null;shots=[];enemies=[];wasInWater=false;footstepFrame=frame;mimi.x=205;mimi.y=300;boy.x=275;boy.y=207;dog.x=220;dog.y=225;setupZone();scene='cutscene';document.getElementById('app').classList.remove('playing');document.getElementById('titleMenu').style.display='none';document.getElementById('dialog').style.display='none';updateHUD();saveGame();}
 function openMenu(){if(scene==='game'){saveGame();scene='pause';document.getElementById('app').classList.remove('playing');}else if(scene==='cutscene'){return;}document.getElementById('titleMenu').style.display='flex';closeCollectibles();refreshMenu();}
 function closeMenuToGame(){if(loadGame())return;}
 function loop(){update();draw();requestAnimationFrame(loop)}
@@ -2532,6 +2582,28 @@ function interact(){
   }
  }
  const n=nearbyNPC();if(n){
+  if(n.bossIntro){
+   if(caveTrialStage>=5){startDialog(n.name,['La Reina ya no puede hacer daño. El santuario está en paz, Mimi. Gracias por liberar la cueva.']);return;}
+   if(caveQueenAwakened&&boss){startDialog(n.name,['El sello ya está abierto, Mimi. La Reina Vampira despertó. ¡Confiá en tus reflejos y en tus mariposas!']);return;}
+   startDialog(n.name,[
+    '¡Mimi, detenete un momento! Soy Elara, la última guardiana del umbral.',
+    'La Reina Vampira espera al fondo del santuario. El sello antiguo la mantiene dormida y la protege de la luz.',
+    'Mientras el sello siga intacto, la Reina no puede dispararte ni perseguirte. Podés explorar la sala con tranquilidad.',
+    'Selene conoce los símbolos del santuario y puede ayudarte con una poción. Revisá que tengas suficiente energía antes de seguir.',
+    'Cuando termine esta advertencia, voy a romper el sello. Preparáte: la Reina despertará, pero no te tomará por sorpresa.'
+   ],()=>{
+    if(!caveQueenAwakened&&caveTrialStage<5){
+     caveQueenAwakened=true;bossName='REINA VAMPIRA';enemies=[];enemyShots=[];encounterActive=false;
+     boss={x:1740,y:690,hp:24,max:24,cool:0,lastShot:frame+150};door=false;caveTrialStage=4;
+     sfx('attack');saveGame();updateHUD();
+     startDialog('Narrador',[
+      'Elara levanta su bastón y el sello de obsidiana se quiebra en mil fragmentos violetas.',
+      'Una corriente helada atraviesa el santuario. La Reina Vampira abre lentamente los ojos desde su trono.',
+      '¡Ahora comienza el combate! Mimi, mantenete en movimiento y esquivá sus proyectiles.'
+     ]);
+    }
+   });return;
+  }
   if(n.id==='lu'&&interior){
    const already=!!collectibles.cloudflower;const lines=already?n.lines.concat(['La flor de nube sigue siendo tuya, Jime. Siempre voy a estar alentándote.']):n.lines;
    startDialog('Lu',lines,()=>{if(!collectibles.cloudflower){collectibles.cloudflower=true;sfx('pickup');renderCollectibles();}startDialog('Mimi',['¡Lu! ¡Qué alegría verte! Te prometo que voy a seguir hasta encontrarlo.','Gracias por tu flor y por tus palabras. Te quiero muchísimo.'],()=>{cloudQuestStage=2;saveGame();updateHUD();});});return;
@@ -2565,7 +2637,7 @@ function interact(){
   zone=2;setupZone();updateHUD();saveGame();startDialog('Narrador',['La puerta se abre hacia un santuario subterráneo.','Al fondo, sobre un trono de obsidiana, espera la Reina Vampira. ¡Preparáte, Mimi!']);return;
  }
  if(level===1&&zone===2&&caveTrialStage===5&&door&&Math.hypot(mimi.x-CAVE_EXIT_TARGET.x,mimi.y-(CAVE_EXIT_TARGET.y+45))<110){
-  level=2;unlockedLevels=Math.max(unlockedLevels,3);zone=0;hp=5;pots++;caveQuestStage=0;caveTrialStage=0;setupZone();updateHUD();saveGame();startDialog('Narrador',['La Reina Vampira ha sido derrotada. ¡La Cueva de los Secretos está a salvo!','Mimi guarda el llavero de la bola 4 y los recuerdos de quienes la ayudaron.','Una corriente de aire fresco la conduce hacia el Reino de las Nubes…']);return;
+  level=2;unlockedLevels=Math.max(unlockedLevels,3);zone=0;hp=5;pots++;caveQuestStage=0;caveTrialStage=0;caveQueenAwakened=false;setupZone();updateHUD();saveGame();startDialog('Narrador',['La Reina Vampira ha sido derrotada. ¡La Cueva de los Secretos está a salvo!','Mimi guarda el llavero de la bola 4 y los recuerdos de quienes la ayudaron.','Una corriente de aire fresco la conduce hacia el Reino de las Nubes…']);return;
  }
  if(level===0&&door&&Math.hypot(mimi.x-FOREST_PORTAL.x,mimi.y-(FOREST_PORTAL.y+68+24))<58){level=1;unlockedLevels=Math.max(unlockedLevels,2);zone=0;hp=5;caveQuestStage=0;caveAmbushKills=0;caveAmbushSpawned=0;caveTrialStage=0;setupZone();updateHUD();saveGame();startDialog('Narrador',['La Bruja Coqueta ha sido derrotada. ¡El Bosque de los Recuerdos está a salvo!','Mimi y Mantequilla llegan a la Cueva de los Secretos. Este lugar guarda pistas y rincones escondidos.','Una flecha de cristales luminosos señala una casita al fondo. Seguí el sendero e investigá quién vive allí.']);return;}
  if(level!==1&&door&&Math.hypot(mimi.x-(WORLD_W-75),mimi.y-290)<95){advanceZone();saveGame();return;}
